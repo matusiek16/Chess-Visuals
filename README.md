@@ -32,6 +32,7 @@
 - ➡️ **Arrows**: classic chess.com style by default, or your own colour, width, head and animation
 - 🧩 Boards, pieces, fonts and **square names** on every square
 - 🖱️ A cursor made from **your own image**
+- 🌌 **Page style**: custom backgrounds, **liquid glass** panels and your own accent colour across chess.com
 - 🎭 **Presets**: Cinema, Retro 8-bit, Cyberpunk, Comic, Royal…
 
 </td>
@@ -49,7 +50,9 @@
 <tr>
 <td valign="top">
 
-### 🧘 Focus
+### 🧘 Focus & speed
+- ⚡ **Performance mode**: no page animations, shadows, ads or heavy effects, for less input lag in games
+- 📈 FPS counter to spot what slows the page down
 - 🔕 Hide chat, notifications and the stream on the home page
 - ⛶ Fullscreen board, fixed board
 - 🖱️ Double-click to resign

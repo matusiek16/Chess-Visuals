@@ -19,11 +19,12 @@ let backupTimer = 0;
 async function writeBackup() {
   const sync = await chrome.storage.sync.get(null);
   if (sync.autoBackup === false) return;
-  const { cfxFreshInstall, cursorImage } = await chrome.storage.local.get(['cfxFreshInstall', 'cursorImage']);
+  const { cfxFreshInstall, cursorImage, pageBgUpload } = await chrome.storage.local.get(['cfxFreshInstall', 'cursorImage', 'pageBgUpload']);
   if (cfxFreshInstall) return; // don't overwrite the old backup before the user had a chance to load it
   const data = { chessFx: 1, app: 'Chess Visuals', version: chrome.runtime.getManifest().version,
     savedAt: new Date().toISOString(), settings: sync };
   if (cursorImage) data.cursorImage = cursorImage;
+  if (pageBgUpload) data.pageBgUpload = pageBgUpload;
   const url = 'data:application/json;base64,' + btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2))));
   // no download bubble for a background copy
   try { chrome.downloads.setUiOptions({ enabled: false }); } catch (_) { /* older Chrome */ }
@@ -46,7 +47,7 @@ function scheduleBackup() {
   backupTimer = setTimeout(writeBackup, 4000);
 }
 chrome.storage.onChanged.addListener((ch, area) => {
-  if (area === 'sync' || (area === 'local' && ch.cursorImage)) scheduleBackup();
+  if (area === 'sync' || (area === 'local' && (ch.cursorImage || ch.pageBgUpload))) scheduleBackup();
 });
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   if (!msg || msg.cfx !== 'backupNow') return;

@@ -7,15 +7,17 @@
   if (window.__chessFx) return;
 
   const { DEFAULTS, EFFECTS } = globalThis.CFX;
-  let S = { ...DEFAULTS };
+  // R: stored settings; S: what runs (performance mode switches heavy effects off)
+  let R = { ...DEFAULTS }, S = R;
+  const eff = () => { S = globalThis.CFX.effective(R); };
 
   const hasChrome = typeof chrome !== 'undefined' && chrome.storage && chrome.storage.sync;
   if (hasChrome) {
-    chrome.storage.sync.get(DEFAULTS, (v) => { S = { ...DEFAULTS, ...v }; refreshAll(); });
+    chrome.storage.sync.get(DEFAULTS, (v) => { R = { ...DEFAULTS, ...v }; eff(); refreshAll(); });
     chrome.storage.onChanged.addListener((ch, area) => {
       if (area !== 'sync') return;
-      for (const k in ch) S[k] = ch[k].newValue === undefined ? DEFAULTS[k] : ch[k].newValue;
-      refreshAll();
+      for (const k in ch) R[k] = ch[k].newValue === undefined ? DEFAULTS[k] : ch[k].newValue;
+      eff(); refreshAll();
     });
   }
 
@@ -857,5 +859,5 @@
   // ---------- boot ----------
   scan();
   setInterval(scan, 1000);
-  window.__chessFx = { boards, settings: () => S, preview, setLocal: (o) => { Object.assign(S, o); refreshAll(); } };
+  window.__chessFx = { boards, settings: () => S, preview, setLocal: (o) => { Object.assign(R, o); eff(); refreshAll(); } };
 })();

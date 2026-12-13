@@ -32,6 +32,7 @@
 - ➡️ **Strzałki**: domyślnie klasyczne jak na chess.com albo własne (kolor, grubość, grot, animacja)
 - 🧩 Plansze, figury, fonty i **nazwy pól** na każdym kwadracie
 - 🖱️ Kursor z **Twojego zdjęcia**
+- 🌌 **Wygląd strony**: własne tło, panele **liquid glass** i własny kolor akcentu na całym chess.com
 - 🎭 **Presety**: Kino, Retro 8-bit, Cyberpunk, Komiks, Królewski…
 
 </td>
@@ -49,7 +50,9 @@
 <tr>
 <td valign="top">
 
-### 🧘 Skupienie
+### 🧘 Skupienie i szybkość
+- ⚡ **Tryb wydajności**: bez animacji strony, cieni, reklam i ciężkich efektów, czyli mniejszy input lag w partii
+- 📈 Licznik FPS, który pokazuje, co spowalnia stronę
 - 🔕 Ukrywanie czatu, powiadomień i streamu na stronie głównej
 - ⛶ Plansza na pełnym ekranie, stała plansza
 - 🖱️ Rezygnacja dwuklikiem

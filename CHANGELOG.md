@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.2.0
+
+- **Page style** for the whole chess.com site:
+  - custom page background: 9 ready-made backgrounds (Aurora, Nebula, Sunset…), your own image from disk, an image URL, a gradient or a colour, with blur, dimming and an optional slow drift;
+  - **liquid glass**: chess.com panels, menus and windows turn into frosted glass over your background (blur, opacity, saturation, corner radius, edge and shine);
+  - **accent colour**: chess.com's green buttons and highlights in your colour.
+- **Performance mode** for less input delay during games: turns off page animations and transitions (the board keeps its own), shadows and blur, hides ads, animated flairs and reactions, isolates the clock, players and move list from the rest of the page, and switches off heavy Chess Visuals effects.
+- **FPS counter** to see whether something slows the page down.
+- New presets: Liquid glass and Performance.
+- Quick toggles for background, liquid glass and performance mode in the toolbar popup.
+- The settings backup now also keeps your own background image.
+
 ## 2.1.0
 
 First public release.

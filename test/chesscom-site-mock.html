@@ -1,0 +1,44 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>mock</title><style>
+/* a rough chess.com-like layout: dark page, left nav, board, right panel with tabs, moves and buttons */
+html{background:#302e2b} body{margin:0;background:#302e2b;color:#fff;font:14px system-ui,sans-serif}
+#sb{position:fixed;left:0;top:0;bottom:0;width:150px;background:#262421;padding:10px;box-sizing:border-box}
+#sb .nav-link{display:block;padding:8px;border-radius:4px;color:#ddd;transition:background .3s}
+#sb .nav-link:hover{background:#3c3a37}
+.layout{margin-left:150px;display:flex;gap:24px;padding:24px}
+.board-layout-main{width:520px}
+.board-layout-player{display:flex;justify-content:space-between;align-items:center;height:40px}
+.clock-component{background:#989795;color:#000;padding:6px 10px;border-radius:3px;font:600 20px monospace}
+.cc-user-flair{width:16px;height:16px;background:gold;display:inline-block;animation:spin 1s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.board-layout-chessboard{background:#302e2b}
+wc-chess-board{display:block;position:relative;width:480px;height:480px;
+ background:conic-gradient(#ebecd0 25%,#779556 0 50%,#ebecd0 0 75%,#779556 0) 0 0/120px 120px}
+.piece{position:absolute;width:12.5%;height:12.5%;transition:transform .2s}
+.board-layout-sidebar{width:380px;background:#262522;border-radius:8px;overflow:hidden}
+.tabs{display:flex;background:#211f1c} .tab{flex:1;padding:12px;text-align:center;color:#bbb}
+.tab.active{background:#262522;color:#fff}
+.move-list{padding:8px;background:#262522}
+.move-list .row{padding:4px 8px} .move-list .row:nth-child(even){background:#2b2927}
+.cc-button-primary{display:block;margin:12px;padding:14px;text-align:center;font-weight:700;border-radius:6px;background:#81b64c;
+  box-shadow:0 4px 0 0 #45753c;color:#fff;transition:filter .3s}
+.cc-button-secondary{display:block;margin:12px;padding:10px;text-align:center;border-radius:6px;background:#3c3a37;color:#ddd}
+.board-layout-ad{height:90px;margin:12px;background:#555;display:flex;align-items:center;justify-content:center}
+.game-reactions{padding:6px}
+</style></head><body>
+<nav id="sb"><div class="logo">chess.com</div><a class="nav-link">Play</a><a class="nav-link">Puzzles</a><a class="nav-link">Learn</a></nav>
+<div class="layout">
+  <div class="board-layout-main">
+    <div class="board-layout-player"><span>Opponent <i class="cc-user-flair" id="flair"></i></span><span class="clock-component" id="clockTop">3:00</span></div>
+    <div class="board-layout-chessboard"><wc-chess-board class="board" id="board"><div class="piece wk square-51" id="piece"></div></wc-chess-board></div>
+    <div class="board-layout-player"><span>You</span><span class="clock-component">2:58</span></div>
+  </div>
+  <div class="board-layout-sidebar" id="panel">
+    <div class="tabs"><div class="tab active">Play</div><div class="tab">New game</div><div class="tab">Games</div></div>
+    <div class="move-list" id="moves"><div class="row">1. e4 e5</div><div class="row">2. Nf3 Nc6</div><div class="row">3. Bb5 a6</div></div>
+    <a class="cc-button-primary" id="play">Play</a>
+    <a class="cc-button-secondary" id="sec">Rematch</a>
+    <div class="board-layout-ad" id="ad">AD</div>
+    <div class="game-reactions" id="react">👍 😮</div>
+  </div>
+</div>
+</body></html>

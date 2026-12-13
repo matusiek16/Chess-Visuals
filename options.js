@@ -107,7 +107,7 @@
       ta.addEventListener('input', () => save({ [it.key]: ta.value }));
       set = (v) => { ta.value = v; };
     } else if (it.type === 'image') {
-      // stored in chrome.storage.local, shrunk to 128 px so it stays small and Chrome accepts it as a cursor
+      // stored in chrome.storage.local and shrunk: a cursor to 128 px (Chrome's cursor limit), a background to 1920 px JPEG
       row.innerHTML = line(`<span class="size-8 rounded-md bg-ink-3 border border-line grid place-items-center overflow-hidden" data-thumb></span>
           <button type="button" class="btn-quiet" data-pick>${I('image-up')}Wgraj</button>
           <button type="button" class="btn-ghost-sm" data-clear title="Usuń obrazek">${I('x')}</button>
@@ -116,15 +116,20 @@
       set = (v) => { thumb.innerHTML = v ? `<img src="${v}" class="max-w-full max-h-full object-contain" alt="">` : I('image', 'text-fg-3'); };
       const store = (v) => { set(v); if (hasChrome) chrome.storage.local.set({ [it.key]: v }); else window.__chessSkin && window.__chessSkin.setLocal({}); };
       $('[data-pick]', row).addEventListener('click', () => file.click());
-      $('[data-clear]', row).addEventListener('click', () => { store(''); toast('Usunięto obrazek kursora', 'x'); });
+      $('[data-clear]', row).addEventListener('click', () => { store(''); toast('Usunięto obrazek', 'x'); });
       file.addEventListener('change', async () => {
         const f = file.files[0]; file.value = '';
         if (!f) return;
         try {
-          const url = await shrinkImage(f, 128);
+          const url = await shrinkImage(f, it.max || 128, it.jpeg);
           store(url);
-          if (S.cursor !== 'image') { controls.get('cursor').set('image'); save({ cursor: 'image' }); }
-          toast('Ustawiono kursor z obrazka', 'mouse-pointer-2');
+          if (it.key === 'pageBgUpload') {
+            if (S.pageBg !== 'upload') { controls.get('pageBg').set('upload'); save({ pageBg: 'upload' }); }
+            toast('Ustawiono tło strony', 'image');
+          } else {
+            if (S.cursor !== 'image') { controls.get('cursor').set('image'); save({ cursor: 'image' }); }
+            toast('Ustawiono kursor z obrazka', 'mouse-pointer-2');
+          }
         } catch (_) { toast('Nie udało się wczytać tego obrazka', 'triangle-alert'); }
       });
       if (hasChrome) chrome.storage.local.get({ [it.key]: '' }, (v) => set(v[it.key]));
@@ -142,7 +147,7 @@
     return row;
   }
 
-  function shrinkImage(fileObj, max) {
+  function shrinkImage(fileObj, max, jpeg) {
     return new Promise((resolve, reject) => {
       const img = new Image();
       img.onload = () => {
@@ -151,7 +156,7 @@
         c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
         URL.revokeObjectURL(img.src);
-        resolve(c.toDataURL('image/png'));
+        resolve(jpeg ? c.toDataURL('image/jpeg', 0.85) : c.toDataURL('image/png'));
       };
       img.onerror = reject;
       img.src = URL.createObjectURL(fileObj);
@@ -317,8 +322,8 @@
       replaceAll({});
       toast('Przywrócono ustawienia domyślne', 'rotate-ccw');
     } else if (b.dataset.do === 'export') {
-      const { cursorImage } = await chrome.storage.local.get('cursorImage');
-      const blob = new Blob([JSON.stringify({ chessFx: 1, settings: S, ...(cursorImage ? { cursorImage } : {}) }, null, 2)], { type: 'application/json' });
+      const { cursorImage, pageBgUpload } = await chrome.storage.local.get(['cursorImage', 'pageBgUpload']);
+      const blob = new Blob([JSON.stringify({ chessFx: 1, settings: S, ...(cursorImage ? { cursorImage } : {}), ...(pageBgUpload ? { pageBgUpload } : {}) }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = 'chess-visuals-settings.json'; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -335,6 +340,7 @@
       for (const k in DEFAULTS) if (k in src && typeof src[k] === typeof DEFAULTS[k]) clean[k] = src[k];
       replaceAll(clean);
       if (typeof data.cursorImage === 'string' && data.cursorImage.startsWith('data:image/')) await chrome.storage.local.set({ cursorImage: data.cursorImage });
+      if (typeof data.pageBgUpload === 'string' && data.pageBgUpload.startsWith('data:image/')) await chrome.storage.local.set({ pageBgUpload: data.pageBgUpload });
       endFresh();
       toast(`Zaimportowano ${Object.keys(clean).length} ustawień`, 'upload');
     } catch (_) { toast('To nie jest poprawny plik ustawień', 'triangle-alert'); }

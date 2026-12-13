@@ -5,15 +5,17 @@
   'use strict';
   if (window.__chessSkin) return;
   const { DEFAULTS, BOARD_THEMES, fontStack } = globalThis.CFX;
-  let S = { ...DEFAULTS };
+  // R: stored settings; S: what runs (performance mode switches heavy effects off)
+  let R = { ...DEFAULTS }, S = R;
+  const eff = () => { S = globalThis.CFX.effective(R); };
 
   const hasChrome = typeof chrome !== 'undefined' && chrome.storage && chrome.storage.sync;
   if (hasChrome) {
-    chrome.storage.sync.get(DEFAULTS, (v) => { S = { ...DEFAULTS, ...v }; build(); });
+    chrome.storage.sync.get(DEFAULTS, (v) => { R = { ...DEFAULTS, ...v }; eff(); build(); });
     chrome.storage.onChanged.addListener((ch, area) => {
       if (area !== 'sync') return;
-      for (const k in ch) S[k] = ch[k].newValue === undefined ? DEFAULTS[k] : ch[k].newValue;
-      build();
+      for (const k in ch) R[k] = ch[k].newValue === undefined ? DEFAULTS[k] : ch[k].newValue;
+      eff(); build();
     });
   }
 
@@ -243,11 +245,7 @@
     }
 
     if (OWN_PAGE) return out.join('\n');
-    // ---- page background ----
-    if (S.pageBg === 'color') add(`html body { background:${cssColor(S.pageBgColor)}!important; }`);
-    else if (S.pageBg === 'gradient') add(`html body { background:linear-gradient(135deg, ${cssColor(S.pageBgColor)}, ${cssColor(S.pageBgColor2)}) fixed!important; }`);
-    else if (S.pageBg === 'image' && /^https?:\/\//.test(S.pageBgImage || '')) add(`html body { background:#111 url("${cssUrl(S.pageBgImage)}") center / cover fixed no-repeat!important; }`);
-
+    // page background, liquid glass and performance mode: page.js
     if (S.customCss) add(String(S.customCss).replace(/<\/style/gi, ''));
     return out.join('\n');
   }
@@ -298,5 +296,5 @@
   build();
   scan();
   setInterval(scan, 1500);
-  window.__chessSkin = { settings: () => S, setLocal: (o) => { Object.assign(S, o); build(); }, css };
+  window.__chessSkin = { settings: () => S, setLocal: (o) => { Object.assign(R, o); eff(); build(); }, css };
 })();

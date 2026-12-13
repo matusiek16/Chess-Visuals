@@ -33,7 +33,7 @@ jobs:
           v=${{ steps.v.outputs.version }}
           zip -qr "chess-visuals-$v.zip" manifest.json background.js i18n.js i18n-en.js settings.js skin.js tweaks.js \
             content.js content.css boardview.js icons.js ui.css popup.html popup.js options.html options.js analysis.html analysis.js \
-            review.js engine.js engine lib data icons fonts pieces licenses LICENSES.md LICENSE
+            review.js page.js engine.js engine lib data icons fonts pieces licenses LICENSES.md LICENSE
           OUT="$PWD/ChessVisualsLoader.exe" bash tools/build-loader.sh "${GITHUB_REPOSITORY}"
           awk -v v="$v" '$0 ~ "^## " {p = index($0, v) > 0; next} p' CHANGELOG.md > notes.md || true
           [ -s notes.md ] || echo "Chess Visuals $v" > notes.md

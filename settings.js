@@ -287,7 +287,7 @@
         options: [['none', 'Nic'], ['ripple', 'Fala'], ['dust', 'Kurz'], ['bounce', 'Podskok']] }
     ]},
 
-    { id: 'cursor', icon: 'mouse-pointer-2', desc: 'Kursor, tło strony i własny CSS', title: 'Kursor i strona', items: [
+    { id: 'cursor', icon: 'mouse-pointer-2', desc: 'Kursor i własne reguły CSS', title: 'Kursor i strona', items: [
       { key: 'cursor', type: 'select', label: 'Kursor nad planszą', def: 'default',
         options: [['default', 'Domyślny'], ['image', 'Własny obrazek'], ['crosshair', 'Celownik'], ['emoji', 'Emoji'], ['dot', 'Kropka']] },
       { key: 'cursorImage', type: 'image', label: 'Obrazek kursora', def: '', local: true, showIf: (s) => s.cursor === 'image',
@@ -299,13 +299,55 @@
       { key: 'cursorEmoji', type: 'text', label: 'Emoji kursora', def: '🗡️', showIf: (s) => s.cursor === 'emoji' },
       { key: 'cursorSize', type: 'range', label: 'Wielkość kursora', def: 28, min: 16, max: 128, step: 2, unit: 'px', showIf: (s) => ['emoji', 'dot', 'image'].includes(s.cursor) },
       { key: 'cursorColor', type: 'color', label: 'Kolor kropki', def: '#ffd54a', showIf: (s) => s.cursor === 'dot' },
-      { key: 'pageBg', type: 'select', label: 'Tło strony', def: 'off',
-        options: [['off', 'Bez zmian'], ['color', 'Kolor'], ['gradient', 'Gradient'], ['image', 'Obrazek (URL)']] },
-      { key: 'pageBgColor', type: 'color', label: 'Kolor tła', def: '#1b1a2e', showIf: (s) => s.pageBg === 'color' || s.pageBg === 'gradient' },
-      { key: 'pageBgColor2', type: 'color', label: 'Drugi kolor tła', def: '#3a1c4a', showIf: (s) => s.pageBg === 'gradient' },
-      { key: 'pageBgImage', type: 'text', label: 'URL obrazka tła', def: '', showIf: (s) => s.pageBg === 'image' },
       { key: 'customCss', type: 'textarea', label: 'Własny CSS (dla zaawansowanych)', def: '',
         hint: 'Dowolne reguły CSS, wstrzykiwane tylko u Ciebie.' }
+    ]},
+    { id: 'pageStyle', icon: 'image', desc: 'Własne tło pod całą stroną chess.com', title: 'Tło strony', items: [
+      { key: 'pageBg', type: 'select', label: 'Tło', def: 'off',
+        options: [['off', 'Bez zmian'], ['preset', 'Gotowe tło'], ['upload', 'Własny obrazek z dysku'], ['image', 'Obrazek z internetu (URL)'], ['gradient', 'Gradient'], ['color', 'Kolor']] },
+      { key: 'pageBgPreset', type: 'select', label: 'Gotowe tło', def: 'aurora', showIf: (s) => s.pageBg === 'preset',
+        options: [['aurora', 'Zorza'], ['nebula', 'Mgławica'], ['sunset', 'Zachód słońca'], ['ocean', 'Głębia oceanu'], ['forest', 'Las nocą'],
+          ['candy', 'Cukierkowe'], ['ember', 'Żar'], ['graphite', 'Grafit'], ['grass', 'Trawa chess.com']] },
+      { key: 'pageBgUpload', type: 'image', label: 'Obrazek tła', def: '', local: true, max: 1920, jpeg: true, showIf: (s) => s.pageBg === 'upload',
+        hint: 'JPG, PNG albo WebP. Obrazek jest zmniejszany do 1920 px i zapisywany tylko w tej przeglądarce.' },
+      { key: 'pageBgImage', type: 'text', label: 'URL obrazka tła', def: '', showIf: (s) => s.pageBg === 'image', placeholder: 'https://…' },
+      { key: 'pageBgColor', type: 'color', label: 'Kolor tła', def: '#1b1a2e', showIf: (s) => s.pageBg === 'color' || s.pageBg === 'gradient' },
+      { key: 'pageBgColor2', type: 'color', label: 'Drugi kolor tła', def: '#3a1c4a', showIf: (s) => s.pageBg === 'gradient' },
+      { key: 'pageBgAnim', type: 'bool', label: 'Powolny ruch tła', def: false, showIf: (s) => s.pageBg !== 'off' && s.pageBg !== 'color',
+        hint: 'Tło delikatnie płynie. Liczy to karta graficzna, ale w trybie wydajności ruch jest wyłączany.' },
+      { key: 'pageBgBlur', type: 'range', label: 'Rozmycie tła', def: 0, min: 0, max: 40, step: 1, unit: 'px', showIf: (s) => s.pageBg !== 'off' && s.pageBg !== 'color' },
+      { key: 'pageBgDim', type: 'range', label: 'Przyciemnienie tła', def: 0.25, min: 0, max: 0.85, step: 0.05, pct: true, showIf: (s) => s.pageBg !== 'off' && s.pageBg !== 'color' },
+      { key: 'pageClear', type: 'bool', label: 'Odsłoń tło spod dużych paneli strony', def: true, showIf: (s) => s.pageBg !== 'off',
+        hint: 'Duże jednolite tła chess.com stają się przezroczyste, żeby było widać Twoje tło. Panele z treścią zostają.' }
+    ]},
+    { id: 'glass', icon: 'gem', desc: 'Panele strony jak z matowego szkła', title: 'Liquid glass', items: [
+      { key: 'glass', type: 'bool', label: 'Liquid glass', def: false,
+        hint: 'Panele, menu i okna chess.com stają się półprzezroczyste i rozmywają tło pod sobą. Najlepiej wygląda z własnym tłem strony.' },
+      { key: 'glassBlur', type: 'range', label: 'Rozmycie szkła', def: 18, min: 0, max: 40, step: 1, unit: 'px', showIf: (s) => s.glass },
+      { key: 'glassTint', type: 'range', label: 'Krycie paneli', def: 0.45, min: 0.05, max: 0.95, step: 0.05, pct: true, showIf: (s) => s.glass },
+      { key: 'glassSaturate', type: 'range', label: 'Nasycenie kolorów pod szkłem', def: 1.6, min: 1, max: 2.5, step: 0.1, unit: '×', showIf: (s) => s.glass },
+      { key: 'glassRadius', type: 'range', label: 'Zaokrąglenie paneli', def: 14, min: 0, max: 28, step: 1, unit: 'px', showIf: (s) => s.glass },
+      { key: 'glassEdge', type: 'bool', label: 'Jasna krawędź szkła', def: true, showIf: (s) => s.glass },
+      { key: 'glassShine', type: 'bool', label: 'Połysk u góry paneli', def: true, showIf: (s) => s.glass }
+    ]},
+    { id: 'uiAccent', icon: 'paintbrush', desc: 'Kolor przycisków i wyróżnień chess.com', title: 'Kolor akcentu', items: [
+      { key: 'accentOn', type: 'bool', label: 'Własny kolor akcentu', def: false,
+        hint: 'Zielone przyciski i wyróżnienia chess.com dostają Twój kolor.' },
+      { key: 'accentColor', type: 'color', label: 'Kolor akcentu', def: '#4ea8ff', showIf: (s) => s.accentOn }
+    ]},
+    { id: 'perf', icon: 'gauge', desc: 'Mniej pracy dla przeglądarki w trakcie partii', title: 'Tryb wydajności', items: [
+      { key: 'perfMode', type: 'bool', label: 'Tryb wydajności', def: false,
+        hint: 'Wyłącza to, co obciąża przeglądarkę w trakcie partii: animacje strony, cienie, reklamy i ciężkie efekty. Mniejsze opóźnienie ruchów i płynniejsza plansza, szczególnie na słabszym komputerze.' },
+      { key: 'perfAnimations', type: 'bool', label: 'Wyłącz animacje i przejścia strony', def: true, showIf: (s) => s.perfMode,
+        hint: 'Menu, okna i przyciski pojawiają się od razu. Ruch figur na planszy zostaje bez zmian.' },
+      { key: 'perfEffects', type: 'bool', label: 'Wyłącz ciężkie efekty Chess Visuals', def: true, showIf: (s) => s.perfMode,
+        hint: 'Animacje bicia, smugi, lądowanie, poświaty i cienie figur, liquid glass, ruchome i rozmyte tło. Strzałki i wygląd planszy zostają.' },
+      { key: 'perfHide', type: 'bool', label: 'Ukryj reklamy, animowane flary i reakcje', def: true, showIf: (s) => s.perfMode },
+      { key: 'perfShadows', type: 'bool', label: 'Bez cieni i rozmyć strony chess.com', def: true, showIf: (s) => s.perfMode },
+      { key: 'perfContain', type: 'bool', label: 'Izoluj zegar, graczy i listę ruchów', def: true, showIf: (s) => s.perfMode,
+        hint: 'Zegar zmienia się co dziesiątą część sekundy. Dzięki izolacji przeglądarka przelicza tylko zegar, a nie całą stronę.' },
+      { key: 'perfFps', type: 'bool', label: 'Licznik FPS w rogu strony', def: false,
+        hint: 'Pokazuje, ile klatek na sekundę rysuje strona i jak długo trwała najwolniejsza klatka. Pomaga sprawdzić, czy coś spowalnia grę.' }
     ]},
     { id: 'sqCoords', icon: 'hash', desc: 'Nazwa pola na każdym kwadracie, do nauki notacji', title: 'Współrzędne na każdym polu', items: [
       { key: 'sqCoords', type: 'bool', label: 'Pokaż nazwę na każdym polu', def: false },
@@ -419,6 +461,8 @@
       coordFont: 'cinzel', arrowStyle: 'comet', gradientMode: 'two', arrowColor: '#ffd700', colorMode: 'custom', arrowColor2: '#ffffff',
       headShape: 'diamond', tailShape: 'dot', boardTheme: 'wood', boardPattern: 'grain', boardBorder: 10, boardBorderColor: '#4a2c12',
       vignette: 0.35, pieceShadow: 0.5, moveTrail: 'sparkle', trailColor: '#ffd700', landing: 'dust', lastMoveMode: 'corners', lastMoveColor: '#ffd700' } },
+    glassy: { label: 'Liquid glass', icon: 'gem', colors: ['#7fd8ff', '#b07cff'], values: { pageBg: 'preset', pageBgPreset: 'aurora', pageBgDim: 0.2, glass: true, pageClear: true } },
+    performance: { label: 'Wydajność', icon: 'gauge', colors: ['#81b64c', '#2b2b2b'], values: { perfMode: true, captureEnabled: false, moveTrail: 'none', landing: 'none', glass: false, pageBg: 'off', hideToasts: true, hidePrompts: true, noStream: true } },
     arrowsOnly: { label: 'Tylko strzałki', icon: 'move-up-right', colors: ['#48c1f9', '#81b64c'], values: { captureEnabled: false, arrows: true } }
   };
 
@@ -434,11 +478,13 @@
       { id: 'pieces', label: 'Pieces', icon: 'chess-knight', title: 'Figury', lede: 'Zestaw figur, filtry i poświata', sections: ['pieces'] },
       { id: 'fonts', label: 'Fonts', icon: 'type', title: 'Fonty', lede: 'Fonty strony, współrzędnych i napisów przy biciu', sections: ['fonts'] },
       { id: 'sound', label: 'Sound', icon: 'volume-2', title: 'Dźwięk', lede: 'Syntetyczne dźwięki bicia', sections: ['sound'], toggle: 'sound' },
-      { id: 'cursor', label: 'Cursor & page', icon: 'mouse-pointer-2', title: 'Kursor i strona', lede: 'Kursor, tło strony i własny CSS', sections: ['cursor'] }
+      { id: 'page', label: 'Page style', icon: 'panels-top-left', title: 'Wygląd strony', lede: 'Tło, liquid glass i kolory całej strony chess.com', sections: ['pageStyle', 'glass', 'uiAccent'] },
+      { id: 'cursor', label: 'Cursor & CSS', icon: 'mouse-pointer-2', title: 'Kursor i strona', lede: 'Kursor i własne reguły CSS', sections: ['cursor'] }
     ] },
     { label: 'Essentials', pages: [
       { id: 'analyzer', label: 'Analyzer', icon: 'chart-line', title: 'Analiza partii', lede: 'Darmowy przegląd zakończonych partii, liczony w przeglądarce', sections: ['analysis'] },
       { id: 'focus', label: 'Focus', icon: 'maximize', title: 'Pełny ekran i stała plansza', lede: 'Pełny ekran, strona bez skakania i szybsza rezygnacja', sections: ['focus'] },
+      { id: 'perf', label: 'Performance', icon: 'gauge', title: 'Tryb wydajności', lede: 'Mniej pracy dla przeglądarki w partii: mniejsze opóźnienia i płynniejsza plansza', sections: ['perf'], toggle: 'perfMode' },
       { id: 'quiet', label: 'Distractions', icon: 'bell-off', title: 'Mniej rozpraszaczy', lede: 'Okienka, powiadomienia, czat i stream na stronie głównej', sections: ['quiet'] },
       { id: 'presets', label: 'Presets', icon: 'palette', title: 'Presety', lede: 'Gotowe zestawy ustawień. Po wyborze możesz je dalej zmieniać', sections: [] },
       { id: 'general', label: 'General', icon: 'settings-2', title: 'Ogólne', lede: 'Włączanie, dostępność i kopia ustawień', sections: ['general'] }
@@ -452,5 +498,10 @@
   // the mark: the green pawn (icons/mark.png, transparent background)
   const MARK = '<img src="icons/mark.png" alt="" draggable="false">';
 
-  g.CFX = { EFFECTS, SCHEMA, DEFAULTS, PRESETS, FONTS, FONT_OPTS, BOARD_THEMES, fontStack, NAV, MARK };
+  // performance mode: the settings the page actually runs with (heavy effects switched off)
+  const PERF_OFF = { captureEnabled: false, moveTrail: 'none', landing: 'none', shake: false, glass: false, pageBgAnim: false, pageBgBlur: 0,
+    pieceShadow: 0, glowSize: 0, hoverEffect: 'none', dragStyle: 'none', drawIn: false, flowDots: false, pulse: false, boardGlow: 0, vignette: 0 };
+  const effective = (s) => (s && s.perfMode && s.perfEffects !== false ? { ...s, ...PERF_OFF } : s);
+
+  g.CFX = { EFFECTS, SCHEMA, DEFAULTS, PRESETS, FONTS, FONT_OPTS, BOARD_THEMES, fontStack, NAV, MARK, effective };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
