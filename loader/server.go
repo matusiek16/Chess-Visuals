@@ -147,7 +147,7 @@ func (s *uiServer) api(w http.ResponseWriter, r *http.Request) {
 	case "repo":
 		repo := normalizeRepo(body.Repo)
 		if !repoRe.MatchString(repo) {
-			fail(errText("To nie wygląda jak repozytorium. Wpisz właściciel/nazwa albo link do github.com."))
+			fail(errText(tr("To nie wygląda jak repozytorium. Wpisz właściciel/nazwa albo link do github.com.", "That doesn't look like a repository. Enter owner/name or a github.com link.")))
 			return
 		}
 		s.mu.Lock()
@@ -177,7 +177,7 @@ func (s *uiServer) api(w http.ResponseWriter, r *http.Request) {
 	case "add":
 		b := browserByID(body.ID)
 		if b == nil {
-			fail(errText("Nie znalazłem tej przeglądarki."))
+			fail(errText(tr("Nie znalazłem tej przeglądarki.", "Browser not found.")))
 			return
 		}
 		copyToClipboard(extDir())
@@ -251,7 +251,7 @@ func startUI() (string, *uiServer, error) {
 		return "", nil, err
 	}
 	go func() { _ = http.Serve(ln, mux) }()
-	return "http://" + ln.Addr().String() + "/#t=" + s.token, s, nil
+	return "http://" + ln.Addr().String() + "/#t=" + s.token + "&l=" + langCode(), s, nil
 }
 
 // fallback window (browser app mode): quit when the page stops sending heartbeats

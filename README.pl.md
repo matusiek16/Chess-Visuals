@@ -24,7 +24,7 @@ Wszystko działa po stronie klienta. Podczas partii rozszerzenie zmienia tylko w
 
 Wszystko idzie na `main`. Loadery użytkowników zawsze pobierają najnowszy commit z `main` (przy starcie i co 6 godzin).
 
-Wydanie: podbij `version` w `manifest.json` i dopisz sekcję `## X.Y.Z` w [CHANGELOG.md](CHANGELOG.md). Po pushu na `main` GitHub Actions sam utworzy wydanie `vX.Y.Z` z paczką rozszerzenia i `ChessVisualsLoader.exe` (`.github/workflows/release.yml`).
+Każdy push na `main` buduje wydanie `vX.Y.Z` dla `version` z `manifest.json`, z paczką rozszerzenia i `ChessVisualsLoader.exe` (`.github/workflows/release.yml`). Opis wydania pochodzi z sekcji `## X.Y.Z` w [CHANGELOG.md](CHANGELOG.md). Nowa wersja to nowe wydanie, a kolejny push z tą samą wersją podmienia jej wydanie.
 
 ## Wsparcie
 

@@ -7,6 +7,7 @@ and helps you add it to the browser you choose (Chrome, Edge, Brave, Opera, Oper
 - Loader settings: `%LOCALAPPDATA%\ChessVisuals\loader.json`, log: `loader.log`.
 - Automatic updates: an entry in `HKCU\...\Run` starts `ChessVisualsLoader.exe --silent`
   (no window; checks at login and every 6 hours). You can turn it off in the loader.
+- Language: Polish on a Polish Windows, English everywhere else (`CV_LANG=pl` or `CV_LANG=en` overrides it).
 - Version source: the newest commit on the repository's `main` branch.
 - Every minute the extension compares the files in its folder with what it has loaded and reloads itself.
 
@@ -21,4 +22,4 @@ The script copies the extension's shared `ui.css`, icons, fonts and logo into `l
 `ChessVisualsLoader.exe` (a WebView2 window; without WebView2, Edge in app mode; `--console` gives a text menu).
 
 Without a repository name, the loader asks for one on first run.
-`.github/workflows/release.yml` creates a release with the extension zip and the loader when a new `version` in `manifest.json` lands on `main`.
+`.github/workflows/release.yml` builds the release (extension zip and loader) for the `version` in `manifest.json` on every push to `main`.

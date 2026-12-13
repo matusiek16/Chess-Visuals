@@ -24,7 +24,7 @@ Everything runs client-side. During a game the extension only changes how the pa
 
 Everything goes to `main`. Users' loaders always install the newest commit on `main` (at startup and every 6 hours).
 
-To make a release, bump `version` in `manifest.json` and add a `## X.Y.Z` section to [CHANGELOG.md](CHANGELOG.md). After the push to `main`, GitHub Actions creates release `vX.Y.Z` with the extension zip and `ChessVisualsLoader.exe` (`.github/workflows/release.yml`).
+Every push to `main` builds release `vX.Y.Z` for the `version` in `manifest.json`, with the extension zip and `ChessVisualsLoader.exe` (`.github/workflows/release.yml`). Release notes come from the `## X.Y.Z` section of [CHANGELOG.md](CHANGELOG.md). Bump the version for a new release; pushing again with the same version replaces that release.
 
 ## Support
 

@@ -120,3 +120,9 @@ func removeRunAtLogin() error {
 	return hidden(exec.Command("reg", "delete", runKey, "/v", "ChessVisualsLoader", "/f")).Run()
 }
 func startBackground(exe string) { _ = hidden(exec.Command(exe, "--silent")).Start() }
+
+// Polish Windows: the user's UI language has primary language id 0x15 (LANG_POLISH)
+func systemPolish() bool {
+	id, _, _ := syscallDLL("kernel32.dll").NewProc("GetUserDefaultUILanguage").Call()
+	return id&0x3ff == 0x15
+}

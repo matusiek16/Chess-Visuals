@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"strings"
 )
 
 // non-Windows build: only for testing the download/update logic
@@ -47,3 +48,12 @@ func openAppWindow(url string) bool {
 	return true
 }
 func openWeb(url string) { fmt.Println("[web]", url) }
+
+func systemPolish() bool {
+	for _, k := range []string{"LC_ALL", "LC_MESSAGES", "LANG"} {
+		if v := os.Getenv(k); v != "" {
+			return strings.HasPrefix(strings.ToLower(v), "pl")
+		}
+	}
+	return false
+}

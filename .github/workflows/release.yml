@@ -1,5 +1,6 @@
-# Every push to main whose manifest.json version has no release yet -> release vX.Y.Z
+# Every push to main (re)builds release vX.Y.Z for the version in manifest.json, from that commit,
 # with the extension zip and the Windows loader. Notes come from that version's section in CHANGELOG.md.
+# A new version gets a new release; the same version gets its release replaced, so it always matches main.
 # The loader itself always installs the newest commit on main; releases are for manual downloads.
 name: release
 on:
@@ -8,6 +9,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: release
+  cancel-in-progress: true
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -20,14 +24,11 @@ jobs:
         run: |
           v=$(jq -r .version manifest.json)
           echo "version=$v" >> "$GITHUB_OUTPUT"
-          if git rev-parse -q --verify "refs/tags/v$v" >/dev/null; then echo "new=false" >> "$GITHUB_OUTPUT"; else echo "new=true" >> "$GITHUB_OUTPUT"; fi
-      - if: steps.v.outputs.new == 'true'
-        uses: actions/setup-go@v5
+      - uses: actions/setup-go@v5
         with:
           go-version: '1.24'
           cache-dependency-path: loader/go.sum
       - name: Extension zip and loader
-        if: steps.v.outputs.new == 'true'
         run: |
           v=${{ steps.v.outputs.version }}
           zip -qr "chess-visuals-$v.zip" manifest.json background.js i18n.js i18n-en.js settings.js skin.js tweaks.js \
@@ -36,8 +37,14 @@ jobs:
           OUT="$PWD/ChessVisualsLoader.exe" bash tools/build-loader.sh "${GITHUB_REPOSITORY}"
           awk -v v="$v" '$0 ~ "^## " {p = index($0, v) > 0; next} p' CHANGELOG.md > notes.md || true
           [ -s notes.md ] || echo "Chess Visuals $v" > notes.md
-      - if: steps.v.outputs.new == 'true'
-        uses: softprops/action-gh-release@v2
+      - name: Remove the old release of this version (and the retired "loader" release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete "v${{ steps.v.outputs.version }}" --cleanup-tag --yes || true
+          gh release delete loader --cleanup-tag --yes || true
+          for t in "v${{ steps.v.outputs.version }}" loader; do git push --delete origin "$t" 2>/dev/null || true; done
+      - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.v.outputs.version }}
           target_commitish: ${{ github.sha }}

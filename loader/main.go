@@ -23,7 +23,7 @@ import (
 // set at build time: -ldflags "-X main.defaultRepo=owner/name"
 var defaultRepo = ""
 
-const loaderVersion = "1.0.0"
+const loaderVersion = "1.1.0"
 const checkEvery = 6 * time.Hour
 
 type Config struct {
@@ -99,7 +99,7 @@ func getJSON(url string, v any) (int, error) {
 	}
 	defer res.Body.Close()
 	if res.StatusCode != 200 {
-		return res.StatusCode, fmt.Errorf("GitHub odpowiedział %d", res.StatusCode)
+		return res.StatusCode, fmt.Errorf(tr("GitHub odpowiedział %d", "GitHub returned %d"), res.StatusCode)
 	}
 	return 200, json.NewDecoder(res.Body).Decode(v)
 }
@@ -127,7 +127,7 @@ func latest(repo string) (source, error) {
 	}
 	if _, err := getJSON(apiBase+"/repos/"+repo, &info); err != nil {
 		if strings.Contains(err.Error(), "404") {
-			return source{}, fmt.Errorf("nie ma takiego publicznego repozytorium: %s", repo)
+			return source{}, fmt.Errorf(tr("nie ma takiego publicznego repozytorium: %s", "no such public repository: %s"), repo)
 		}
 		return source{}, err
 	}
@@ -154,7 +154,7 @@ func download(url string) ([]byte, error) {
 	}
 	defer res.Body.Close()
 	if res.StatusCode != 200 {
-		return nil, fmt.Errorf("pobieranie: HTTP %d", res.StatusCode)
+		return nil, fmt.Errorf(tr("pobieranie: HTTP %d", "download: HTTP %d"), res.StatusCode)
 	}
 	return io.ReadAll(io.LimitReader(res.Body, 300<<20))
 }
@@ -163,7 +163,7 @@ func download(url string) ([]byte, error) {
 func unpack(data []byte, dst string) (string, error) {
 	zr, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
 	if err != nil {
-		return "", fmt.Errorf("uszkodzony plik zip: %w", err)
+		return "", fmt.Errorf(tr("uszkodzony plik zip: %w", "broken zip file: %w"), err)
 	}
 	root, depth := "", 1<<30
 	for _, f := range zr.File {
@@ -175,7 +175,7 @@ func unpack(data []byte, dst string) (string, error) {
 		}
 	}
 	if depth == 1<<30 {
-		return "", errors.New("w paczce nie ma manifest.json, to nie jest rozszerzenie")
+		return "", errors.New(tr("w paczce nie ma manifest.json, to nie jest rozszerzenie", "the package has no manifest.json, it is not an extension"))
 	}
 	for _, f := range zr.File {
 		if !strings.HasPrefix(f.Name, root) || f.FileInfo().IsDir() {
@@ -187,7 +187,7 @@ func unpack(data []byte, dst string) (string, error) {
 		}
 		target := filepath.Join(dst, filepath.FromSlash(rel))
 		if !strings.HasPrefix(target, filepath.Clean(dst)+string(os.PathSeparator)) {
-			return "", fmt.Errorf("niebezpieczna ścieżka w zipie: %s", f.Name)
+			return "", fmt.Errorf(tr("niebezpieczna ścieżka w zipie: %s", "unsafe path in zip: %s"), f.Name)
 		}
 		if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
 			return "", err
@@ -268,7 +268,7 @@ func copyTree(src, dst string) error {
 // check and install; returns true when something new was installed
 func update(c *Config, verbose bool) (bool, error) {
 	if c.Repo == "" {
-		return false, errors.New("nie ustawiono repozytorium")
+		return false, errors.New(tr("nie ustawiono repozytorium", "no repository set"))
 	}
 	src, err := latest(c.Repo)
 	if err != nil {
@@ -279,12 +279,12 @@ func update(c *Config, verbose bool) (bool, error) {
 	_, statErr := os.Stat(filepath.Join(extDir(), "manifest.json"))
 	if src.Ref == c.InstalledRef && statErr == nil {
 		if verbose {
-			fmt.Printf("Masz najnowszą wersję (%s).\n", label(*c))
+			fmt.Printf(tr("Masz najnowszą wersję (%s).\n", "You have the latest version (%s).\n"), label(*c))
 		}
 		return false, nil
 	}
 	if verbose {
-		fmt.Printf("Pobieram %s z github.com/%s…\n", src.Label, c.Repo)
+		fmt.Printf(tr("Pobieram %s z github.com/%s…\n", "Downloading %s from github.com/%s…\n"), src.Label, c.Repo)
 	}
 	ver, err := install(src)
 	if err != nil {
@@ -294,14 +294,14 @@ func update(c *Config, verbose bool) (bool, error) {
 	saveConfig(*c)
 	logf("installed %s (%s)", ver, src.Label)
 	if verbose {
-		fmt.Printf("Zainstalowano Chess Visuals %s (%s).\n", ver, src.Label)
+		fmt.Printf(tr("Zainstalowano Chess Visuals %s (%s).\n", "Installed Chess Visuals %s (%s).\n"), ver, src.Label)
 	}
 	return true, nil
 }
 
 func label(c Config) string {
 	if c.InstalledVersion == "" {
-		return "brak"
+		return tr("brak", "none")
 	}
 	ref := c.InstalledRef
 	if len(ref) > 12 {
@@ -318,9 +318,9 @@ func ask(prompt string) string {
 	return strings.TrimSpace(s)
 }
 func yes(prompt string, def bool) bool {
-	hint := " [T/n] "
+	hint := tr(" [T/n] ", " [Y/n] ")
 	if !def {
-		hint = " [t/N] "
+		hint = tr(" [t/N] ", " [y/N] ")
 	}
 	a := strings.ToLower(ask(prompt + hint))
 	if a == "" {
@@ -328,12 +328,12 @@ func yes(prompt string, def bool) bool {
 	}
 	return strings.HasPrefix(a, "t") || strings.HasPrefix(a, "y")
 }
-func pause() { ask("\nNaciśnij Enter…") }
+func pause() { ask(tr("\nNaciśnij Enter…", "\nPress Enter…")) }
 
 func chooseRepo(c *Config) {
 	for {
 		def := c.Repo
-		p := "Repozytorium GitHub z rozszerzeniem (np. nazwa/chess-visuals)"
+		p := tr("Repozytorium GitHub z rozszerzeniem (np. nazwa/chess-visuals)", "GitHub repository with the extension (e.g. name/chess-visuals)")
 		if def != "" {
 			p += " [" + def + "]"
 		}
@@ -346,27 +346,27 @@ func chooseRepo(c *Config) {
 			saveConfig(*c)
 			return
 		}
-		fmt.Println("To nie wygląda jak repozytorium. Wpisz właściciel/nazwa albo link do github.com.")
+		fmt.Println(tr("To nie wygląda jak repozytorium. Wpisz właściciel/nazwa albo link do github.com.", "That doesn't look like a repository. Enter owner/name or a github.com link."))
 	}
 }
 
 func chooseBrowsers(c *Config) {
 	found := detectBrowsers()
 	if len(found) == 0 {
-		fmt.Println("Nie znalazłem żadnej przeglądarki opartej na Chromium (Chrome, Edge, Brave, Opera, Vivaldi).")
-		fmt.Println("Rozszerzenie i tak zostanie pobrane do folderu:", extDir())
+		fmt.Println(tr("Nie znalazłem żadnej przeglądarki opartej na Chromium (Chrome, Edge, Brave, Opera, Vivaldi).", "No Chromium-based browser found (Chrome, Edge, Brave, Opera, Vivaldi)."))
+		fmt.Println(tr("Rozszerzenie i tak zostanie pobrane do folderu:", "The extension will still be downloaded to the folder:"), extDir())
 		return
 	}
-	fmt.Println("\nW jakiej przeglądarce chcesz Chess Visuals?")
+	fmt.Println(tr("\nW jakiej przeglądarce chcesz Chess Visuals?", "\nWhich browser do you want Chess Visuals in?"))
 	for i, b := range found {
 		mark := ""
 		if contains(c.Browsers, b.ID) {
-			mark = "  (wybrana)"
+			mark = tr("  (wybrana)", "  (selected)")
 		}
 		fmt.Printf("  %d. %s%s\n", i+1, b.Name, mark)
 	}
 	for {
-		a := ask("Numer (kilka po przecinku, np. 1,3; Enter = 1): ")
+		a := ask(tr("Numer (kilka po przecinku, np. 1,3; Enter = 1): ", "Number (several separated by commas, e.g. 1,3; Enter = 1): "))
 		if a == "" {
 			a = "1"
 		}
@@ -387,7 +387,7 @@ func chooseBrowsers(c *Config) {
 			saveConfig(*c)
 			return
 		}
-		fmt.Println("Wpisz numery z listy.")
+		fmt.Println(tr("Wpisz numery z listy.", "Enter numbers from the list."))
 	}
 }
 
@@ -420,7 +420,7 @@ func browserNames(c Config) string {
 		}
 	}
 	if len(n) == 0 {
-		return "nie wybrano"
+		return tr("nie wybrano", "none selected")
 	}
 	return strings.Join(n, ", ")
 }
@@ -436,12 +436,12 @@ func addToBrowsers(c *Config) {
 		fmt.Printf("\n=== %s ===\n", b.Name)
 		copyToClipboard(dir)
 		openURL(*b, b.ExtURL)
-		fmt.Printf("Otwieram %s w %s.\n", b.ExtURL, b.Name)
-		fmt.Println("  1. Włącz „Tryb dewelopera” (przełącznik na stronie rozszerzeń).")
-		fmt.Println("  2. Kliknij „Załaduj rozpakowane” (Load unpacked).")
-		fmt.Println("  3. Wklej ścieżkę (Ctrl+V, jest już w schowku) i wybierz folder:")
+		fmt.Printf(tr("Otwieram %s w %s.\n", "Opening %s in %s.\n"), b.ExtURL, b.Name)
+		fmt.Println(tr("  1. Włącz „Tryb dewelopera” (przełącznik na stronie rozszerzeń).", "  1. Turn on \"Developer mode\" (the switch on the extensions page)."))
+		fmt.Println(tr("  2. Kliknij „Załaduj rozpakowane” (Load unpacked).", "  2. Click \"Load unpacked\"."))
+		fmt.Println(tr("  3. Wklej ścieżkę (Ctrl+V, jest już w schowku) i wybierz folder:", "  3. Paste the path (Ctrl+V, it's already on the clipboard) and select the folder:"))
 		fmt.Println("     " + dir)
-		fmt.Println("Zrobisz to tylko raz. Aktualizacje trafiają do tego samego folderu, a rozszerzenie samo się przeładowuje.")
+		fmt.Println(tr("Zrobisz to tylko raz. Aktualizacje trafiają do tego samego folderu, a rozszerzenie samo się przeładowuje.", "You only do this once. Updates go to the same folder and the extension reloads itself."))
 		if !contains(c.Added, id) {
 			c.Added = append(c.Added, id)
 		}
@@ -457,7 +457,7 @@ func setAutoUpdate(c *Config, on bool) {
 			err = setRunAtLogin(exe)
 		}
 		if err != nil {
-			fmt.Println("Nie udało się włączyć automatycznych aktualizacji:", err)
+			fmt.Println(tr("Nie udało się włączyć automatycznych aktualizacji:", "Could not turn on automatic updates:"), err)
 			return
 		}
 		startBackground(exe)
@@ -494,55 +494,55 @@ func installSelf() (string, error) {
 }
 
 func firstRun(c *Config) {
-	fmt.Println("Pierwsze uruchomienie. Ustawmy wszystko w trzech krokach.")
+	fmt.Println(tr("Pierwsze uruchomienie. Ustawmy wszystko w trzech krokach.", "First run. Let's set everything up in three steps."))
 	if c.Repo == "" {
 		chooseRepo(c)
 	} else {
-		fmt.Println("Repozytorium:", c.Repo)
+		fmt.Println(tr("Repozytorium:", "Repository:"), c.Repo)
 	}
 	chooseBrowsers(c)
 	if _, err := update(c, true); err != nil {
-		fmt.Println("Błąd:", err)
+		fmt.Println(tr("Błąd:", "Error:"), err)
 		pause()
 		return
 	}
 	addToBrowsers(c)
-	if yes("\nSprawdzać aktualizacje automatycznie (przy starcie Windows i co 6 godzin)?", true) {
+	if yes(tr("\nSprawdzać aktualizacje automatycznie (przy starcie Windows i co 6 godzin)?", "\nCheck for updates automatically (at Windows startup and every 6 hours)?"), true) {
 		setAutoUpdate(c, true)
-		fmt.Println("Włączone. Loader działa w tle bez okna i aktualizuje rozszerzenie.")
+		fmt.Println(tr("Włączone. Loader działa w tle bez okna i aktualizuje rozszerzenie.", "On. The loader runs in the background without a window and updates the extension."))
 	}
 }
 
 func menu(c *Config) {
 	for {
-		auto := "WYŁĄCZONE"
+		auto := tr("WYŁĄCZONE", "OFF")
 		if c.AutoUpdate {
-			auto = "WŁĄCZONE"
+			auto = tr("WŁĄCZONE", "ON")
 		}
 		fmt.Printf("\nChess Visuals Loader %s\n", loaderVersion)
-		fmt.Println("  Repozytorium:   github.com/" + c.Repo)
-		fmt.Println("  Przeglądarki:   " + browserNames(*c))
-		fmt.Println("  Zainstalowane:  " + label(*c))
+		fmt.Println(tr("  Repozytorium:   github.com/", "  Repository:     github.com/") + c.Repo)
+		fmt.Println(tr("  Przeglądarki:   ", "  Browsers:       ") + browserNames(*c))
+		fmt.Println(tr("  Zainstalowane:  ", "  Installed:      ") + label(*c))
 		fmt.Println("  Folder:         " + extDir())
 		fmt.Println()
-		fmt.Println("  1. Sprawdź aktualizacje")
-		fmt.Println("  2. Dodaj rozszerzenie do przeglądarki (jednorazowo)")
-		fmt.Println("  3. Wybierz przeglądarki")
-		fmt.Println("  4. Automatyczne aktualizacje: " + auto)
-		fmt.Println("  5. Zmień repozytorium")
-		fmt.Println("  6. Otwórz folder rozszerzenia")
-		fmt.Println("  7. Zainstaluj od nowa (pobierz jeszcze raz)")
-		fmt.Println("  0. Wyjście")
-		switch ask("Wybierz: ") {
+		fmt.Println(tr("  1. Sprawdź aktualizacje", "  1. Check for updates"))
+		fmt.Println(tr("  2. Dodaj rozszerzenie do przeglądarki (jednorazowo)", "  2. Add the extension to a browser (one time)"))
+		fmt.Println(tr("  3. Wybierz przeglądarki", "  3. Choose browsers"))
+		fmt.Println(tr("  4. Automatyczne aktualizacje: ", "  4. Automatic updates: ") + auto)
+		fmt.Println(tr("  5. Zmień repozytorium", "  5. Change repository"))
+		fmt.Println(tr("  6. Otwórz folder rozszerzenia", "  6. Open the extension folder"))
+		fmt.Println(tr("  7. Zainstaluj od nowa (pobierz jeszcze raz)", "  7. Reinstall (download again)"))
+		fmt.Println(tr("  0. Wyjście", "  0. Exit"))
+		switch ask(tr("Wybierz: ", "Choose: ")) {
 		case "1":
 			if _, err := update(c, true); err != nil {
-				fmt.Println("Błąd:", err)
+				fmt.Println(tr("Błąd:", "Error:"), err)
 			}
 		case "2":
 			addToBrowsers(c)
 		case "3":
 			chooseBrowsers(c)
-			if yes("Dodać rozszerzenie do wybranych przeglądarek teraz?", true) {
+			if yes(tr("Dodać rozszerzenie do wybranych przeglądarek teraz?", "Add the extension to the selected browsers now?"), true) {
 				addToBrowsers(c)
 			}
 		case "4":
@@ -552,8 +552,8 @@ func menu(c *Config) {
 			chooseRepo(c)
 			c.InstalledRef = ""
 			if _, err := update(c, true); err != nil {
-				fmt.Println("Błąd:", err)
-				fmt.Println("Zostaje poprzednie repozytorium:", prev.Repo)
+				fmt.Println(tr("Błąd:", "Error:"), err)
+				fmt.Println(tr("Zostaje poprzednie repozytorium:", "Keeping the previous repository:"), prev.Repo)
 				*c = prev
 				saveConfig(*c)
 			}
@@ -562,7 +562,7 @@ func menu(c *Config) {
 		case "7":
 			c.InstalledRef = ""
 			if _, err := update(c, true); err != nil {
-				fmt.Println("Błąd:", err)
+				fmt.Println(tr("Błąd:", "Error:"), err)
 			}
 		case "0", "q", "":
 			return
@@ -628,13 +628,13 @@ func consoleMain() {
 	in = bufio.NewReader(os.Stdin)
 	logFile = io.Discard
 	fmt.Println("Chess Visuals Loader " + loaderVersion)
-	fmt.Println("Pobiera rozszerzenie z GitHuba i trzyma je aktualne. Wszystko zostaje na tym komputerze.")
+	fmt.Println(tr("Pobiera rozszerzenie z GitHuba i trzyma je aktualne. Wszystko zostaje na tym komputerze.", "Downloads the extension from GitHub and keeps it up to date. Everything stays on this computer."))
 	c := loadConfig()
 	if c.InstalledVersion == "" || len(c.Browsers) == 0 {
 		firstRun(&c)
 	} else if c.AutoUpdate {
 		if _, err := update(&c, true); err != nil {
-			fmt.Println("Błąd:", err)
+			fmt.Println(tr("Błąd:", "Error:"), err)
 		}
 	}
 	menu(&c)
