@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.1
+
+- Fix: the "Game Review (Chess Visuals)" button opened chess.com's own review as well. It now opens only the Chess Visuals Analyzer, with mouse, touch and keyboard.
+
 ## 2.2.0
 
 - **Page style** for the whole chess.com site:

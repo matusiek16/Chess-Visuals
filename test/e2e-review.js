@@ -35,6 +35,11 @@ const MODAL = `
   // the window appears later, like at the end of a real game
   await page.evaluate((html) => document.body.insertAdjacentHTML('beforeend', html), MODAL.replace(/<script>.*<\/script>/s, ''));
   await page.evaluate(() => document.getElementById('orig').addEventListener('click', () => { window.__orig = (window.__orig || 0) + 1; }));
+  // like chess.com: handlers on the document that react to any element with the review button's class
+  await page.evaluate(() => {
+    const hit = (e) => { if (e.target.closest('.game-over-review-button-component, [href*="review"]')) window.__delegated = (window.__delegated || 0) + 1; };
+    for (const t of ['pointerdown', 'mousedown', 'mouseup', 'click']) { document.addEventListener(t, hit, true); document.addEventListener(t, hit); }
+  });
   await page.waitForTimeout(400);
   console.log('buttons:', await page.locator('.cfx-rv').count(), '| labels:', await page.$$eval('.game-over-buttons-component > button', (b) => b.map((x) => x.textContent.trim())));
   await page.locator('.board-modal-container-container').screenshot({ path: OUT + 'review-buttons.png' });
@@ -43,6 +48,11 @@ const MODAL = `
   // ours opens the Analyzer for this game, without firing chess.com's handler
   const [tab] = await Promise.all([ctx.waitForEvent('page'), page.click('.cfx-rv')]);
   await tab.waitForLoadState(); console.log('opened:', tab.url().replace(/^chrome-extension:\/\/\w+/, 'ext:'), '| orig clicks still', await page.evaluate(() => window.__orig));
+  await page.evaluate(() => { window.__delegated = 0; });
+  const [tabK] = await Promise.all([ctx.waitForEvent('page'), page.click('.cfx-rv')]); await tabK.close();
+  console.log('chess.com document handlers fired by our button (want 0):', await page.evaluate(() => window.__delegated));
+  await page.focus('.cfx-rv'); const [tabE] = await Promise.all([ctx.waitForEvent('page'), page.keyboard.press('Enter')]); await tabE.close();
+  console.log('Enter opens the Analyzer: ok');
   // re-render of the window does not duplicate
   await page.waitForTimeout(300); console.log('no duplicates:', await page.locator('.cfx-rv').count());
   // side panel after the game: the big review link is split in two halves

@@ -407,9 +407,7 @@
     addTag(btn, 'chess.com');
     addTag(twin, 'Chess Visuals');
     const scope = btn.closest(GAMEOVER) || document;
-    const go = (e) => { e.preventDefault(); e.stopImmediatePropagation(); openAnalyzer(btn, scope); };
-    twin.addEventListener('click', go, true);
-    twin.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') go(e); });
+    twin.__cfxGo = () => openAnalyzer(btn, scope);
     if (pairMode) {
       const pair = document.createElement('div');
       pair.className = 'cfx-rv-pair';
@@ -428,6 +426,21 @@
       for (const btn of document.querySelectorAll('a[href*="review"], button'))
         if (!btn.closest(GAMEOVER) && fresh(btn)) addTwin(btn, true);
   }
+  // Our button is a copy of chess.com's, with the same classes. chess.com also listens for clicks higher up
+  // (on the document), so a click on our copy would open their review too. Stop every pointer, mouse, touch
+  // and key event on our button at the window, before any page listener sees it, and open only the Analyzer.
+  const twinOf = (e) => (e.target && e.target.closest ? e.target.closest('.cfx-rv') : null);
+  const guard = (e) => {
+    const t = twinOf(e);
+    if (!t) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.stopImmediatePropagation();
+    if (e.cancelable && e.type !== 'pointerdown' && e.type !== 'mousedown' && e.type !== 'touchstart') e.preventDefault();
+    if ((e.type === 'click' || e.type === 'keydown') && t.__cfxGo) t.__cfxGo();
+  };
+  if (!OWN_PAGE) for (const type of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click', 'auxclick', 'dblclick', 'keydown'])
+    window.addEventListener(type, guard, { capture: true, passive: false });
+
   let rvTimer = 0;
   if (!OWN_PAGE) {
     new MutationObserver(() => { if (!rvTimer) rvTimer = setTimeout(() => { rvTimer = 0; reviewButtons(); }, 120); })
