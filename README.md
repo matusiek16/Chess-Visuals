@@ -14,15 +14,15 @@ Wszystko działa po stronie klienta. Podczas partii rozszerzenie zmienia tylko w
 
 ## Instalacja
 
-**Windows, z automatycznymi aktualizacjami:** pobierz [ChessVisualsLoader.exe](https://github.com/matusiek16/Chess-Visuals/releases/download/loader/ChessVisualsLoader.exe), uruchom i postępuj według kroków w oknie. Loader sam pobiera najnowszą wersję z gałęzi `main`.
+**Windows, z automatycznymi aktualizacjami:** pobierz [ChessVisualsLoader.exe](https://github.com/matusiek16/Chess-Visuals/releases/latest/download/ChessVisualsLoader.exe), uruchom i postępuj według kroków w oknie. Loader sam pobiera najnowszą wersję z gałęzi `main`.
 
-**Ręcznie:** kliknij „Code” → „Download ZIP”, rozpakuj, wejdź w `chrome://extensions`, włącz „Tryb dewelopera”, kliknij „Załaduj rozpakowane” i wskaż folder z plikiem `manifest.json`.
+**Ręcznie:** pobierz `chess-visuals-*.zip` z [Releases](https://github.com/matusiek16/Chess-Visuals/releases/latest) (albo „Code” → „Download ZIP”), rozpakuj, wejdź w `chrome://extensions`, włącz „Tryb dewelopera”, kliknij „Załaduj rozpakowane” i wskaż folder z plikiem `manifest.json`.
 
 ## Nowa wersja
 
-Wszystko idzie na `main`. Każdy commit na `main` to nowa wersja: loadery użytkowników pobiorą ją same (sprawdzają co 6 godzin i przy starcie). Warto przy tym podbić `version` w `manifest.json`.
+Wszystko idzie na `main`. Loadery użytkowników zawsze pobierają najnowszy commit z `main` (przy starcie i co 6 godzin).
 
-Zmiana w `loader/` przebudowuje `ChessVisualsLoader.exe` (`.github/workflows/loader.yml`) i podmienia go w wydaniu `loader`.
+Wydanie: podbij `version` w `manifest.json` i dopisz sekcję `## X.Y.Z` w [CHANGELOG.md](CHANGELOG.md). Po pushu na `main` GitHub Actions sam utworzy wydanie `vX.Y.Z` z paczką rozszerzenia i `ChessVisualsLoader.exe` (`.github/workflows/release.yml`).
 
 ## Wsparcie
 

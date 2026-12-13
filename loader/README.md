@@ -21,4 +21,4 @@ Skrypt kopiuje do `loader/web` wspólne `ui.css`, ikony, fonty i logo rozszerzen
 `ChessVisualsLoader.exe` (okno WebView2; gdy go brak, Edge w trybie aplikacji; `--console` daje menu tekstowe).
 
 Bez nazwy repozytorium loader zapyta o repozytorium przy pierwszym uruchomieniu.
-Loader `.exe` buduje `.github/workflows/loader.yml` przy każdej zmianie w `loader/` i wrzuca go do wydania `loader`.
+Wydanie z paczką i loaderem tworzy `.github/workflows/release.yml`, gdy na `main` pojawi się nowa `version` w `manifest.json`.
