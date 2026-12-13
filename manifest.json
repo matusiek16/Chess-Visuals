@@ -1,0 +1,77 @@
+{
+  "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3/tB0rYlFMOKPvgZqZDpvhS1KMKZOsnRXwnqzPfVfJ3LCfUD/NJTWANKHX/qREizblO+kyCqQeysb+agP0ST5T1c1Dfc8SC+RDzlZ320xzn+WOAyIaHYoiptHBeDh/J0Y8wsoleDHl4n7U2KIHOz9+KJn0Tocp9b3Q2CtXdPto/tP0mb6ze3Z14NNaTbOi9A4wC+bv7IXsHvVmpWty3A2L2mbFP7ap+jaEHU2tlW4l9Qm6DYADdc2G8ioKgtecrywF1fCQkRtOc9DlxJXwXvp9nfwoR+6X3X9e+I4B0Iwywwzr7B5G+pr6OLi+zKC2WNpq3GOdHN//KSW+RIeFDKiQIDAQAB",
+  "name": "Chess Visuals",
+  "short_name": "Chess FX",
+  "version": "2.1.0",
+  "description": "Efekty bicia, strzałki i wygląd planszy na chess.com oraz darmowa analiza zakończonych partii. Wszystko po stronie klienta.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "downloads",
+    "downloads.ui",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.chess.com/*",
+        "https://chess.com/*"
+      ],
+      "js": [
+        "i18n-en.js",
+        "i18n.js",
+        "settings.js",
+        "skin.js",
+        "tweaks.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_end",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Chess Visuals",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*.woff2"
+      ],
+      "matches": [
+        "https://www.chess.com/*",
+        "https://chess.com/*"
+      ],
+      "use_dynamic_url": true
+    }
+  ],
+  "host_permissions": [
+    "https://api.chess.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

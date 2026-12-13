@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="chessfx">
+<head>
+<meta charset="utf-8">
+<title>Chess Visuals Loader</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  html, body { height: 100%; overflow: hidden; }
+  .path { font: 12.5px/1.5 var(--font-mono); color: var(--color-fg-2); word-break: break-all; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .pill-ok { background: rgb(129 182 76 / .14); color: #9fd16b; }
+  .pill-new { background: rgb(240 196 25 / .14); color: #f0c419; }
+  .pill-off { background: var(--color-ink-3); color: var(--color-fg-3); }
+  .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .step-num { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; flex: none; font-size: 12px; font-weight: 700;
+    background: var(--color-ink-3); color: var(--color-fg-2); border: 1px solid var(--color-line); }
+  .step.done .step-num { background: #81b64c; color: #10140b; border-color: transparent; }
+  .step.now .step-num { border-color: #81b64c; color: #9fd16b; }
+  .input { height: 34px; padding: 0 10px; border-radius: 8px; background: var(--color-ink-1); border: 1px solid var(--color-line);
+    color: var(--color-fg); font: 13px var(--font-mono); outline: none; min-width: 0; transition: border-color .15s; }
+  .input:focus { border-color: rgb(129 182 76 / .6); }
+  .btn-main[disabled], .btn-quiet[disabled] { opacity: .55; pointer-events: none; }
+  .spin { animation: spin 1s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
+  .howto li { display: flex; gap: 10px; align-items: baseline; }
+  .howto li + li { margin-top: 6px; }
+  .howto b { color: var(--color-fg); font-weight: 600; }
+  .log { font: 12px/1.7 var(--font-mono); color: var(--color-fg-3); white-space: pre-wrap; }
+  [data-page-el] { display: none; } [data-page-el].on { display: flex; }
+  .hero-ver { font-size: 30px; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; }
+</style>
+</head>
+<body class="bg-ink-1 text-fg antialiased">
+<div class="flex h-full">
+
+  <aside class="w-[240px] shrink-0 bg-ink-0 border-r border-line h-full flex flex-col">
+    <div class="flex items-center gap-2.5 h-16 px-5">
+      <span class="mark"><img src="mark.png" alt="" draggable="false"></span>
+      <span class="wordmark">Chess Visuals</span>
+    </div>
+    <nav class="flex-1 px-3 pt-4">
+      <div class="nav-label">Loader</div>
+      <div class="flex flex-col gap-0.5">
+        <a class="nav-item" data-page="home"><i data-lucide="house"></i><span>Przegląd</span><span class="meta" id="navHomeMeta"></span></a>
+        <a class="nav-item" data-page="browsers"><i data-lucide="app-window"></i><span>Przeglądarki</span><span class="meta" id="navBrowsersMeta"></span></a>
+        <a class="nav-item" data-page="updates"><i data-lucide="refresh-cw"></i><span>Aktualizacje</span></a>
+        <a class="nav-item" data-page="source"><i data-lucide="git-branch"></i><span>Źródło</span></a>
+      </div>
+    </nav>
+    <div class="px-3 py-3 border-t border-line">
+      <label class="nav-item">
+        <i data-lucide="refresh-cw"></i><span>Auto-aktualizacje</span>
+        <input type="checkbox" class="toggle toggle-primary toggle-xs ml-auto" id="autoQuick">
+      </label>
+      <div class="px-2.5 pt-2 font-mono text-[11px] text-fg-3" id="loaderVer"></div>
+    </div>
+  </aside>
+
+  <main class="flex-1 min-w-0 h-full overflow-y-auto scroll-thin">
+    <div class="max-w-[760px] mx-auto px-8 py-8">
+      <header class="flex items-end gap-4 mb-6 min-h-[68px]">
+        <div class="min-w-0">
+          <p class="text-xs text-fg-3 mb-1">Loader</p>
+          <h1 class="text-[28px] leading-tight font-medium" id="title"></h1>
+          <p class="text-sm text-fg-2 mt-1" id="lede"></p>
+        </div>
+      </header>
+
+      <!-- ===== Overview ===== -->
+      <section data-page-el="home" class="flex-col gap-4">
+        <div class="set-card p-5" id="setup">
+          <div class="set-label mb-1">Pierwsze kroki</div>
+          <p class="text-sm text-fg-3 mb-4">Trzy rzeczy i gotowe. Potem loader pilnuje aktualizacji sam.</p>
+          <ol class="flex flex-col gap-3">
+            <li class="step flex items-center gap-3" data-step="repo"><span class="step-num">1</span>
+              <div class="min-w-0 flex-1"><div class="text-sm font-medium">Wybierz źródło na GitHubie</div><div class="text-xs text-fg-3" data-sub></div></div>
+              <button class="btn-quiet" data-go="source">Ustaw</button></li>
+            <li class="step flex items-center gap-3" data-step="download"><span class="step-num">2</span>
+              <div class="min-w-0 flex-1"><div class="text-sm font-medium">Pobierz rozszerzenie</div><div class="text-xs text-fg-3" data-sub></div></div>
+              <button class="btn-main" data-act="update"><i data-lucide="download"></i>Pobierz</button></li>
+            <li class="step flex items-center gap-3" data-step="browser"><span class="step-num">3</span>
+              <div class="min-w-0 flex-1"><div class="text-sm font-medium">Dodaj do przeglądarki</div><div class="text-xs text-fg-3" data-sub></div></div>
+              <button class="btn-quiet" data-go="browsers">Wybierz</button></li>
+          </ol>
+        </div>
+
+        <div class="set-card p-5">
+          <div class="flex items-start gap-4">
+            <span class="grid place-items-center size-11 rounded-xl bg-primary/15 shrink-0"><img src="mark.png" alt="" class="size-7"></span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="hero-ver" id="heroVer">Chess Visuals</span>
+                <span id="heroPill"></span>
+              </div>
+              <p class="text-sm text-fg-3 mt-1.5" id="heroSub"></p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-5">
+            <button class="btn-main" id="heroBtn" data-act="update"><i data-lucide="refresh-cw"></i><span>Sprawdź aktualizacje</span></button>
+            <button class="btn-quiet" data-act="folder"><i data-lucide="folder-open"></i>Otwórz folder</button>
+          </div>
+        </div>
+
+        <div class="set-card">
+          <div class="set-row flex items-center gap-4">
+            <div class="min-w-0 flex-1">
+              <div class="set-label">Folder rozszerzenia</div>
+              <div class="path mt-0.5" id="folder"></div>
+            </div>
+            <button class="icon-btn w-8 shrink-0" data-act="copy" title="Kopiuj ścieżkę"><i data-lucide="copy"></i></button>
+          </div>
+          <div class="set-row flex items-center gap-4 soft-row">
+            <div class="min-w-0 flex-1">
+              <div class="set-label">Przeglądarki</div>
+              <div class="text-xs text-fg-3 mt-0.5" id="browsersSummary"></div>
+            </div>
+            <button class="btn-quiet" data-go="browsers">Zarządzaj<i data-lucide="chevron-right"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Browsers ===== -->
+      <section data-page-el="browsers" class="flex-col gap-4">
+        <div class="set-card" id="browserList"></div>
+        <div class="set-card px-5 py-4 text-sm text-fg-3 leading-6">
+          Przeglądarka dostaje rozszerzenie raz, przez „Załaduj rozpakowane”. Chrome od wersji 137 nie pozwala, żeby robił to za Ciebie program.
+          Aktualizacje trafiają potem do tego samego folderu, a rozszerzenie samo się przeładowuje.
+        </div>
+      </section>
+
+      <!-- ===== Updates ===== -->
+      <section data-page-el="updates" class="flex-col gap-4">
+        <div class="set-card">
+          <div class="set-row flex items-center gap-4">
+            <div class="min-w-0 flex-1">
+              <div class="set-label">Automatyczne aktualizacje</div>
+              <div class="text-xs text-fg-3 mt-0.5">Przy starcie Windows i co 6 godzin, w tle, bez okna</div>
+            </div>
+            <input type="checkbox" class="toggle toggle-primary toggle-sm" id="auto">
+          </div>
+          <div class="set-row flex items-center gap-4 soft-row">
+            <div class="min-w-0 flex-1">
+              <div class="set-label">Ostatnie sprawdzenie</div>
+              <div class="text-xs text-fg-3 mt-0.5" id="lastCheck"></div>
+            </div>
+            <button class="btn-quiet" data-act="check"><i data-lucide="search"></i>Sprawdź teraz</button>
+          </div>
+          <div class="set-row flex items-center gap-4 soft-row">
+            <div class="min-w-0 flex-1">
+              <div class="set-label">Zainstaluj od nowa</div>
+              <div class="text-xs text-fg-3 mt-0.5">Pobiera aktualną wersję jeszcze raz, gdy coś się popsuło</div>
+            </div>
+            <button class="btn-quiet" data-act="reinstall"><i data-lucide="rotate-ccw"></i>Pobierz ponownie</button>
+          </div>
+        </div>
+        <div class="set-card">
+          <header class="flex items-center gap-3 px-5 h-12 border-b border-line"><div class="set-label">Dziennik</div></header>
+          <div class="px-5 py-3 log" id="log"></div>
+        </div>
+      </section>
+
+      <!-- ===== Source ===== -->
+      <section data-page-el="source" class="flex-col gap-4">
+        <div class="set-card p-5">
+          <div class="set-label">Repozytorium GitHub</div>
+          <p class="text-xs text-fg-3 mt-0.5 mb-3">Publiczne repozytorium z rozszerzeniem. Wpisz właściciel/nazwa albo wklej link.</p>
+          <form class="flex gap-2" id="repoForm">
+            <input class="input flex-1" id="repo" placeholder="nazwa/chess-visuals" spellcheck="false" autocomplete="off">
+            <button class="btn-main" type="submit"><i data-lucide="check"></i>Zapisz i sprawdź</button>
+          </form>
+          <p class="text-sm mt-3 hidden" id="repoMsg"></p>
+        </div>
+        <div class="set-card">
+          <div class="set-row flex items-center gap-4">
+            <div class="min-w-0 flex-1">
+              <div class="set-label">Skąd brana jest wersja</div>
+              <div class="text-xs text-fg-3 mt-0.5 leading-5">Najnowsza wersja z gałęzi main.</div>
+            </div>
+            <button class="btn-quiet" data-act="github"><i data-lucide="external-link"></i>Otwórz na GitHubie</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<div id="toasts" class="fixed bottom-5 right-5 flex flex-col gap-2 items-end z-50"></div>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

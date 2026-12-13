@@ -1,0 +1,29 @@
+# Builds the Windows loader whenever it changes on main and puts it in the "loader" release:
+# https://github.com/<owner>/<repo>/releases/download/loader/ChessVisualsLoader.exe
+# The extension itself needs no build: the loader downloads main directly.
+name: loader
+on:
+  push:
+    branches: [main]
+    paths: ['loader/**', 'tools/build-loader.sh', 'ui.css', 'icons.js', 'icons/mark.png', 'fonts/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache-dependency-path: loader/go.sum
+      - name: Build (this repository built in as the default)
+        run: OUT="$PWD/ChessVisualsLoader.exe" bash tools/build-loader.sh "${GITHUB_REPOSITORY}"
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: loader
+          name: Loader (Windows)
+          body: Pobierz ChessVisualsLoader.exe i uruchom. Rozszerzenie pobiera się samo z gałęzi main i aktualizuje automatycznie.
+          make_latest: true
+          files: ChessVisualsLoader.exe

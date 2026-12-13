@@ -1,0 +1,165 @@
+@import "tailwindcss" source(none);
+@source "../popup.html";
+@source "../options.html";
+@source "../analysis.html";
+@source "../popup.js";
+@source "../options.js";
+@source "../analysis.js";
+@source "../loader/web/index.html";
+@source "../loader/web/app.js";
+@plugin "daisyui" { themes: false; logs: false; }
+/* Graphite ramp; the one accent is chess.com's board green */
+@plugin "daisyui/theme" {
+  name: "chessfx";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #19191b;
+  --color-base-200: #141415;
+  --color-base-300: #232325;
+  --color-base-content: #ededed;
+  --color-primary: #81b64c;
+  --color-primary-content: #10140b;
+  --color-secondary: #a1a1a6;
+  --color-secondary-content: #141415;
+  --color-accent: #81b64c;
+  --color-accent-content: #10140b;
+  --color-neutral: #232325;
+  --color-neutral-content: #ededed;
+  --color-info: #6aa6d8;
+  --color-info-content: #0b141c;
+  --color-success: #4cc38a;
+  --color-success-content: #08150e;
+  --color-warning: #e0b341;
+  --color-warning-content: #1c1503;
+  --color-error: #e5484d;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.875rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "CFX Inter", Inter, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "CFX Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --color-ink-0: #0f0f10;
+  --color-ink-1: #141415;
+  --color-ink-2: #19191b;
+  --color-ink-3: #232325;
+  --color-fg: #ededed;
+  --color-fg-2: #a1a1a6;
+  --color-fg-3: #85858b;
+  --color-line: rgb(237 237 237 / .08);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@font-face { font-family: "CFX Inter"; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; unicode-range: U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-21FF; }
+@font-face { font-family: "CFX Inter"; src: url("fonts/inter-latin-ext-400-normal.woff2") format("woff2"); font-weight: 400; unicode-range: U+0100-02BA,U+1E00-1E9F; }
+@font-face { font-family: "CFX Inter"; src: url("fonts/inter-latin-500-normal.woff2") format("woff2"); font-weight: 500; unicode-range: U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-21FF; }
+@font-face { font-family: "CFX Inter"; src: url("fonts/inter-latin-ext-500-normal.woff2") format("woff2"); font-weight: 500; unicode-range: U+0100-02BA,U+1E00-1E9F; }
+@font-face { font-family: "CFX Inter"; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600 900; unicode-range: U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-21FF; }
+@font-face { font-family: "CFX Inter"; src: url("fonts/inter-latin-ext-600-normal.woff2") format("woff2"); font-weight: 600 900; unicode-range: U+0100-02BA,U+1E00-1E9F; }
+@font-face { font-family: "CFX Mono"; src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400 700; }
+
+@layer base {
+  html { background: var(--color-ink-1); }
+  body { font-feature-settings: "cv11", "ss01"; }
+  :focus-visible { outline: 2px solid rgb(129 182 76 / .7); outline-offset: 2px; }
+}
+
+/* unlayered on purpose: Chrome injects its own font rule into extension pages */
+body { font-family: var(--font-sans); }
+
+@layer components {
+  .lucide { width: 16px; height: 16px; stroke-width: 2; flex: none; }
+
+  /* shared surfaces (also used by the analysis page) */
+  .app-bg { background: var(--color-ink-1); }
+  .glass { background: var(--color-ink-1); }
+  .panel { background: var(--color-ink-2); border: 1px solid var(--color-line); border-radius: 14px; }
+  .panel-hover { transition: background-color .15s var(--ease-out), border-color .15s var(--ease-out); }
+  .panel-hover:hover { background: var(--color-ink-3); }
+  .soft-row { border-top: 1px solid var(--color-line); }
+  .soft-row:first-child { border-top: 0; }
+  .fade-up { animation: fade-up .35s var(--ease-out) both; }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .text-gradient { color: var(--color-primary); }
+
+  /* the mark: a flat pawn on chess.com green */
+  .logo-tile { display: grid; place-items: center; border-radius: 8px; background: #81b64c; color: #10140b; }
+  .logo-tile .lucide { stroke-width: 2; }
+  .mark { display: grid; place-items: center; width: 22px; height: 28px; flex: none; }
+  .mark img { width: 28px; height: 28px; object-fit: contain; }
+  .wordmark { font-weight: 600; font-size: 16px; letter-spacing: -0.01em; color: var(--color-fg); }
+
+  /* sidebar navigation */
+  .nav-label { padding: 0 10px; margin: 24px 0 8px; font-size: 13px; line-height: 16px; font-weight: 700; color: var(--color-fg); }
+  .nav-label:first-child { margin-top: 0; }
+  .nav-item { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; color: var(--color-fg-2); border: 1px solid transparent; cursor: pointer; width: 100%; text-align: left;
+    transition: background-color .15s var(--ease-out), color .15s var(--ease-out); }
+  .nav-item .lucide { width: 18px; height: 18px; stroke-width: 2.4; color: var(--color-fg-3); transition: color .15s var(--ease-out); }
+  .nav-item:hover { background: var(--color-ink-3); color: var(--color-fg); }
+  .nav-item[aria-current="page"] { background: var(--color-ink-3); color: var(--color-fg); border-color: var(--color-line);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .05); }
+  .nav-item[aria-current="page"] .lucide { color: var(--color-primary); }
+  .nav-item .meta { margin-left: auto; font: 12px/1 var(--font-mono); color: var(--color-fg-3); }
+
+  .search { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 10px; border-radius: 8px;
+    background: var(--color-ink-2); border: 1px solid var(--color-line); color: var(--color-fg-3);
+    transition: border-color .15s var(--ease-out); }
+  .search:focus-within { border-color: rgb(129 182 76 / .5); }
+  .search input { flex: 1; min-width: 0; background: none; outline: none; border: 0; font-size: 14px; color: var(--color-fg); }
+  .search input::-webkit-search-cancel-button { display: none; }
+  .search input::placeholder { color: var(--color-fg-3); }
+  .keycap { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 5px; font: 11px/1 var(--font-mono);
+    color: var(--color-fg-2); background: var(--color-ink-3); border: 1px solid var(--color-line); box-shadow: inset 0 -1px 0 rgb(0 0 0 / .4); }
+
+  /* buttons */
+  .btn-quiet { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 8px; font-size: 13px; font-weight: 500;
+    color: var(--color-fg); background: var(--color-ink-3); border: 1px solid var(--color-line); cursor: pointer;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .05); transition: background-color .15s var(--ease-out), transform .12s var(--ease-out); }
+  .btn-quiet:hover { background: #2b2b2e; }
+  .btn-quiet:active, .btn-main:active { transform: scale(.98); }
+  .btn-quiet .lucide { color: var(--color-fg-2); }
+  .btn-main { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 8px;
+    font-size: 13px; font-weight: 500; color: #10140b; background: #81b64c; cursor: pointer;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); transition: background-color .15s var(--ease-out), transform .12s var(--ease-out); }
+  .btn-main:hover { background: #8cc256; }
+  .btn-ghost-sm { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border-radius: 6px; font-size: 12px;
+    color: var(--color-fg-3); cursor: pointer; transition: background-color .15s var(--ease-out), color .15s var(--ease-out); }
+  .btn-ghost-sm:hover { background: var(--color-ink-3); color: var(--color-fg); }
+  .icon-btn { display: grid; place-items: center; height: 32px; border-radius: 8px; color: var(--color-fg-2); background: var(--color-ink-3);
+    border: 1px solid var(--color-line); cursor: pointer; transition: background-color .15s var(--ease-out), color .15s var(--ease-out); }
+  .icon-btn:hover { background: #2b2b2e; color: var(--color-fg); }
+
+  /* settings rows */
+  .set-card { background: var(--color-ink-2); border: 1px solid var(--color-line); border-radius: 14px; }
+  .set-row { display: block; padding: 8px 20px; border-top: 1px solid var(--color-line); }
+  .set-row:first-child { border-top: 0; }
+  .set-label { font-size: 14px; color: var(--color-fg); }
+  .value { font: 12px/1 var(--font-mono); color: var(--color-fg-2); font-variant-numeric: tabular-nums; }
+
+  /* dot pair for presets */
+  .dots { display: inline-flex; }
+  .dots i { width: 12px; height: 12px; border-radius: 999px; box-shadow: 0 0 0 2px var(--color-ink-2); }
+  .dots i + i { margin-left: -4px; }
+
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: #2e2e31 transparent; }
+  .no-scrollbar { scrollbar-width: none; }
+  .row-off { opacity: .4; pointer-events: none; }
+  .cls-badge { display: inline-grid; place-items: center; border-radius: 999px; color: #fff; font-weight: 700; line-height: 1;
+    box-shadow: inset 0 -1px 0 rgb(0 0 0 / .2); }
+  .cls-badge .lucide { width: 62%; height: 62%; stroke-width: 3; }
+  .board-shadow { box-shadow: 0 0 0 1px var(--color-line); }
+
+  /* quieter daisyUI controls */
+  .toggle { --tglbg: var(--color-ink-3); }
+  .range { --range-bg: #2e2e31; --range-thumb: #ededed; }
+  .select, .input, .textarea { background-color: var(--color-ink-3); border-color: var(--color-line); font-size: 13px; }
+}

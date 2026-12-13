@@ -1,0 +1,10 @@
+chess-fx.zip
+ChessVisualsLoader.exe
+loader-stamp.txt
+node_modules/
+loader/web/ui.css
+loader/web/icons.js
+loader/web/mark.png
+loader/web/fonts/
+loader/rsrc_windows_*.syso
+chess-visuals-repo.zip

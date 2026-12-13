@@ -1,0 +1,38 @@
+/* Chess FX — overlay layers live inside the board element */
+.cfx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 120;
+  overflow: visible;
+  contain: layout style;
+}
+/* particles may fly past the board: never let them create a horizontal scrollbar */
+html:has(.cfx-layer > *) { overflow-x: clip; }
+.cfx-layer > * { position: absolute; pointer-events: none; will-change: transform, opacity; }
+
+.cfx-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 110;
+  overflow: visible;
+}
+
+/* Hide chess.com's own arrows only when we can redraw them (id = arrow-e2e4) */
+.cfx-arrows-on svg.arrows polygon[id^="arrow-"],
+.cfx-arrows-on svg.arrows path[id^="arrow-"] { opacity: 0 !important; }
+
+.cfx-flow {
+  animation: cfx-flow 0.9s linear infinite;
+}
+@keyframes cfx-flow {
+  to { stroke-dashoffset: -6; }
+}
+
+.cfx-pulse { animation: cfx-pulse 0.9s ease-in-out infinite alternate; }
+@keyframes cfx-pulse { from { transform: scale(1); } to { transform: scale(1.18); } }
+.cfx-rainbow { animation: cfx-hue 3s linear infinite; }
+@keyframes cfx-hue { to { filter: hue-rotate(360deg); } }

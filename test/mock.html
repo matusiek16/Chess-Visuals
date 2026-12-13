@@ -1,0 +1,92 @@
+<!DOCTYPE html><html><head><link rel="stylesheet" href="../content.css"><style>
+body{margin:0;background:#302e2b;padding:40px}
+wc-chess-board{display:block;position:relative;width:480px;height:480px;
+ background:conic-gradient(#ebecd0 25%,#779556 0 50%,#ebecd0 0 75%,#779556 0) 0 0/120px 120px}
+.piece{position:absolute;width:12.5%;height:12.5%;background-size:100%}
+.square-11{left:0.0%;top:87.5%}
+.square-12{left:0.0%;top:75.0%}
+.square-13{left:0.0%;top:62.5%}
+.square-14{left:0.0%;top:50.0%}
+.square-15{left:0.0%;top:37.5%}
+.square-16{left:0.0%;top:25.0%}
+.square-17{left:0.0%;top:12.5%}
+.square-18{left:0.0%;top:0.0%}
+.square-21{left:12.5%;top:87.5%}
+.square-22{left:12.5%;top:75.0%}
+.square-23{left:12.5%;top:62.5%}
+.square-24{left:12.5%;top:50.0%}
+.square-25{left:12.5%;top:37.5%}
+.square-26{left:12.5%;top:25.0%}
+.square-27{left:12.5%;top:12.5%}
+.square-28{left:12.5%;top:0.0%}
+.square-31{left:25.0%;top:87.5%}
+.square-32{left:25.0%;top:75.0%}
+.square-33{left:25.0%;top:62.5%}
+.square-34{left:25.0%;top:50.0%}
+.square-35{left:25.0%;top:37.5%}
+.square-36{left:25.0%;top:25.0%}
+.square-37{left:25.0%;top:12.5%}
+.square-38{left:25.0%;top:0.0%}
+.square-41{left:37.5%;top:87.5%}
+.square-42{left:37.5%;top:75.0%}
+.square-43{left:37.5%;top:62.5%}
+.square-44{left:37.5%;top:50.0%}
+.square-45{left:37.5%;top:37.5%}
+.square-46{left:37.5%;top:25.0%}
+.square-47{left:37.5%;top:12.5%}
+.square-48{left:37.5%;top:0.0%}
+.square-51{left:50.0%;top:87.5%}
+.square-52{left:50.0%;top:75.0%}
+.square-53{left:50.0%;top:62.5%}
+.square-54{left:50.0%;top:50.0%}
+.square-55{left:50.0%;top:37.5%}
+.square-56{left:50.0%;top:25.0%}
+.square-57{left:50.0%;top:12.5%}
+.square-58{left:50.0%;top:0.0%}
+.square-61{left:62.5%;top:87.5%}
+.square-62{left:62.5%;top:75.0%}
+.square-63{left:62.5%;top:62.5%}
+.square-64{left:62.5%;top:50.0%}
+.square-65{left:62.5%;top:37.5%}
+.square-66{left:62.5%;top:25.0%}
+.square-67{left:62.5%;top:12.5%}
+.square-68{left:62.5%;top:0.0%}
+.square-71{left:75.0%;top:87.5%}
+.square-72{left:75.0%;top:75.0%}
+.square-73{left:75.0%;top:62.5%}
+.square-74{left:75.0%;top:50.0%}
+.square-75{left:75.0%;top:37.5%}
+.square-76{left:75.0%;top:25.0%}
+.square-77{left:75.0%;top:12.5%}
+.square-78{left:75.0%;top:0.0%}
+.square-81{left:87.5%;top:87.5%}
+.square-82{left:87.5%;top:75.0%}
+.square-83{left:87.5%;top:62.5%}
+.square-84{left:87.5%;top:50.0%}
+.square-85{left:87.5%;top:37.5%}
+.square-86{left:87.5%;top:25.0%}
+.square-87{left:87.5%;top:12.5%}
+.square-88{left:87.5%;top:0.0%}
+.wk{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20x%3D%2750%27%20y%3D%2782%27%20font-size%3D%2786%27%20text-anchor%3D%27middle%27%20fill%3D%27%23fff%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%3E%E2%99%9A%3C/text%3E%3C/svg%3E")}
+.wq{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20x%3D%2750%27%20y%3D%2782%27%20font-size%3D%2786%27%20text-anchor%3D%27middle%27%20fill%3D%27%23fff%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%3E%E2%99%9B%3C/text%3E%3C/svg%3E")}
+.wr{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20x%3D%2750%27%20y%3D%2782%27%20font-size%3D%2786%27%20text-anchor%3D%27middle%27%20fill%3D%27%23fff%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%3E%E2%99%9C%3C/text%3E%3C/svg%3E")}
+.wb{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20x%3D%2750%27%20y%3D%2782%27%20font-size%3D%2786%27%20text-anchor%3D%27middle%27%20fill%3D%27%23fff%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%3E%E2%99%9D%3C/text%3E%3C/svg%3E")}
+.wn{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20x%3D%2750%27%20y%3D%2782%27%20font-size%3D%2786%27%20text-anchor%3D%27middle%27%20fill%3D%27%23fff%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%3E%E2%99%9E%3C/text%3E%3C/svg%3E")}
+.wp{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20x%3D%2750%27%20y%3D%2782%27%20font-size%3D%2786%27%20text-anchor%3D%27middle%27%20fill%3D%27%23fff%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%3E%E2%99%9F%3C/text%3E%3C/svg%3E")}
+.bk{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20x%3D%2750%27%20y%3D%2782%27%20font-size%3D%2786%27%20text-anchor%3D%27middle%27%20fill%3D%27%23222%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%3E%E2%99%9A%3C/text%3E%3C/svg%3E")}
+.bq{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20x%3D%2750%27%20y%3D%2782%27%20font-size%3D%2786%27%20text-anchor%3D%27middle%27%20fill%3D%27%23222%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%3E%E2%99%9B%3C/text%3E%3C/svg%3E")}
+.br{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20x%3D%2750%27%20y%3D%2782%27%20font-size%3D%2786%27%20text-anchor%3D%27middle%27%20fill%3D%27%23222%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%3E%E2%99%9C%3C/text%3E%3C/svg%3E")}
+.bb{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20x%3D%2750%27%20y%3D%2782%27%20font-size%3D%2786%27%20text-anchor%3D%27middle%27%20fill%3D%27%23222%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%3E%E2%99%9D%3C/text%3E%3C/svg%3E")}
+.bn{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20x%3D%2750%27%20y%3D%2782%27%20font-size%3D%2786%27%20text-anchor%3D%27middle%27%20fill%3D%27%23222%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%3E%E2%99%9E%3C/text%3E%3C/svg%3E")}
+.bp{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20x%3D%2750%27%20y%3D%2782%27%20font-size%3D%2786%27%20text-anchor%3D%27middle%27%20fill%3D%27%23222%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%3E%E2%99%9F%3C/text%3E%3C/svg%3E")}
+</style></head><body><wc-chess-board class="board" id="b">
+<svg class="arrows" viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%"></svg></wc-chess-board>
+<script>
+const b=document.getElementById('b');
+const pos={wr:['11','81'],wn:['21','71'],wb:['31','61'],wq:['41'],wk:['51'],wp:['12','22','32','42','52','62','72','82'],
+ br:['18','88'],bn:['28','78'],bb:['38','68'],bq:['48'],bk:['58'],bp:['17','27','37','47','57','67','77','87']};
+for(const t in pos)for(const s of pos[t]){const d=document.createElement('div');d.className=`piece ${t} square-${s}`;b.appendChild(d);}
+window.capture=(from,to)=>{const v=b.querySelector('.square-'+to);const m=b.querySelector('.square-'+from);v.remove();m.className=m.className.replace('square-'+from,'square-'+to);};
+window.arrow=(id,fill)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');p.id='arrow-'+id;p.setAttribute('class','arrow');p.style.fill=fill;p.setAttribute('points','0,0 1,1 0,1');b.querySelector('svg.arrows').appendChild(p);};
+</script>
+<script>var chrome=undefined;</script><script src="../settings.js"></script><script src="../content.js"></script></body></html>
