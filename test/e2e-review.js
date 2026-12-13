@@ -1,4 +1,4 @@
-// Game-over window on a chess.com mock: a second "Przegląd partii (Chess Visuals)" button that opens the Analyzer
+// Game-over window on a chess.com mock: a second "Przegląd partii (Chess Essentials)" button that opens the Analyzer
 const { chromium } = require('playwright');
 const path = require('path'); const fs = require('fs');
 const EXT = path.resolve(__dirname, '..'); const OUT = '/tmp/claude-0/s/015165839738/scratchpad/';

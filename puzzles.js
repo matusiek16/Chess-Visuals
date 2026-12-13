@@ -1,4 +1,4 @@
-/* Chess Visuals — puzzle trainer. Runs entirely in this extension tab, offline.
+/* Chess Essentials — puzzle trainer. Runs entirely in this extension tab, offline.
  * Puzzles come from the Lichess puzzle database (CC0), bundled in data/puzzles.json.
  * The puzzle rating is a simple Elo kept in chrome.storage.local. Nothing is sent anywhere,
  * and nothing here touches chess.com.

@@ -1,4 +1,4 @@
-/* Chess Visuals — "nuke" checkmate show, a just-for-fun option (off by default).
+/* Chess Essentials — "nuke" checkmate show, a just-for-fun option (off by default).
  * When a mate appears in the move list (the move ends with "#"), the screen goes black, a bomber flies over a
  * city, drops a bomb, a mushroom cloud rises and a huge CHECK MATE slams in. Click or any key skips it.
  * Client-side only: reads the move list that is already on the page, after the move is played. Nothing is

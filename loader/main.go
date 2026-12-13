@@ -1,4 +1,4 @@
-// Chess Visuals Loader: downloads the extension from a public GitHub repository into a fixed folder,
+// Chess Essentials Loader: downloads the extension from a public GitHub repository into a fixed folder,
 // keeps it up to date, and helps add it to the chosen browsers ("Load unpacked").
 // The extension itself notices new files in that folder and reloads (see background.js).
 package main
@@ -23,7 +23,7 @@ import (
 // set at build time: -ldflags "-X main.defaultRepo=owner/name"
 var defaultRepo = ""
 
-const loaderVersion = "1.1.0"
+const loaderVersion = "1.2.0"
 const checkEvery = 6 * time.Hour
 
 type Config struct {
@@ -54,8 +54,13 @@ func baseDir() string {
 	if d == "" {
 		d, _ = os.UserConfigDir()
 	}
-	return filepath.Join(d, "ChessVisuals")
+	// installs from before the rename keep their folder: the browser loads the extension from that path
+	if old := filepath.Join(d, "ChessVisuals"); dirExists(old) {
+		return old
+	}
+	return filepath.Join(d, "ChessEssentials")
 }
+func dirExists(p string) bool { st, err := os.Stat(p); return err == nil && st.IsDir() }
 func extDir() string     { return filepath.Join(baseDir(), "extension") }
 func configPath() string { return filepath.Join(baseDir(), "loader.json") }
 
@@ -91,7 +96,7 @@ var client = &http.Client{Timeout: 120 * time.Second}
 
 func getJSON(url string, v any) (int, error) {
 	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Set("User-Agent", "ChessVisualsLoader/"+loaderVersion)
+	req.Header.Set("User-Agent", "ChessEssentialsLoader/"+loaderVersion)
 	req.Header.Set("Accept", "application/vnd.github+json")
 	res, err := client.Do(req)
 	if err != nil {
@@ -147,7 +152,7 @@ func latest(repo string) (source, error) {
 
 func download(url string) ([]byte, error) {
 	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Set("User-Agent", "ChessVisualsLoader/"+loaderVersion)
+	req.Header.Set("User-Agent", "ChessEssentialsLoader/"+loaderVersion)
 	res, err := client.Do(req)
 	if err != nil {
 		return nil, err
@@ -294,7 +299,7 @@ func update(c *Config, verbose bool) (bool, error) {
 	saveConfig(*c)
 	logf("installed %s (%s)", ver, src.Label)
 	if verbose {
-		fmt.Printf(tr("Zainstalowano Chess Visuals %s (%s).\n", "Installed Chess Visuals %s (%s).\n"), ver, src.Label)
+		fmt.Printf(tr("Zainstalowano Chess Essentials %s (%s).\n", "Installed Chess Essentials %s (%s).\n"), ver, src.Label)
 	}
 	return true, nil
 }
@@ -357,7 +362,7 @@ func chooseBrowsers(c *Config) {
 		fmt.Println(tr("Rozszerzenie i tak zostanie pobrane do folderu:", "The extension will still be downloaded to the folder:"), extDir())
 		return
 	}
-	fmt.Println(tr("\nW jakiej przeglądarce chcesz Chess Visuals?", "\nWhich browser do you want Chess Visuals in?"))
+	fmt.Println(tr("\nW jakiej przeglądarce chcesz Chess Essentials?", "\nWhich browser do you want Chess Essentials in?"))
 	for i, b := range found {
 		mark := ""
 		if contains(c.Browsers, b.ID) {
@@ -519,7 +524,7 @@ func menu(c *Config) {
 		if c.AutoUpdate {
 			auto = tr("WŁĄCZONE", "ON")
 		}
-		fmt.Printf("\nChess Visuals Loader %s\n", loaderVersion)
+		fmt.Printf("\nChess Essentials Loader %s\n", loaderVersion)
 		fmt.Println(tr("  Repozytorium:   github.com/", "  Repository:     github.com/") + c.Repo)
 		fmt.Println(tr("  Przeglądarki:   ", "  Browsers:       ") + browserNames(*c))
 		fmt.Println(tr("  Zainstalowane:  ", "  Installed:      ") + label(*c))
@@ -627,7 +632,7 @@ func consoleMain() {
 	attachConsole()
 	in = bufio.NewReader(os.Stdin)
 	logFile = io.Discard
-	fmt.Println("Chess Visuals Loader " + loaderVersion)
+	fmt.Println("Chess Essentials Loader " + loaderVersion)
 	fmt.Println(tr("Pobiera rozszerzenie z GitHuba i trzyma je aktualne. Wszystko zostaje na tym komputerze.", "Downloads the extension from GitHub and keeps it up to date. Everything stays on this computer."))
 	c := loadConfig()
 	if c.InstalledVersion == "" || len(c.Browsers) == 0 {

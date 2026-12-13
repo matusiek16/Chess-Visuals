@@ -94,7 +94,7 @@
         hint: 'Automatycznie: polski, gdy przeglądarka jest po polsku, w innym wypadku angielski.' },
       { key: 'enabled', type: 'bool', label: 'Rozszerzenie włączone', def: true },
       { key: 'autoBackup', type: 'bool', label: 'Automatyczna kopia ustawień w Pobranych', def: true,
-        hint: 'Po każdej zmianie zapisuje plik Pobrane/Chess Visuals/chess-visuals-ustawienia.json. Po ponownej instalacji wczytasz go jednym kliknięciem.' },
+        hint: 'Po każdej zmianie zapisuje plik Pobrane/Chess Essentials/chess-essentials-ustawienia.json. Po ponownej instalacji wczytasz go jednym kliknięciem.' },
       { key: 'reduceMotion', type: 'bool', label: 'Szanuj systemowe „ogranicz ruch”', def: false,
         hint: 'Gdy system prosi o mniej animacji, efekty są wyłączane.' }
     ]},
@@ -369,7 +369,7 @@
         hint: 'Wyłącza to, co obciąża przeglądarkę w trakcie partii: animacje strony, cienie, reklamy i ciężkie efekty. Mniejsze opóźnienie ruchów i płynniejsza plansza, szczególnie na słabszym komputerze.' },
       { key: 'perfAnimations', type: 'bool', label: 'Wyłącz animacje i przejścia strony', def: true, showIf: (s) => s.perfMode,
         hint: 'Menu, okna i przyciski pojawiają się od razu. Ruch figur na planszy zostaje bez zmian.' },
-      { key: 'perfEffects', type: 'bool', label: 'Wyłącz ciężkie efekty Chess Visuals', def: true, showIf: (s) => s.perfMode,
+      { key: 'perfEffects', type: 'bool', label: 'Wyłącz ciężkie efekty Chess Essentials', def: true, showIf: (s) => s.perfMode,
         hint: 'Animacje bicia, smugi, lądowanie, poświaty i cienie figur, liquid glass, ruchome i rozmyte tło. Strzałki i wygląd planszy zostają.' },
       { key: 'perfHide', type: 'bool', label: 'Ukryj reklamy, animowane flary i reakcje', def: true, showIf: (s) => s.perfMode },
       { key: 'perfShadows', type: 'bool', label: 'Bez cieni i rozmyć strony chess.com', def: true, showIf: (s) => s.perfMode },
@@ -438,12 +438,12 @@
     ]},
 
     { id: 'puzzles', icon: 'puzzle', desc: 'Zadania szachowe w rozszerzeniu', title: 'Zadania', items: [
-      { key: 'puzzleFx', type: 'bool', label: 'Efekty Chess Visuals na planszy zadań', def: true },
+      { key: 'puzzleFx', type: 'bool', label: 'Efekty Chess Essentials na planszy zadań', def: true },
       { key: 'puzzleAutoNext', type: 'bool', label: 'Następne zadanie od razu po rozwiązaniu', def: false },
       { key: 'puzzleSound', type: 'bool', label: 'Dźwięk przy dobrym i złym ruchu', def: true }
     ]},
     { id: 'analysis', icon: 'chart-line', desc: 'Darmowy przegląd zakończonych partii', title: 'Analiza partii (po grze)', items: [
-      { key: 'reviewButton', type: 'bool', label: 'Przycisk „Przegląd partii (Chess Visuals)” po grze', def: true,
+      { key: 'reviewButton', type: 'bool', label: 'Przycisk „Przegląd partii (Chess Essentials)” po grze', def: true,
         hint: 'Dodaje drugi przycisk w okienku końca partii na chess.com' },
       { key: 'analysisUser', type: 'text', label: 'Twój login na chess.com', def: '',
         hint: 'Służy tylko do pobrania listy Twoich ZAKOŃCZONYCH partii z publicznego API chess.com.' },
@@ -557,7 +557,7 @@
       { id: 'focus', label: 'Focus', icon: 'maximize', title: 'Pełny ekran i stała plansza', lede: 'Pełny ekran, strona bez skakania i szybsza rezygnacja', sections: ['focus'] },
       { id: 'perf', label: 'Performance', icon: 'gauge', title: 'Tryb wydajności', lede: 'Mniej pracy dla przeglądarki w partii: mniejsze opóźnienia i płynniejsza plansza', sections: ['perf'], toggle: 'perfMode' },
       { id: 'quiet', label: 'Distractions', icon: 'bell-off', title: 'Mniej rozpraszaczy', lede: 'Okienka, powiadomienia, czat i stream na stronie głównej', sections: ['quiet'] },
-      { id: 'popup', label: 'Mini menu', icon: 'panel-top', title: 'Mini menu', lede: 'Co widać w okienku po kliknięciu ikony Chess Visuals na pasku przeglądarki', sections: ['popupMenu'] },
+      { id: 'popup', label: 'Mini menu', icon: 'panel-top', title: 'Mini menu', lede: 'Co widać w okienku po kliknięciu ikony Chess Essentials na pasku przeglądarki', sections: ['popupMenu'] },
       { id: 'presets', label: 'Presets', icon: 'palette', title: 'Presety', lede: 'Gotowe zestawy ustawień. Po wyborze możesz je dalej zmieniać', sections: [] },
       { id: 'general', label: 'General', icon: 'settings-2', title: 'Ogólne', lede: 'Włączanie, dostępność i kopia ustawień', sections: ['general'] }
     ] }

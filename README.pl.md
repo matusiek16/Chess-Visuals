@@ -1,8 +1,10 @@
 <div align="center">
 
-# ♟️ Chess Visuals
+# ♟️ Chess Essentials
 
-**Zmień wygląd chess.com po swojemu i analizuj zakończone partie za darmo.**
+**Zmień wygląd chess.com po swojemu, rozwiązuj zadania bez limitu i analizuj zakończone partie za darmo.**
+
+<sub>Wcześniej <i>Chess Visuals</i>.</sub>
 
 [![Najnowsze wydanie](https://img.shields.io/github/v/release/matusiek16/Chess-Visuals?label=wydanie&color=81b64c)](https://github.com/matusiek16/Chess-Visuals/releases/latest)
 [![Licencja: GPL-3.0](https://img.shields.io/badge/licencja-GPL--3.0-blue)](LICENSE)
@@ -11,11 +13,11 @@
 
 [English](README.md) · **Polski**
 
-[⬇️ Pobierz dla Windows](https://github.com/matusiek16/Chess-Visuals/releases/latest/download/ChessVisualsLoader.exe) ·
+[⬇️ Pobierz dla Windows](https://github.com/matusiek16/Chess-Visuals/releases/latest/download/ChessEssentialsLoader.exe) ·
 [📦 Wszystkie wydania](https://github.com/matusiek16/Chess-Visuals/releases) ·
 [❓ FAQ](#-faq)
 
-<img src="docs/analyzer.png" alt="Analyzer Chess Visuals: przegląd partii z celnością, klasami ruchów i wyjaśnieniami" width="900">
+<img src="docs/analyzer.png" alt="Analyzer Chess Essentials: przegląd partii z celnością, klasami ruchów i wyjaśnieniami" width="900">
 
 </div>
 
@@ -45,7 +47,7 @@
 - ‼️ Od ruchów genialnych i wspaniałych po błędy, **z wyjaśnieniami**
 - 🎯 **Spróbuj ponownie**: znajdź lepszy ruch w miejscu błędu
 - ⚙️ **Stockfish 19** liczy w Twojej przeglądarce. Nic nie jest nigdzie wysyłane
-- 🔘 Przycisk „Przegląd partii (Chess Visuals)” tuż obok przeglądu chess.com
+- 🔘 Przycisk „Przegląd partii (Chess Essentials)” tuż obok przeglądu chess.com
 
 </td>
 </tr>
@@ -88,9 +90,9 @@
 
 | Krok | Co zrobić |
 |:---:|---|
-| **1** | Pobierz **[ChessVisualsLoader.exe](https://github.com/matusiek16/Chess-Visuals/releases/latest/download/ChessVisualsLoader.exe)** i uruchom. |
+| **1** | Pobierz **[ChessEssentialsLoader.exe](https://github.com/matusiek16/Chess-Visuals/releases/latest/download/ChessEssentialsLoader.exe)** i uruchom. |
 | **2** | Jeśli Windows pokaże *„System Windows ochronił ten komputer”*, kliknij **Więcej informacji → Uruchom mimo to**. Loader jest darmowy i otwarty, ale nie ma płatnego certyfikatu. |
-| **3** | Kliknij **Pobierz**. Rozszerzenie trafi do `%LOCALAPPDATA%\ChessVisuals\extension`. |
+| **3** | Kliknij **Pobierz**. Rozszerzenie trafi do `%LOCALAPPDATA%\ChessEssentials\extension`. |
 | **4** | Wejdź w **Przeglądarki** i kliknij **Dodaj** przy swojej przeglądarce. Otworzy się jej strona rozszerzeń, a ścieżka folderu będzie już w schowku. |
 | **5** | Włącz **Tryb dewelopera**, kliknij **Załaduj rozpakowane**, wklej ścieżkę (`Ctrl` + `V`) i wybierz folder. |
 | **6** | ✅ Gotowe. Zostaw włączone **Auto-aktualizacje**, a nowe wersje przyjdą same. |
@@ -98,7 +100,7 @@
 <details>
 <summary>📸 Jak wygląda loader</summary>
 <br>
-<img src="docs/loader.png" alt="Okno Chess Visuals Loader" width="800">
+<img src="docs/loader.png" alt="Okno Chess Essentials Loader" width="800">
 </details>
 
 > [!NOTE]
@@ -106,7 +108,7 @@
 
 ### 🧰 Ręcznie (dowolny system)
 
-1. Pobierz `chess-visuals-X.Y.Z.zip` z **[Releases](https://github.com/matusiek16/Chess-Visuals/releases/latest)** i rozpakuj.
+1. Pobierz `chess-essentials-X.Y.Z.zip` z **[Releases](https://github.com/matusiek16/Chess-Visuals/releases/latest)** i rozpakuj.
 2. Otwórz `chrome://extensions` (albo `edge://extensions`, `brave://extensions`…).
 3. Włącz **Tryb dewelopera** → **Załaduj rozpakowane** → wybierz folder z plikiem `manifest.json`.
 
@@ -135,7 +137,7 @@ Ręczna instalacja nie aktualizuje się sama. Gdy wyjdzie nowe wydanie, pobierz 
 <details>
 <summary><b>🛡️ Czy mogę dostać bana na chess.com?</b></summary>
 
-Chess Visuals jest zrobione tak, żeby **nigdy nie pomagać w trakcie partii**:
+Chess Essentials jest zrobione tak, żeby **nigdy nie pomagać w trakcie partii**:
 
 - 🚫 Żadnego silnika, oceny, podpowiedzi ani najlepszych ruchów, gdy partia trwa (live i daily).
 - 🔒 Analyzer przyjmuje tylko **zakończone** partie, a trwające odrzuca.
@@ -151,7 +153,7 @@ Zasady Fair Play chess.com zabraniają pomocy z zewnątrz **w trakcie partii**. 
 
 Tak. To darmowe rozszerzenie z otwartym kodem na licencji [GPL-3.0](LICENSE). Zmienia stronę **w Twojej własnej przeglądarce**, tak jak rozszerzenia do trybu ciemnego czy blokowania reklam. Nie kopiuje i nie rozpowszechnia treści chess.com. Grafiki chess.com nie są dołączone: gdy są potrzebne, ładują się z serwera chess.com, tak jak na samej stronie.
 
-Chess Visuals **nie jest powiązane z Chess.com**. „Chess.com” jest znakiem towarowym jego właściciela.
+Chess Essentials **nie jest powiązane z Chess.com**. „Chess.com” jest znakiem towarowym jego właściciela.
 
 </details>
 
@@ -172,7 +174,7 @@ Jedyne połączenia z siecią:
 <details>
 <summary><b>🦠 Windows albo antywirus ostrzega przed loaderem. Czy jest bezpieczny?</b></summary>
 
-Plik `.exe` nie jest podpisany płatnym certyfikatem, więc SmartScreen jeszcze go nie zna i stąd ostrzeżenie. Loader buduje automatycznie GitHub Actions z kodu w [`loader/`](loader), który możesz przeczytać linijka po linijce. Pobiera tylko gałąź `main` tego repozytorium do `%LOCALAPPDATA%\ChessVisuals`. Jeśli wolisz go nie uruchamiać, zainstaluj rozszerzenie ręcznie.
+Plik `.exe` nie jest podpisany płatnym certyfikatem, więc SmartScreen jeszcze go nie zna i stąd ostrzeżenie. Loader buduje automatycznie GitHub Actions z kodu w [`loader/`](loader), który możesz przeczytać linijka po linijce. Pobiera tylko gałąź `main` tego repozytorium do `%LOCALAPPDATA%\ChessEssentials`. Jeśli wolisz go nie uruchamiać, zainstaluj rozszerzenie ręcznie.
 
 </details>
 
@@ -198,7 +200,7 @@ W okienku rozszerzenia → **Język** albo w Ustawieniach → Ogólne. „Automa
 <summary>Wydania, budowanie i układ projektu</summary>
 
 - Wszystko idzie na **`main`**. Loadery użytkowników zawsze pobierają najnowszy commit z `main` (przy starcie i co 6 godzin), a rozszerzenie samo się przeładowuje.
-- Każdy push na `main` buduje wydanie **`vX.Y.Z`** dla `version` z `manifest.json`, z paczką rozszerzenia i `ChessVisualsLoader.exe` ([`release.yml`](.github/workflows/release.yml)). Opis wydania pochodzi z sekcji `## X.Y.Z` w [CHANGELOG.md](CHANGELOG.md). Nowa wersja to nowe wydanie, a kolejny push z tą samą wersją podmienia jej wydanie.
+- Każdy push na `main` buduje wydanie **`vX.Y.Z`** dla `version` z `manifest.json`, z paczką rozszerzenia i `ChessEssentialsLoader.exe` ([`release.yml`](.github/workflows/release.yml)). Opis wydania pochodzi z sekcji `## X.Y.Z` w [CHANGELOG.md](CHANGELOG.md). Nowa wersja to nowe wydanie, a kolejny push z tą samą wersją podmienia jej wydanie.
 - `ui.css` i `icons.js` są już zbudowane. Jak je przebudować: [tools/README.md](tools/README.md). Opis loadera: [loader/README.md](loader/README.md).
 - Testy: skrypty Playwright w [`test/`](test).
 
@@ -208,13 +210,13 @@ W okienku rozszerzenia → **Język** albo w Ustawieniach → Ogólne. „Automa
 
 ## ☕ Wsparcie
 
-Chess Visuals jest **darmowe i zawsze takie będzie**. Jeśli umila Ci partie, możesz postawić kawę przyciskiem **Sponsor** na górze strony. ⭐ Gwiazdka dla repo też bardzo pomaga!
+Chess Essentials jest **darmowe i zawsze takie będzie**. Jeśli umila Ci partie, możesz postawić kawę przyciskiem **Sponsor** na górze strony. ⭐ Gwiazdka dla repo też bardzo pomaga!
 
 ## 📄 Licencja
 
 [GPL-3.0](LICENSE). Możesz używać, zmieniać i rozpowszechniać, także w zmienionej wersji, pod warunkiem że udostępnisz kod na tej samej licencji. Części innych autorów i ich licencje: [LICENSES.md](LICENSES.md).
 
-**Nazwa i logo.** Licencja GPL obejmuje kod, ale nie nazwę „Chess Visuals” ani logo. Własna wersja (fork) musi mieć inną nazwę i logo oraz nie może udawać oficjalnej wersji. Jeśli ktoś każe Ci płacić za Chess Visuals, pobierz je za darmo z tego repozytorium.
+**Nazwa i logo.** Licencja GPL obejmuje kod, ale nie nazwę „Chess Essentials” ani logo. Własna wersja (fork) musi mieć inną nazwę i logo oraz nie może udawać oficjalnej wersji. Jeśli ktoś każe Ci płacić za Chess Essentials, pobierz je za darmo z tego repozytorium.
 
 <div align="center">
 <sub>Zrobione z ♟️ i ☕ · Niepowiązane z Chess.com</sub>

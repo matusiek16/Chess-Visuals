@@ -31,12 +31,13 @@ jobs:
       - name: Extension zip and loader
         run: |
           v=${{ steps.v.outputs.version }}
-          zip -qr "chess-visuals-$v.zip" manifest.json background.js i18n.js i18n-en.js settings.js skin.js tweaks.js \
+          zip -qr "chess-essentials-$v.zip" manifest.json background.js i18n.js i18n-en.js settings.js skin.js tweaks.js \
             content.js content.css boardview.js icons.js ui.css popup.html popup.js options.html options.js analysis.html analysis.js puzzles.html puzzles.js \
             review.js page.js mate.js engine.js engine lib data icons fonts pieces licenses LICENSES.md LICENSE
-          OUT="$PWD/ChessVisualsLoader.exe" bash tools/build-loader.sh "${GITHUB_REPOSITORY}"
+          OUT="$PWD/ChessEssentialsLoader.exe" bash tools/build-loader.sh "${GITHUB_REPOSITORY}"
+          cp ChessEssentialsLoader.exe ChessVisualsLoader.exe # same file under the old name, for old download links
           awk -v v="$v" '$0 ~ "^## " {p = index($0, v) > 0; next} p' CHANGELOG.md > notes.md || true
-          [ -s notes.md ] || echo "Chess Visuals $v" > notes.md
+          [ -s notes.md ] || echo "Chess Essentials $v" > notes.md
       - name: Remove the old release of this version (and the retired "loader" release)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -48,9 +49,10 @@ jobs:
         with:
           tag_name: v${{ steps.v.outputs.version }}
           target_commitish: ${{ github.sha }}
-          name: Chess Visuals ${{ steps.v.outputs.version }}
+          name: Chess Essentials ${{ steps.v.outputs.version }}
           body_path: notes.md
           make_latest: true
           files: |
-            chess-visuals-${{ steps.v.outputs.version }}.zip
+            chess-essentials-${{ steps.v.outputs.version }}.zip
+            ChessEssentialsLoader.exe
             ChessVisualsLoader.exe

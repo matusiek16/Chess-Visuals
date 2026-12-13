@@ -1,4 +1,4 @@
-/* Chess Visuals — page style for the whole chess.com site: custom background, liquid glass panels,
+/* Chess Essentials — page style for the whole chess.com site: custom background, liquid glass panels,
  * accent colour, performance mode and an FPS meter.
  * Client-side only: CSS and classes in the page you are viewing. Never reads or suggests moves.
  *

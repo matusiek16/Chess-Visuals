@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.8.0
+
+- **Chess Visuals is now Chess Essentials.** The new name everywhere: the extension, its pages, the toolbar menu, the review button tag, the loader and the release files.
+- Nothing to do for existing users: the extension ID, your settings, your puzzle rating and the install folder stay the same. Older installs keep using `%LOCALAPPDATA%\ChessVisuals`; new installs go to `%LOCALAPPDATA%\ChessEssentials`.
+- The Windows loader is now `ChessEssentialsLoader.exe` (loader 1.2.0). Releases also carry it under the old name, so old download links keep working. Its login entry replaces the old one, so it never starts twice.
+- The automatic settings backup is now `Downloads/Chess Essentials/chess-essentials-ustawienia.json`. An older backup file still loads.
+
 ## 2.7.0
 
 - New: **Settings → Mini menu**. Choose what the toolbar popup shows: switch each row on or off and set the order with the arrows, with a live preview of the popup next to it. Extra rows to add: piece landing, pieces, accent colour, button corners, shortcuts, FPS counter and the second Game Review button. The default menu is the same as before, and "Defaults" brings it back.

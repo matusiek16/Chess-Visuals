@@ -21,7 +21,7 @@ func openWindow(url string) bool {
 		AutoFocus: true,
 		DataPath:  filepath.Join(baseDir(), "webview"),
 		WindowOptions: webview2.WindowOptions{
-			Title: "Chess Visuals Loader", Width: 1000, Height: 680, IconId: 1, Center: true,
+			Title: "Chess Essentials Loader", Width: 1000, Height: 680, IconId: 1, Center: true,
 		},
 	})
 	if w == nil {

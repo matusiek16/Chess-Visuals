@@ -86,7 +86,7 @@
     return pos;
   }
   const tally = (pos) => { const c = { w: 0, b: 0 }; for (const e of pos) c[e[2]]++; return c; };
-  const debug = (...a) => { try { if (localStorage.getItem('cfxDebug')) console.log('[Chess Visuals]', ...a); } catch (_) {} };
+  const debug = (...a) => { try { if (localStorage.getItem('cfxDebug')) console.log('[Chess Essentials]', ...a); } catch (_) {} };
 
   function cacheImages(board, st) {
     for (const el of pieceEls(board)) {

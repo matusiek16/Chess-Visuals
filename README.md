@@ -1,8 +1,10 @@
 <div align="center">
 
-# ♟️ Chess Visuals
+# ♟️ Chess Essentials
 
-**Make chess.com look the way you want, and review your finished games for free.**
+**Make chess.com look the way you want, solve unlimited puzzles and review your finished games for free.**
+
+<sub>Formerly <i>Chess Visuals</i>.</sub>
 
 [![Latest release](https://img.shields.io/github/v/release/matusiek16/Chess-Visuals?label=release&color=81b64c)](https://github.com/matusiek16/Chess-Visuals/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
@@ -11,11 +13,11 @@
 
 **English** · [Polski](README.pl.md)
 
-[⬇️ Download for Windows](https://github.com/matusiek16/Chess-Visuals/releases/latest/download/ChessVisualsLoader.exe) ·
+[⬇️ Download for Windows](https://github.com/matusiek16/Chess-Visuals/releases/latest/download/ChessEssentialsLoader.exe) ·
 [📦 All releases](https://github.com/matusiek16/Chess-Visuals/releases) ·
 [❓ FAQ](#-faq)
 
-<img src="docs/analyzer.png" alt="Chess Visuals Analyzer: game review with accuracy, move classes and explanations" width="900">
+<img src="docs/analyzer.png" alt="Chess Essentials Analyzer: game review with accuracy, move classes and explanations" width="900">
 
 </div>
 
@@ -45,7 +47,7 @@
 - ‼️ Brilliant, great, best… down to blunders, **with explanations**
 - 🎯 **Retry** your mistakes and find the better move
 - ⚙️ **Stockfish 19** runs in your browser. Nothing is sent anywhere
-- 🔘 A "Game Review (Chess Visuals)" button right next to chess.com's
+- 🔘 A "Game Review (Chess Essentials)" button right next to chess.com's
 
 </td>
 </tr>
@@ -86,9 +88,9 @@
 
 | Step | What to do |
 |:---:|---|
-| **1** | Download **[ChessVisualsLoader.exe](https://github.com/matusiek16/Chess-Visuals/releases/latest/download/ChessVisualsLoader.exe)** and run it. |
+| **1** | Download **[ChessEssentialsLoader.exe](https://github.com/matusiek16/Chess-Visuals/releases/latest/download/ChessEssentialsLoader.exe)** and run it. |
 | **2** | If Windows shows *"Windows protected your PC"*, click **More info → Run anyway**. The loader is free and open source, but it isn't signed with a paid certificate. |
-| **3** | Click **Download**. The extension goes to `%LOCALAPPDATA%\ChessVisuals\extension`. |
+| **3** | Click **Download**. The extension goes to `%LOCALAPPDATA%\ChessEssentials\extension`. |
 | **4** | Go to **Browsers** and click **Add** next to your browser. Its extensions page opens and the folder path is already on your clipboard. |
 | **5** | Turn on **Developer mode**, click **Load unpacked**, paste the path (`Ctrl` + `V`) and select the folder. |
 | **6** | ✅ Done. Leave **Auto-update** on and new versions arrive by themselves. |
@@ -96,7 +98,7 @@
 <details>
 <summary>📸 What the loader looks like</summary>
 <br>
-<img src="docs/loader.png" alt="Chess Visuals Loader window" width="800">
+<img src="docs/loader.png" alt="Chess Essentials Loader window" width="800">
 </details>
 
 > [!NOTE]
@@ -104,7 +106,7 @@
 
 ### 🧰 Manually (any system)
 
-1. Download `chess-visuals-X.Y.Z.zip` from **[Releases](https://github.com/matusiek16/Chess-Visuals/releases/latest)** and unzip it.
+1. Download `chess-essentials-X.Y.Z.zip` from **[Releases](https://github.com/matusiek16/Chess-Visuals/releases/latest)** and unzip it.
 2. Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`…).
 3. Turn on **Developer mode** → **Load unpacked** → pick the folder with `manifest.json`.
 
@@ -133,7 +135,7 @@ Manual installs don't update by themselves. Download a new zip when a new releas
 <details>
 <summary><b>🛡️ Can I get banned on chess.com for using this?</b></summary>
 
-Chess Visuals is built so that it **never helps you during a game**:
+Chess Essentials is built so that it **never helps you during a game**:
 
 - 🚫 No engine, evaluation, hints or best moves while a game is in progress (live or daily).
 - 🔒 The Analyzer only accepts **finished** games and refuses ongoing ones.
@@ -149,7 +151,7 @@ Chess.com's Fair Play rules forbid outside help **during games**. Cosmetic chang
 
 Yes. It's a free, open-source browser extension under [GPL-3.0](LICENSE). It changes the page **in your own browser**, much like a dark-mode or ad-blocking extension does. It doesn't copy or redistribute chess.com's content. chess.com images aren't bundled: when needed, they load from chess.com's own server, the same way the site loads them.
 
-Chess Visuals is **not affiliated with Chess.com**. "Chess.com" is a trademark of its owner.
+Chess Essentials is **not affiliated with Chess.com**. "Chess.com" is a trademark of its owner.
 
 </details>
 
@@ -170,7 +172,7 @@ The only network requests:
 <details>
 <summary><b>🦠 Windows / my antivirus warns about the loader. Is it safe?</b></summary>
 
-The `.exe` isn't signed with a paid code-signing certificate, so SmartScreen doesn't recognise it yet. That's the warning you see. The loader is built automatically by GitHub Actions from the code in [`loader/`](loader), and you can read every line. It only downloads this repository's `main` branch into `%LOCALAPPDATA%\ChessVisuals`. If you'd rather not run it, use the manual install.
+The `.exe` isn't signed with a paid code-signing certificate, so SmartScreen doesn't recognise it yet. That's the warning you see. The loader is built automatically by GitHub Actions from the code in [`loader/`](loader), and you can read every line. It only downloads this repository's `main` branch into `%LOCALAPPDATA%\ChessEssentials`. If you'd rather not run it, use the manual install.
 
 </details>
 
@@ -196,7 +198,7 @@ Use the toolbar popup → **Language**, or Settings → General. "Automatic" fol
 <summary>Releases, builds and project layout</summary>
 
 - Everything goes to **`main`**. Users' loaders always install the newest commit on `main` (at startup and every 6 hours), and the extension reloads itself.
-- Every push to `main` builds release **`vX.Y.Z`** for the `version` in `manifest.json`, with the extension zip and `ChessVisualsLoader.exe` ([`release.yml`](.github/workflows/release.yml)). Release notes come from the `## X.Y.Z` section of [CHANGELOG.md](CHANGELOG.md). Bump the version for a new release. Pushing again with the same version replaces that release.
+- Every push to `main` builds release **`vX.Y.Z`** for the `version` in `manifest.json`, with the extension zip and `ChessEssentialsLoader.exe` ([`release.yml`](.github/workflows/release.yml)). Release notes come from the `## X.Y.Z` section of [CHANGELOG.md](CHANGELOG.md). Bump the version for a new release. Pushing again with the same version replaces that release.
 - `ui.css` and `icons.js` are prebuilt. To rebuild them, see [tools/README.md](tools/README.md). The loader is documented in [loader/README.md](loader/README.md).
 - Tests: Playwright scripts in [`test/`](test).
 
@@ -206,13 +208,13 @@ Use the toolbar popup → **Language**, or Settings → General. "Automatic" fol
 
 ## ☕ Support
 
-Chess Visuals is **free and always will be**. If it makes your games more fun, you can buy me a coffee with the **Sponsor** button at the top of this page. ⭐ Starring the repo helps too!
+Chess Essentials is **free and always will be**. If it makes your games more fun, you can buy me a coffee with the **Sponsor** button at the top of this page. ⭐ Starring the repo helps too!
 
 ## 📄 License
 
 [GPL-3.0](LICENSE). You may use, change and share it, including modified versions, as long as you share the source under the same license. Third-party parts and their licenses: [LICENSES.md](LICENSES.md).
 
-**Name and logo.** The GPL covers the code, not the name "Chess Visuals" or the logo. A fork must use a different name and logo and must not pose as the official version. If anyone asks you to pay for Chess Visuals, get it free from this repository instead.
+**Name and logo.** The GPL covers the code, not the name "Chess Essentials" or the logo. A fork must use a different name and logo and must not pose as the official version. If anyone asks you to pay for Chess Essentials, get it free from this repository instead.
 
 <div align="center">
 <sub>Made with ♟️ and ☕ · Not affiliated with Chess.com</sub>

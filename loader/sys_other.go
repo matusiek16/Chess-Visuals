@@ -15,7 +15,7 @@ type Browser struct {
 	ID, Name, Exe, ExtURL string
 }
 
-func exeName() string      { return "chess-visuals-loader" }
+func exeName() string      { return "chess-essentials-loader" }
 func attachConsole()       {}
 func singleInstance() bool { return true }
 

@@ -21,7 +21,7 @@ var (
 	user32   = syscall.NewLazyDLL("user32.dll")
 )
 
-func exeName() string { return "ChessVisualsLoader.exe" }
+func exeName() string { return "ChessEssentialsLoader.exe" }
 
 // the exe is built as a GUI program (no window in the background); the menu gets its own console
 func attachConsole() {
@@ -34,11 +34,12 @@ func attachConsole() {
 	}
 	kernel32.NewProc("SetConsoleOutputCP").Call(65001)
 	kernel32.NewProc("SetConsoleCP").Call(65001)
-	t, _ := syscall.UTF16PtrFromString("Chess Visuals Loader")
+	t, _ := syscall.UTF16PtrFromString("Chess Essentials Loader")
 	kernel32.NewProc("SetConsoleTitleW").Call(uintptr(unsafe.Pointer(t)))
 }
 
 func singleInstance() bool {
+	// the old name on purpose: an updater from before the rename and a new one never run side by side
 	name, _ := syscall.UTF16PtrFromString("Local\\ChessVisualsLoaderUpdater")
 	h, _, err := kernel32.NewProc("CreateMutexW").Call(0, 0, uintptr(unsafe.Pointer(name)))
 	return h != 0 && err != syscall.Errno(183) // ERROR_ALREADY_EXISTS
@@ -113,11 +114,14 @@ func copyToClipboard(s string) {
 
 const runKey = `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`
 
+// the entry from before the rename ("ChessVisualsLoader") is always removed, so the loader never starts twice
 func setRunAtLogin(exe string) error {
-	return hidden(exec.Command("reg", "add", runKey, "/v", "ChessVisualsLoader", "/t", "REG_SZ", "/d", `"`+exe+`" --silent`, "/f")).Run()
+	_ = hidden(exec.Command("reg", "delete", runKey, "/v", "ChessVisualsLoader", "/f")).Run()
+	return hidden(exec.Command("reg", "add", runKey, "/v", "ChessEssentialsLoader", "/t", "REG_SZ", "/d", `"`+exe+`" --silent`, "/f")).Run()
 }
 func removeRunAtLogin() error {
-	return hidden(exec.Command("reg", "delete", runKey, "/v", "ChessVisualsLoader", "/f")).Run()
+	_ = hidden(exec.Command("reg", "delete", runKey, "/v", "ChessVisualsLoader", "/f")).Run()
+	return hidden(exec.Command("reg", "delete", runKey, "/v", "ChessEssentialsLoader", "/f")).Run()
 }
 func startBackground(exe string) { _ = hidden(exec.Command(exe, "--silent")).Start() }
 

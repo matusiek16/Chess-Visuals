@@ -1,4 +1,4 @@
-// Chess Visuals Loader window. Talks to the loader's local API (server.go).
+// Chess Essentials Loader window. Talks to the loader's local API (server.go).
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const I = (n, cls) => window.LucideLite.svg(n, cls);
@@ -41,7 +41,7 @@
   // ---------- navigation ----------
   const PAGES = {
     home: [T('Przegląd', 'Overview'), T('Wersja, folder i przeglądarki', 'Version, folder and browsers')],
-    browsers: [T('Przeglądarki', 'Browsers'), T('Dodaj Chess Visuals do przeglądarek, których używasz', 'Add Chess Visuals to the browsers you use')],
+    browsers: [T('Przeglądarki', 'Browsers'), T('Dodaj Chess Essentials do przeglądarek, których używasz', 'Add Chess Essentials to the browsers you use')],
     updates: [T('Aktualizacje', 'Updates'), T('Loader pobiera nowe wersje sam, rozszerzenie się przeładowuje', 'The loader fetches new versions by itself and the extension reloads')],
     source: [T('Źródło', 'Source'), T('Skąd loader pobiera rozszerzenie', 'Where the loader gets the extension from')]
   };
@@ -67,7 +67,7 @@
       await busy(btn, async () => {
         const before = S.installed;
         const d = await api('update', {});
-        if (d.changed) toast(before ? T(`Zaktualizowano do ${S.installed}`, `Updated to ${S.installed}`) : T(`Pobrano Chess Visuals ${S.installed}`, `Downloaded Chess Visuals ${S.installed}`), 'download');
+        if (d.changed) toast(before ? T(`Zaktualizowano do ${S.installed}`, `Updated to ${S.installed}`) : T(`Pobrano Chess Essentials ${S.installed}`, `Downloaded Chess Essentials ${S.installed}`), 'download');
         else toast(T('Masz najnowszą wersję', 'You have the latest version'));
       });
     } else if (a === 'check') {
@@ -165,17 +165,17 @@
     const pill = (cls, txt) => `<span class="pill ${cls}"><span class="dot"></span>${esc(txt)}</span>`;
     const btn = $('#heroBtn');
     if (!S.repo) {
-      $('#heroVer').textContent = 'Chess Visuals';
+      $('#heroVer').textContent = 'Chess Essentials';
       $('#heroPill').innerHTML = pill('pill-off', T('Nie skonfigurowano', 'Not set up'));
       $('#heroSub').textContent = T('Najpierw wybierz repozytorium, z którego loader ma pobierać rozszerzenie.', 'First choose the repository the loader should download the extension from.');
       btn.dataset.act = ''; btn.dataset.go = 'source'; btn.innerHTML = `${I('git-branch')}<span>${T('Wybierz źródło', 'Choose source')}</span>`;
     } else if (!S.installed) {
-      $('#heroVer').textContent = 'Chess Visuals';
+      $('#heroVer').textContent = 'Chess Essentials';
       $('#heroPill').innerHTML = pill('pill-off', T('Nie zainstalowano', 'Not installed'));
       $('#heroSub').textContent = T(`Gotowe do pobrania z github.com/${S.repo}.`, `Ready to download from github.com/${S.repo}.`);
       delete btn.dataset.go; btn.dataset.act = 'update'; btn.innerHTML = `${I('download')}<span>${T('Pobierz', 'Download')}</span>`;
     } else {
-      $('#heroVer').textContent = 'Chess Visuals ' + S.installed;
+      $('#heroVer').textContent = 'Chess Essentials ' + S.installed;
       $('#heroPill').innerHTML = S.updateReady ? pill('pill-new', T('Dostępna ', 'Available: ') + S.latest) : pill('pill-ok', S.latest ? T('Aktualna', 'Up to date') : T('Zainstalowana', 'Installed'));
       $('#heroSub').textContent = `github.com/${S.repo} · ${refLabel(S.installedRef)} · ${T('sprawdzono', 'checked')} ${ago(S.lastCheck)}`;
       delete btn.dataset.go; btn.dataset.act = 'update';

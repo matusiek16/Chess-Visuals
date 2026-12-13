@@ -1,4 +1,4 @@
-/* Chess Visuals — interface language (Polish / English).
+/* Chess Essentials — interface language (Polish / English).
  * The interface is written in Polish. In English mode the text in the extension's own pages is swapped
  * in place: whole text nodes and a few attributes are looked up in CFX_EN (i18n-en.js), first as exact
  * strings, then through patterns for text with numbers or names in it. A MutationObserver keeps

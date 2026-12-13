@@ -1,4 +1,4 @@
-// Fresh install opens the settings with "load backup"; changes write Downloads/Chess Visuals/chess-visuals-ustawienia.json
+// Fresh install opens the settings with "load backup"; changes write Downloads/Chess Essentials/chess-visuals-ustawienia.json
 const { chromium } = require('playwright');
 const path = require('path'); const fs = require('fs');
 const EXT = path.resolve(__dirname, '..'); const OUT = '/tmp/claude-0/s/015165839738/scratchpad/';

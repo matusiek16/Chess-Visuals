@@ -1,4 +1,4 @@
-/* Chess Visuals — English text for the Polish interface (see i18n.js). Keys are the Polish originals. */
+/* Chess Essentials — English text for the Polish interface (see i18n.js). Keys are the Polish originals. */
 (() => {
   const PIECE = { piona: 'pawn', skoczka: 'knight', gońca: 'bishop', 'wieżę': 'rook', hetmana: 'queen', 'króla': 'king' };
   const LEAD = { 'Niedokładność.': 'Inaccuracy.', 'Błąd.': 'Mistake.', 'Gruby błąd!': 'Blunder!' };
@@ -23,10 +23,10 @@
     'Automatycznie: polski, gdy przeglądarka jest po polsku, w innym wypadku angielski.': 'Automatic: Polish when the browser is in Polish, English otherwise.',
     'Rozszerzenie włączone': 'Extension enabled',
     'Automatyczna kopia ustawień w Pobranych': 'Automatic settings backup in Downloads',
-    'Po każdej zmianie zapisuje plik Pobrane/Chess Visuals/chess-visuals-ustawienia.json. Po ponownej instalacji wczytasz go jednym kliknięciem.': 'After every change it saves the file Downloads/Chess Visuals/chess-visuals-ustawienia.json. After reinstalling, you load it back with one click.',
+    'Po każdej zmianie zapisuje plik Pobrane/Chess Essentials/chess-essentials-ustawienia.json. Po ponownej instalacji wczytasz go jednym kliknięciem.': 'After every change it saves the file Downloads/Chess Essentials/chess-essentials-ustawienia.json. After reinstalling, you load it back with one click.',
     'Masz kopię ustawień?': 'Have a settings backup?',
-    'Chess Visuals zapisuje kopię po każdej zmianie w pliku': 'Chess Visuals saves a copy after every change in the file',
-    'Pobrane/Chess Visuals/chess-visuals-ustawienia.json': 'Downloads/Chess Visuals/chess-visuals-ustawienia.json',
+    'Chess Essentials zapisuje kopię po każdej zmianie w pliku': 'Chess Essentials saves a copy after every change in the file',
+    'Pobrane/Chess Essentials/chess-essentials-ustawienia.json': 'Downloads/Chess Essentials/chess-essentials-ustawienia.json',
     '. Wczytaj go, żeby wrócić do swoich ustawień.': '. Load it to get your settings back.',
     'Część ustawień już wróciła przez synchronizację Chrome.': 'Some settings already came back through Chrome sync.',
     'Wczytaj kopię': 'Load backup',
@@ -440,13 +440,13 @@
     'Mini menu': 'Mini menu',
     'Co ma być w mini menu': "What's in the mini menu",
     'Włącz lub wyłącz pozycje i ustaw ich kolejność strzałkami. Podgląd obok zmienia się od razu.': 'Turn items on or off and set their order with the arrows. The preview next to it updates right away.',
-    'Co widać w okienku po kliknięciu ikony Chess Visuals na pasku przeglądarki': 'What you see when you click the Chess Visuals icon in the browser toolbar',
+    'Co widać w okienku po kliknięciu ikony Chess Essentials na pasku przeglądarki': 'What you see when you click the Chess Essentials icon in the browser toolbar',
     'W górę': 'Move up',
     'W dół': 'Move down',
     'Licznik FPS': 'FPS counter',
     'Drugi przycisk przeglądu partii': 'Second Game Review button',
     'Mini menu jest puste. Dodaj pozycje w Ustawienia → Mini menu.': 'The mini menu is empty. Add items in Settings → Mini menu.',
-    'Puzzles · Chess Visuals': 'Puzzles · Chess Visuals',
+    'Puzzles · Chess Essentials': 'Puzzles · Chess Essentials',
     'Zadania': 'Puzzles',
     'Bez limitu · offline': 'Unlimited · offline',
     'Twój ranking zadań': 'Your puzzle rating',
@@ -503,7 +503,7 @@
     'Rozwiązane!': 'Solved!',
     'Wyzerować ranking i statystyki zadań?': 'Reset your puzzle rating and stats?',
     'Zadania szachowe w rozszerzeniu': 'Chess puzzles in the extension',
-    'Efekty Chess Visuals na planszy zadań': 'Chess Visuals effects on the puzzle board',
+    'Efekty Chess Essentials na planszy zadań': 'Chess Essentials effects on the puzzle board',
     'Następne zadanie od razu po rozwiązaniu': 'Next puzzle right after solving',
     'Dźwięk przy dobrym i złym ruchu': 'Sound on right and wrong moves',
     'Zadania szachowe bez limitu, za darmo i offline. Ranking liczony u Ciebie': 'Unlimited chess puzzles, free and offline. Your rating is kept on your computer',
@@ -540,7 +540,7 @@
     'Wyłącza to, co obciąża przeglądarkę w trakcie partii: animacje strony, cienie, reklamy i ciężkie efekty. Mniejsze opóźnienie ruchów i płynniejsza plansza, szczególnie na słabszym komputerze.': 'Turns off what slows the browser down during a game: page animations, shadows, ads and heavy effects. Less input delay and a smoother board, especially on a slower computer.',
     'Wyłącz animacje i przejścia strony': 'Turn off page animations and transitions',
     'Menu, okna i przyciski pojawiają się od razu. Ruch figur na planszy zostaje bez zmian.': 'Menus, windows and buttons appear instantly. Piece movement on the board stays as it is.',
-    'Wyłącz ciężkie efekty Chess Visuals': 'Turn off heavy Chess Visuals effects',
+    'Wyłącz ciężkie efekty Chess Essentials': 'Turn off heavy Chess Essentials effects',
     'Animacje bicia, smugi, lądowanie, poświaty i cienie figur, liquid glass, ruchome i rozmyte tło. Strzałki i wygląd planszy zostają.': 'Capture animations, trails, landing, piece glows and shadows, liquid glass, moving and blurred background. Arrows and the board look stay.',
     'Ukryj reklamy, animowane flary i reakcje': 'Hide ads, animated flairs and reactions',
     'Bez cieni i rozmyć strony chess.com': 'No shadows or blur on chess.com',
@@ -591,7 +591,7 @@
     'Partie w toku są odrzucane. Podczas gry rozszerzenie zmienia tylko wygląd.': 'Games in progress are refused. During a game the extension only changes the look.',
     'Analiza partii (po grze)': 'Game analysis (after the game)',
     'Darmowy przegląd zakończonych partii': 'Free review of finished games',
-    'Przycisk „Przegląd partii (Chess Visuals)” po grze': '“Game Review (Chess Visuals)” button after the game',
+    'Przycisk „Przegląd partii (Chess Essentials)” po grze': '“Game Review (Chess Essentials)” button after the game',
     'Dodaje drugi przycisk w okienku końca partii na chess.com': 'Adds a second button to the chess.com game-over window',
     'Twój login na chess.com': 'Your chess.com username',
     'Służy tylko do pobrania listy Twoich ZAKOŃCZONYCH partii z publicznego API chess.com.': 'Only used to fetch the list of your FINISHED games from the public chess.com API.',
@@ -599,7 +599,7 @@
     '12 = szybko, 14–16 = standard, 18+ = dokładnie, ale wolno.': '12 = fast, 14–16 = standard, 18+ = precise but slow.',
     'Strzałka lepszego ruchu przy błędach': 'Arrow for the better move after mistakes',
     'Ikony oceny na planszy': 'Move rating icons on the board',
-    'Efekty Chess FX na planszy analizy': 'Chess Visuals effects on the analysis board',
+    'Efekty Chess FX na planszy analizy': 'Chess Essentials effects on the analysis board',
     'Zapamiętuj wyniki analiz (lokalnie)': 'Remember analysis results (locally)',
 
     // ---------- focus ----------
@@ -615,8 +615,8 @@
     'Stały układ (bez skakania przy pasku przewijania)': 'Stable layout (no jump from the scrollbar)',
     'Rezygnacja dwuklikiem': 'Double-click resign',
     'Podwójne kliknięcie przycisku rezygnacji od razu ją potwierdza. Pojedyncze kliknięcie działa jak dotąd.': 'Double-clicking the resign button confirms right away. A single click works as before.',
-    'Pełny ekran (Chess Visuals)': 'Fullscreen (Chess Visuals)',
-    'Chess Visuals zostało zaktualizowane. Odśwież stronę (F5) i kliknij jeszcze raz.': 'Chess Visuals was updated. Reload the page (F5) and click again.',
+    'Pełny ekran (Chess Essentials)': 'Fullscreen (Chess Essentials)',
+    'Chess Essentials zostało zaktualizowane. Odśwież stronę (F5) i kliknij jeszcze raz.': 'Chess Essentials was updated. Reload the page (F5) and click again.',
 
     // ---------- distractions ----------
     'Mniej rozpraszaczy': 'Fewer distractions',
@@ -653,7 +653,7 @@
     'Analyzer · ta partia': 'Analyzer · this game',
 
     // ---------- analysis page ----------
-    'Analyzer · Chess Visuals': 'Analyzer · Chess Visuals',
+    'Analyzer · Chess Essentials': 'Analyzer · Chess Essentials',
     'Tylko zakończone partie': 'Finished games only',
     'Nowa analiza': 'New analysis',
     'Ustawienia': 'Settings',

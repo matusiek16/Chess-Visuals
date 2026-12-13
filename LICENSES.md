@@ -1,6 +1,6 @@
-# Chess Visuals – open source components
+# Chess Essentials – open source components
 
-Chess Visuals code is licensed under GPL-3.0 (see LICENSE). Third-party parts are listed below, each under its own license.
+Chess Essentials code is licensed under GPL-3.0 (see LICENSE). Third-party parts are listed below, each under its own license.
 
 | Component | License | Where |
 |---|---|---|

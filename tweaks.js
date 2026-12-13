@@ -1,4 +1,4 @@
-/* Chess Visuals — page tweaks: square names, fullscreen, scroll lock, quieter page, double-click resign.
+/* Chess Essentials — page tweaks: square names, fullscreen, scroll lock, quieter page, double-click resign.
  * Client-side only: hides or adds elements in the page you are viewing. Never reads or suggests moves.
  * chess.com class names change over time, so every rule lists several known variants.
  */
@@ -159,7 +159,7 @@
       btn = document.createElement('button');
       btn.id = 'cfx-fs';
       btn.type = 'button';
-      btn.title = globalThis.CFXI18N ? CFXI18N.t('Pełny ekran (Chess Visuals)') : 'Pełny ekran (Chess Visuals)';
+      btn.title = globalThis.CFXI18N ? CFXI18N.t('Pełny ekran (Chess Essentials)') : 'Pełny ekran (Chess Essentials)';
       btn.innerHTML = FS_ICON;
       btn.addEventListener('click', (e) => { e.stopPropagation(); toggleFullscreen(); });
       document.body.appendChild(btn);
@@ -382,7 +382,7 @@
       chrome.runtime.sendMessage({ cfx: 'openAnalysis', game }, () => void chrome.runtime.lastError);
     } catch (e) {
       // extension was reloaded: this old content script can no longer talk to it
-      const msg = 'Chess Visuals zostało zaktualizowane. Odśwież stronę (F5) i kliknij jeszcze raz.';
+      const msg = 'Chess Essentials zostało zaktualizowane. Odśwież stronę (F5) i kliknij jeszcze raz.';
       alert(globalThis.CFXI18N ? CFXI18N.t(msg) : msg);
     }
   }
@@ -413,7 +413,7 @@
     }
     if (icon) icon.replaceWith(ours); else twin.prepend(ours);
     addTag(btn, 'chess.com');
-    addTag(twin, 'Chess Visuals');
+    addTag(twin, 'Chess Essentials');
     const scope = btn.closest(GAMEOVER) || document;
     twin.__cfxGo = () => openAnalyzer(btn, scope);
     if (pairMode) {

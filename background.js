@@ -1,4 +1,4 @@
-// Chess Visuals: opens the Analyzer from the chess.com game-over window.
+// Chess Essentials: opens the Analyzer from the chess.com game-over window.
 // A content script cannot open extension pages itself without exposing them to the site.
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   if (!msg || msg.cfx !== 'openAnalysis') return;
@@ -11,9 +11,9 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
 
 // ---------- settings backup ----------
 // Settings live in chrome.storage, which Chrome deletes when the extension is removed.
-// So after every change a copy is written to Downloads/Chess Visuals/ (always the same file, overwritten),
+// So after every change a copy is written to Downloads/Chess Essentials/ (always the same file, overwritten),
 // and a fresh install offers to load it back.
-const BACKUP_FILE = 'Chess Visuals/chess-visuals-ustawienia.json';
+const BACKUP_FILE = 'Chess Essentials/chess-essentials-ustawienia.json';
 let backupTimer = 0;
 
 async function writeBackup() {
@@ -21,7 +21,7 @@ async function writeBackup() {
   if (sync.autoBackup === false) return;
   const { cfxFreshInstall, cursorImage, pageBgUpload } = await chrome.storage.local.get(['cfxFreshInstall', 'cursorImage', 'pageBgUpload']);
   if (cfxFreshInstall) return; // don't overwrite the old backup before the user had a chance to load it
-  const data = { chessFx: 1, app: 'Chess Visuals', version: chrome.runtime.getManifest().version,
+  const data = { chessFx: 1, app: 'Chess Essentials', version: chrome.runtime.getManifest().version,
     savedAt: new Date().toISOString(), settings: sync };
   if (cursorImage) data.cursorImage = cursorImage;
   if (pageBgUpload) data.pageBgUpload = pageBgUpload;
@@ -64,7 +64,7 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   chrome.tabs.create({ url: chrome.runtime.getURL('options.html#general') });
 });
 
-// ---------- updates from the Chess Visuals Loader ----------
+// ---------- updates from the Chess Essentials Loader ----------
 // The loader (Windows exe) replaces the files in the extension folder. A browser keeps running the old
 // code until the extension is reloaded, so every minute we compare the files on disk with what is loaded:
 // manifest version, and loader-stamp.txt (the release or commit the loader installed).

@@ -10,7 +10,7 @@ const EXT = path.resolve(__dirname, '..'); const OUT = '/tmp/claude-0/s/01516583
   await ctx.route('https://www.chess.com/**', (r) => r.fulfill({ contentType: 'text/html', body: fs.readFileSync(__dirname + '/chesscom-mock.html', 'utf8') }));
   const page = await ctx.newPage(); const errs = [];
   page.on('pageerror', (e) => errs.push(e.message));
-  page.on('console', (m) => { if (m.text().includes('[Chess Visuals]')) logs.push(m.text().replace('[Chess Visuals] ', '')); });
+  page.on('console', (m) => { if (m.text().includes('[Chess Essentials]')) logs.push(m.text().replace('[Chess Essentials] ', '')); });
   const logs = [];
   await page.goto('https://www.chess.com/game/live/1'); await page.waitForTimeout(700);
   await page.evaluate(() => localStorage.setItem('cfxDebug', '1'));

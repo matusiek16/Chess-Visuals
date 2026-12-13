@@ -1,4 +1,4 @@
-/* Chess Visuals — options page: sidebar of pages built from CFX.NAV, controls from CFX.SCHEMA, live demo board */
+/* Chess Essentials — options page: sidebar of pages built from CFX.NAV, controls from CFX.SCHEMA, live demo board */
 (() => {
   const { SCHEMA, DEFAULTS, PRESETS, NAV, MARK } = window.CFX;
   const I = (n, c = '') => window.LucideLite.svg(n, c);
@@ -377,7 +377,7 @@
       const { cursorImage, pageBgUpload } = await chrome.storage.local.get(['cursorImage', 'pageBgUpload']);
       const blob = new Blob([JSON.stringify({ chessFx: 1, settings: S, ...(cursorImage ? { cursorImage } : {}), ...(pageBgUpload ? { pageBgUpload } : {}) }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = 'chess-visuals-settings.json'; a.click();
+      a.href = URL.createObjectURL(blob); a.download = 'chess-essentials-settings.json'; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       toast('Zapisano plik ustawień', 'download');
     } else if (b.dataset.do === 'import') $('#importFile').click();
