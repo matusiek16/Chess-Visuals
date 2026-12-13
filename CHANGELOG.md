@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.0
+
+- New: **piece landing also without a move**. When you drag a piece and let go of it in the air, on an illegal square or back on its own square, it lands with your landing effect (ripple, dust, bounce). On by default whenever a landing effect is chosen; turn it off under Moves → "Also when you drop a piece without a move". A plain click on a piece does nothing.
+- Fix: a move made by dragging could play its trail and landing twice.
+
 ## 2.4.0
 
 - New: **same rounded corners on all buttons** (Page style → Buttons). On by default at 8 px; change the radius or turn it off to get chess.com's own corners back.

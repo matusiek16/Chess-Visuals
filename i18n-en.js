@@ -436,6 +436,8 @@
     'Zielone przyciski i wyróżnienia chess.com dostają Twój kolor.': "chess.com's green buttons and highlights get your colour.",
     'Mniej pracy dla przeglądarki w trakcie partii': 'Less work for the browser during a game',
     'Tryb wydajności': 'Performance mode',
+    'Też po upuszczeniu figury bez ruchu': 'Also when you drop a piece without a move',
+    'Gdy przeciągniesz figurę i puścisz ją w powietrzu, na niedozwolonym polu albo z powrotem na jej polu, też ląduje.': 'When you drag a piece and let go of it in the air, on an illegal square or back on its own square, it lands too.',
     'Przyciski chess.com': 'chess.com buttons',
     'Przyciski': 'Buttons',
     'Jednakowe zaokrąglenie przycisków': 'Same rounded corners on all buttons',

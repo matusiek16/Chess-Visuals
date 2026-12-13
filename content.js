@@ -129,14 +129,34 @@
     if (!relevant.length) return;
     if (!st.layer.isConnected) board.appendChild(st.layer);
 
+    // a dragged piece let go: chess.com removes its "dragging" class (or the drag copy). Count only real drags
+    // (the piece was carried at least out of its square), not a click on a piece.
+    const drops = [];
+    for (const m of relevant) {
+      const t = m.target;
+      if (m.type === 'attributes' && t.classList && t.classList.contains('dragging')) { if (m.attributeName === 'style') st.dragFar = Math.max(st.dragFar || 0, carried(board, t)); }
+      else if (m.type === 'attributes' && m.attributeName === 'class' && /\bdragging\b/.test(m.oldValue || '') && t.classList && t.classList.contains('piece')) drops.push(t);
+      if (m.type === 'childList') for (const n of m.removedNodes) if (n.nodeType === 1 && n.classList && n.classList.contains('piece') && n.classList.contains('dragging')) drops.push(n);
+    }
+
     const moves = [];
     for (const m of relevant) {
       if (m.type !== 'attributes' || m.attributeName !== 'class' || !board.contains(m.target)) continue;
       const now = pieceInfo(m.target);
       const old = /\bsquare-(\d)(\d)\b/.exec(m.oldValue || '');
-      if (now && old && (now.file !== +old[1] || now.rank !== +old[2])) moves.push({ p: now, from: { file: +old[1], rank: +old[2] } });
+      // one piece can change class several times in one batch (drag end + new square): count it once, from its first square
+      if (now && old && (now.file !== +old[1] || now.rank !== +old[2]) && !moves.some((mv) => mv.p.el === now.el)) moves.push({ p: now, from: { file: +old[1], rank: +old[2] } });
     }
+    if (moves.length) st.lastMoveAt = performance.now();
     if (moves.length && moves.length <= 2 && S.enabled && !reduced()) for (const mv of moves) onMove(board, st, mv);
+    if (drops.length) {
+      const dragged = (st.dragFar || 0) > 0.6; st.dragFar = 0;
+      if (dragged && S.enabled && S.landingDrop !== false && S.landing && S.landing !== 'none' && !reduced()) {
+        const t0 = performance.now(), el = drops[0];
+        // a legal move lands through onMove; wait a moment so a move that follows the drop is not landed twice
+        setTimeout(() => { if ((st.lastMoveAt || 0) < t0 - 30 && board.isConnected) dropLanding(board, st, el); }, 110);
+      }
+    }
 
     // capture = the position lost exactly one piece, and it was the opponent's of whoever moved
     const prev = st.pos, pos = snapshot(board);
@@ -157,6 +177,26 @@
     st.pos = pos;
     cacheImages(board, st);
     renderArrows(board, st);
+  }
+
+  // how far a dragged piece is from the centre of its square, in squares
+  function carried(board, el) {
+    const p = pieceInfo(el);
+    if (!p) return 0;
+    const r = el.getBoundingClientRect(), br = board.getBoundingClientRect(), sq = squareRect(board, p.file, p.rank);
+    return Math.hypot(r.left - br.left + r.width / 2 - (sq.x + sq.size / 2), r.top - br.top + r.height / 2 - (sq.y + sq.size / 2)) / sq.size;
+  }
+
+  // the piece went back to its square (illegal move, or dropped where it was): land it there
+  function dropLanding(board, st, el) {
+    let p = pieceInfo(el);
+    if (!p) return;
+    if (!el.isConnected || el.classList.contains('dragging')) { // drag copy removed: land the real piece of that type
+      const real = [...pieceEls(board)].map(pieceInfo).filter((q) => q && q.type === p.type && !q.el.classList.contains('dragging'));
+      p = real.find((q) => q.file === p.file && q.rank === p.rank) || (real.length === 1 ? real[0] : null);
+      if (!p) return;
+    }
+    landing(board, st, p);
   }
 
   function detach(board) {
@@ -531,6 +571,11 @@
       }
     }
 
+    landing(board, st, p);
+  }
+
+  function landing(board, st, p) {
+    const layer = st.layer, b = squareRect(board, p.file, p.rank);
     if (S.landing === 'ripple') {
       const P = { shock: true, k: 0.5, spread: 1, dur: (ms) => ms };
       ring(layer, b, P, S.trailColor || 'rgba(255,255,255,.7)', 420, 0.03, 120);

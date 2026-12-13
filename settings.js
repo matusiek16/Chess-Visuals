@@ -298,7 +298,9 @@
       { key: 'trailColor', type: 'color', label: 'Kolor smugi', def: '#ffd54a', showIf: (s) => s.moveTrail !== 'none' && s.moveTrail !== 'ghost' },
       { key: 'trailLength', type: 'range', label: 'Czas trwania smugi', def: 1, min: 0.3, max: 3, step: 0.1, unit: '×', showIf: (s) => s.moveTrail !== 'none' },
       { key: 'landing', type: 'select', label: 'Lądowanie figury', def: 'none',
-        options: [['none', 'Nic'], ['ripple', 'Fala'], ['dust', 'Kurz'], ['bounce', 'Podskok']] }
+        options: [['none', 'Nic'], ['ripple', 'Fala'], ['dust', 'Kurz'], ['bounce', 'Podskok']] },
+      { key: 'landingDrop', type: 'bool', label: 'Też po upuszczeniu figury bez ruchu', def: true, showIf: (s) => s.landing !== 'none',
+        hint: 'Gdy przeciągniesz figurę i puścisz ją w powietrzu, na niedozwolonym polu albo z powrotem na jej polu, też ląduje.' }
     ]},
 
     { id: 'cursor', icon: 'mouse-pointer-2', desc: 'Kursor i własne reguły CSS', title: 'Kursor i strona', items: [
