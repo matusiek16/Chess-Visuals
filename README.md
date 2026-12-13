@@ -1,38 +1,40 @@
 # Chess Visuals
 
-Rozszerzenie do Chrome, Edge, Brave, Opery i Vivaldi, które zmienia wygląd chess.com i daje darmową analizę zakończonych partii.
+**English** · [Polski](README.pl.md)
 
-- efekty bicia, smugi ruchu, dźwięki;
-- strzałki: klasyczne jak na chess.com albo własne (kolor, grubość, grot, animacje);
-- plansza, figury, fonty, kursor ze zdjęcia, nazwy pól na każdym kwadracie;
-- mniej rozpraszaczy: bez czatu, powiadomień i streamu na stronie głównej;
-- pełny ekran, stała plansza, rezygnacja dwuklikiem;
-- **Analyzer**: przegląd partii jak „Game Review”, liczony w przeglądarce przez Stockfish 19, tylko dla zakończonych partii;
-- polski i angielski.
+A browser extension for Chrome, Edge, Brave, Opera and Vivaldi that restyles chess.com and gives you a free review of your finished games.
 
-Wszystko działa po stronie klienta. Podczas partii rozszerzenie zmienia tylko wygląd strony i nie podpowiada ruchów.
+- capture effects, move trails, sounds;
+- arrows: classic chess.com style or your own (colour, width, head, animations);
+- boards, pieces, fonts, a cursor from your own image, square names on every square;
+- fewer distractions: hide chat, notifications and the stream on the home page;
+- fullscreen, fixed board, double-click to resign;
+- **Analyzer**: a "Game Review"-style review computed in your browser by Stockfish 19, for finished games only;
+- English and Polish.
 
-## Instalacja
+Everything runs client-side. During a game the extension only changes how the page looks and never suggests moves.
 
-**Windows, z automatycznymi aktualizacjami:** pobierz [ChessVisualsLoader.exe](https://github.com/matusiek16/Chess-Visuals/releases/latest/download/ChessVisualsLoader.exe), uruchom i postępuj według kroków w oknie. Loader sam pobiera najnowszą wersję z gałęzi `main`.
+## Install
 
-**Ręcznie:** pobierz `chess-visuals-*.zip` z [Releases](https://github.com/matusiek16/Chess-Visuals/releases/latest) (albo „Code” → „Download ZIP”), rozpakuj, wejdź w `chrome://extensions`, włącz „Tryb dewelopera”, kliknij „Załaduj rozpakowane” i wskaż folder z plikiem `manifest.json`.
+**Windows, with automatic updates:** download [ChessVisualsLoader.exe](https://github.com/matusiek16/Chess-Visuals/releases/latest/download/ChessVisualsLoader.exe), run it and follow the steps in the window. The loader always fetches the newest version from the `main` branch.
 
-## Nowa wersja
+**Manually:** download `chess-visuals-*.zip` from [Releases](https://github.com/matusiek16/Chess-Visuals/releases/latest) (or "Code" → "Download ZIP"), unzip it, open `chrome://extensions`, turn on "Developer mode", click "Load unpacked" and pick the folder that contains `manifest.json`.
 
-Wszystko idzie na `main`. Loadery użytkowników zawsze pobierają najnowszy commit z `main` (przy starcie i co 6 godzin).
+## New versions
 
-Wydanie: podbij `version` w `manifest.json` i dopisz sekcję `## X.Y.Z` w [CHANGELOG.md](CHANGELOG.md). Po pushu na `main` GitHub Actions sam utworzy wydanie `vX.Y.Z` z paczką rozszerzenia i `ChessVisualsLoader.exe` (`.github/workflows/release.yml`).
+Everything goes to `main`. Users' loaders always install the newest commit on `main` (at startup and every 6 hours).
 
-## Wsparcie
+To make a release, bump `version` in `manifest.json` and add a `## X.Y.Z` section to [CHANGELOG.md](CHANGELOG.md). After the push to `main`, GitHub Actions creates release `vX.Y.Z` with the extension zip and `ChessVisualsLoader.exe` (`.github/workflows/release.yml`).
 
-Projekt jest darmowy. Jeśli Ci się przydaje, możesz postawić kawę (link w przycisku „Sponsor” na górze repozytorium).
+## Support
 
-## Licencja
+The project is free. If you find it useful, you can buy me a coffee (see the "Sponsor" button at the top of the repository).
 
-[GPL-3.0](LICENSE). Możesz używać, zmieniać i rozpowszechniać, także w zmienionej wersji, pod warunkiem że udostępnisz kod na tej samej licencji.
-Części innych autorów i ich licencje: [LICENSES.md](LICENSES.md).
+## License
 
-**Nazwa i logo.** Licencja GPL obejmuje kod, ale nie nazwę „Chess Visuals” ani logo. Własna wersja (fork) musi mieć inną nazwę i logo oraz nie może udawać oficjalnej wersji. Oficjalne Chess Visuals jest i zawsze będzie darmowe. Jeśli ktoś każe Ci za nie płacić, pobierz je za darmo z tego repozytorium.
+[GPL-3.0](LICENSE). You may use, change and share it, including modified versions, as long as you share the source under the same license.
+Third-party parts and their licenses: [LICENSES.md](LICENSES.md).
 
-Chess Visuals nie jest powiązane z Chess.com. „Chess.com” jest znakiem towarowym jego właściciela.
+**Name and logo.** The GPL covers the code, not the name "Chess Visuals" or the logo. A fork must use a different name and logo and must not pose as the official version. The official Chess Visuals is and always will be free. If anyone asks you to pay for it, get it free from this repository.
+
+Chess Visuals is not affiliated with Chess.com. "Chess.com" is a trademark of its owner.
