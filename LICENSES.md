@@ -7,6 +7,7 @@ Chess Visuals code is licensed under GPL-3.0 (see LICENSE). Third-party parts ar
 | Stockfish 19 (stockfish.js, lite single-threaded WASM) | GPL-3.0 | engine/ (full text: engine/COPYING-stockfish.txt) |
 | chess.js 1.4.0 | BSD-2-Clause | lib/ (lib/LICENSE-chess.js) |
 | lichess-org/chess-openings database | CC0 | data/openings.json |
+| Lichess puzzle database (database.lichess.org, a selection) | CC0 | data/puzzles.json |
 | Tailwind CSS 4 (compiled into ui.css) | MIT | ui.css (licenses/LICENSE-tailwindcss.txt) |
 | daisyUI 5 (compiled into ui.css) | MIT | ui.css (licenses/LICENSE-daisyui.txt) |
 | Lucide icons (subset) | ISC | icons.js (licenses/LICENSE-lucide.txt) |

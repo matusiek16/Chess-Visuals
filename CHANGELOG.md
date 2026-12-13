@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.0
+
+- New: **Learn** section with **unlimited puzzles**. About 23,000 puzzles from the Lichess puzzle database (CC0), bundled with the extension, so they work offline with no daily limit. Your own puzzle rating, streaks, hints, show solution, and themes (mate in 1/2/3, forks, pins, endgames and more). Open it from the popup (Learn → Puzzles) or the settings. It runs in its own tab and never touches chess.com.
+- The free **Analyzer** moved to the Learn section too.
+- "Nuke mate" is now the **Checkmate** page with an effect to choose from. For now there is one effect: Nuke.
+
 ## 2.5.0
 
 - New: **piece landing also without a move**. When you drag a piece and let go of it in the air, on an illegal square or back on its own square, it lands with your landing effect (ripple, dust, bounce). On by default whenever a landing effect is chosen; turn it off under Moves → "Also when you drop a piece without a move". A plain click on a piece does nothing.

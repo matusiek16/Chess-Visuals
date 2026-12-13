@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="chessfx">
+<head>
+<meta charset="utf-8">
+<title>Puzzles · Chess Visuals</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="content.css">
+<style>
+  #board { display: block; position: relative; width: 100%; aspect-ratio: 1; border-radius: 6px; user-select: none; touch-action: none; }
+  #board .piece { position: absolute; width: 12.5%; height: 12.5%; background-size: 100% 100%; cursor: grab; transition: left .15s ease, top .15s ease; }
+  #board .piece.dragging { transition: none; z-index: 120; cursor: grabbing; }
+  #board .highlight, #board .hint, #board .capture-hint, #board .mark { position: absolute; width: 12.5%; height: 12.5%; pointer-events: none; }
+  #board .hint { background-color: rgba(0,0,0,.16); background-clip: content-box; border-radius: 50%; padding: 4.2%; box-sizing: border-box; }
+  #board .capture-hint { border: 5px solid rgba(0,0,0,.16); border-radius: 50%; box-sizing: border-box; }
+  #board .mark.good { background: rgba(129,182,76,.55); } #board .mark.bad { background: rgba(235,97,80,.6); } #board .mark.tip { box-shadow: inset 0 0 0 4px #f6c431; background: rgba(246,196,49,.25); }
+  #board .coordinates { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #board .coordinates text { font-weight: 700; }
+  #board .coordinate-light { fill: rgba(0,0,0,.5); } #board .coordinate-dark { fill: rgba(255,255,255,.85); }
+  .dot { width: 10px; height: 10px; border-radius: 3px; }
+  .bigrate { font-variant-numeric: tabular-nums; }
+  @keyframes pz-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+  .pop { animation: pz-pop .3s cubic-bezier(.2,1.4,.4,1) both; }
+</style>
+</head>
+<body class="app-bg min-h-screen text-base-content antialiased">
+<header class="sticky top-0 z-40 bg-ink-0 border-b border-line">
+  <div class="max-w-[1400px] mx-auto flex items-center gap-2.5 px-6 h-14">
+    <span class="mark" data-mark></span>
+    <span class="wordmark">Chess Visuals</span>
+    <span class="text-fg-3">/</span>
+    <span class="text-sm text-fg-2">Zadania</span>
+    <span class="ml-3 text-xs text-fg-3">Bez limitu · offline</span>
+    <div class="ml-auto flex gap-2">
+      <a href="analysis.html" class="btn-quiet"><i data-lucide="chart-line"></i>Analyzer</a>
+      <button id="optBtn" class="btn-quiet"><i data-lucide="settings-2"></i>Ustawienia</button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-[1300px] mx-auto px-6 py-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] items-start">
+  <div class="mx-auto w-full" style="max-width: min(100%, max(420px, calc(100vh - 130px)))">
+    <div class="board-shadow rounded-md">
+      <wc-chess-board id="board" class="board"><svg class="coordinates" viewBox="0 0 100 100"></svg></wc-chess-board>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-4 min-w-0">
+    <div class="panel p-5">
+      <div class="flex items-center gap-4">
+        <span class="grid place-items-center size-12 rounded-xl bg-primary/15 text-primary"><i data-lucide="puzzle" class="size-6"></i></span>
+        <div class="flex-1">
+          <div class="text-xs text-base-content/55">Twój ranking zadań</div>
+          <div class="flex items-baseline gap-2"><span id="rating" class="bigrate text-3xl font-extrabold">1200</span><span id="delta" class="text-sm font-bold"></span></div>
+        </div>
+        <div class="text-right">
+          <div class="text-xs text-base-content/55">Seria</div>
+          <div class="text-xl font-extrabold"><span id="streak">0</span> <i data-lucide="flame" class="size-4 text-warning inline"></i></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 mt-4 text-center">
+        <div class="rounded-lg bg-base-300/60 py-2"><div id="nSolved" class="font-extrabold text-success">0</div><div class="text-[11px] text-base-content/55">Rozwiązane</div></div>
+        <div class="rounded-lg bg-base-300/60 py-2"><div id="nFailed" class="font-extrabold text-error">0</div><div class="text-[11px] text-base-content/55">Nieudane</div></div>
+        <div class="rounded-lg bg-base-300/60 py-2"><div id="nBest" class="font-extrabold">0</div><div class="text-[11px] text-base-content/55">Najlepsza seria</div></div>
+      </div>
+      <div id="history" class="flex flex-wrap gap-1 mt-3"></div>
+    </div>
+
+    <div class="panel p-5">
+      <div class="flex items-center gap-3">
+        <span id="turnDot" class="size-5 rounded-full border border-line"></span>
+        <div class="flex-1">
+          <div id="title" class="font-bold">Ładuję zadania…</div>
+          <div id="sub" class="text-xs text-base-content/55"></div>
+        </div>
+        <div class="text-right text-xs text-base-content/55"><div>Ranking zadania</div><div id="pRating" class="font-bold text-base-content">?</div></div>
+      </div>
+      <div id="msg" class="hidden mt-3 rounded-lg px-3 py-2 text-sm font-semibold"></div>
+      <div class="grid grid-cols-3 gap-2 mt-4">
+        <button id="hintBtn" class="btn bg-base-100 gap-2" title="Podpowiedź (H)"><i data-lucide="lightbulb"></i>Podpowiedź</button>
+        <button id="solBtn" class="btn bg-base-100 gap-2" title="Pokaż rozwiązanie"><i data-lucide="eye"></i>Rozwiązanie</button>
+        <button id="nextBtn" class="btn btn-primary gap-2" title="Następne (N)"><i data-lucide="arrow-right"></i>Następne</button>
+      </div>
+      <button id="retryBtn" class="btn btn-sm btn-ghost bg-base-300 gap-2 w-full mt-2 hidden"><i data-lucide="rotate-ccw"></i>Spróbuj ponownie</button>
+    </div>
+
+    <div class="panel p-5">
+      <label class="text-xs text-base-content/55 block mb-1.5">Temat</label>
+      <select id="theme" class="select select-sm w-full"></select>
+      <div class="flex items-center justify-between mt-4 text-xs text-base-content/50">
+        <span>Zadania z bazy Lichess (CC0), działają offline.</span>
+        <a id="lichess" target="_blank" rel="noopener" class="link hover:text-primary">lichess.org</a>
+      </div>
+      <button id="resetBtn" class="btn btn-xs btn-ghost mt-3 gap-1.5 text-base-content/50"><i data-lucide="rotate-ccw" class="size-3"></i>Wyzeruj ranking i statystyki</button>
+    </div>
+  </div>
+</main>
+
+<script src="i18n-en.js"></script>
+<script src="i18n.js"></script>
+<script src="icons.js"></script>
+<script src="settings.js"></script>
+<script src="boardview.js"></script>
+<script src="skin.js"></script>
+<script src="tweaks.js"></script>
+<script src="content.js"></script>
+<script type="module" src="puzzles.js"></script>
+</body>
+</html>

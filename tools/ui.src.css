@@ -5,6 +5,8 @@
 @source "../popup.js";
 @source "../options.js";
 @source "../analysis.js";
+@source "../puzzles.html";
+@source "../puzzles.js";
 @source "../loader/web/index.html";
 @source "../loader/web/app.js";
 @plugin "daisyui" { themes: false; logs: false; }

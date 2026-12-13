@@ -33,13 +33,14 @@
 - 🧩 Plansze, figury, fonty i **nazwy pól** na każdym kwadracie
 - 🖱️ Kursor z **Twojego zdjęcia**
 - 🌌 **Wygląd strony**: własne tło, panele **liquid glass** i własny kolor akcentu na całym chess.com
-- ☢️ **Atomowy mat** (dla zabawy, domyślnie wyłączony): po Twoim macie samolot zrzuca bombę, rośnie grzyb atomowy i wjeżdża wielki napis **CHECK MATE**
+- 👑 **Efekty po macie** (dla zabawy, domyślnie wyłączone). Na razie: **Atomówka**, czyli po Twoim macie samolot zrzuca bombę, rośnie grzyb atomowy i wjeżdża wielki napis **CHECK MATE**
 - 🎭 **Presety**: Kino, Retro 8-bit, Cyberpunk, Komiks, Królewski…
 
 </td>
 <td width="50%" valign="top">
 
-### 🧠 Analyzer
+### 🧠 Nauka
+- 🧩 **Zadania bez limitu**, za darmo i offline: około 23 000 zadań z bazy Lichess, własny ranking zadań, serie, podpowiedzi i tematy (mat w 1/2/3, widełki, związania, końcówki…)
 - 📊 Darmowy **przegląd partii** po jej końcu: celność, ranking partii, klasy ruchów
 - ‼️ Od ruchów genialnych i wspaniałych po błędy, **z wyjaśnieniami**
 - 🎯 **Spróbuj ponownie**: znajdź lepszy ruch w miejscu błędu

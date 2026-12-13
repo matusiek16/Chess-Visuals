@@ -63,6 +63,7 @@ chrome.tabs.query({ active: true, currentWindow: true }).then(([tab]) => {
   const m = /chess\.com\/(?:analysis\/)?(?:game|live\/game)\/(?:live\/|daily\/)?(\d+)/.exec((tab && tab.url) || '');
   if (m) { gameHash = '#game=' + m[1]; $('analysisLabel').textContent = 'Analyzer · ta partia'; }
 }).catch(() => {});
+$('puzzles').addEventListener('click', () => chrome.tabs.create({ url: chrome.runtime.getURL('puzzles.html') }));
 $('analysis').addEventListener('click', () => chrome.tabs.create({ url: chrome.runtime.getURL('analysis.html' + gameHash) }));
 
 window.LucideLite.render();

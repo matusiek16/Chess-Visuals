@@ -224,6 +224,7 @@
     document.querySelectorAll('[data-page]').forEach((a) => (a.dataset.page === p.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     park();
     let actions = '';
+    if (p.id === 'puzzles') actions = `<a href="puzzles.html" class="btn-main">${I('puzzle')}Rozwiązuj zadania</a>`;
     if (p.id === 'analyzer') actions = `<a href="analysis.html" class="btn-main">${I('chart-line')}Otwórz analizę</a>`;
     if (p.id === 'mate') actions = `<button class="btn-main" data-do="mate">${I('bomb')}Odpal podgląd</button>`;
     if (p.id === 'general') actions = `<button class="btn-quiet" data-do="export">${I('download')}Eksport</button><button class="btn-quiet" data-do="import">${I('upload')}Import</button>`;

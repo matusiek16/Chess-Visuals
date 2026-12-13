@@ -146,9 +146,12 @@
         options: [['auto', 'Automatyczny (wg efektu)'], ['thump', 'Uderzenie'], ['crack', 'Trzask'], ['whoosh', 'Świst'], ['zap', 'Laser'], ['coin', 'Moneta']] }
     ]},
 
-    { id: 'mate', icon: 'bomb', desc: 'Ogromna animacja po macie, dla zabawy', title: 'Atomowy mat', items: [
-      { key: 'mateFx', type: 'bool', label: 'Atomowy mat', def: false,
-        hint: 'Czarny ekran, samolot zrzuca bombę, grzyb atomowy i wielki napis. Rusza dopiero po zagraniu mata. Kliknij lub naciśnij klawisz, aby pominąć.' },
+    { id: 'mate', icon: 'crown', desc: 'Efekt po zagraniu mata, dla zabawy', title: 'Mat', items: [
+      { key: 'mateFx', type: 'bool', label: 'Efekt po macie', def: false,
+        hint: 'Rusza dopiero po zagraniu mata. Kliknij lub naciśnij klawisz, aby pominąć.' },
+      { key: 'mateEffect', type: 'select', label: 'Efekt', def: 'nuke', showIf: (s) => s.mateFx,
+        options: [['nuke', 'Atomówka']],
+        hint: 'Atomówka: czarny ekran, samolot zrzuca bombę, rośnie grzyb atomowy i wjeżdża wielki napis.' },
       { key: 'mateWho', type: 'select', label: 'Kiedy', def: 'mine', showIf: (s) => s.mateFx,
         options: [['mine', 'Gdy to ja daję mata'], ['any', 'Przy każdym macie']] },
       { key: 'mateScope', type: 'select', label: 'Gdzie', def: 'games', showIf: (s) => s.mateFx,
@@ -429,6 +432,11 @@
       { key: 'viewCoords', type: 'bool', label: 'Współrzędne na planszy', def: true }
     ]},
 
+    { id: 'puzzles', icon: 'puzzle', desc: 'Zadania szachowe w rozszerzeniu', title: 'Zadania', items: [
+      { key: 'puzzleFx', type: 'bool', label: 'Efekty Chess Visuals na planszy zadań', def: true },
+      { key: 'puzzleAutoNext', type: 'bool', label: 'Następne zadanie od razu po rozwiązaniu', def: false },
+      { key: 'puzzleSound', type: 'bool', label: 'Dźwięk przy dobrym i złym ruchu', def: true }
+    ]},
     { id: 'analysis', icon: 'chart-line', desc: 'Darmowy przegląd zakończonych partii', title: 'Analiza partii (po grze)', items: [
       { key: 'reviewButton', type: 'bool', label: 'Przycisk „Przegląd partii (Chess Visuals)” po grze', def: true,
         hint: 'Dodaje drugi przycisk w okienku końca partii na chess.com' },
@@ -499,12 +507,15 @@
       { id: 'pieces', label: 'Pieces', icon: 'chess-knight', title: 'Figury', lede: 'Zestaw figur, filtry i poświata', sections: ['pieces'] },
       { id: 'fonts', label: 'Fonts', icon: 'type', title: 'Fonty', lede: 'Fonty strony, współrzędnych i napisów przy biciu', sections: ['fonts'] },
       { id: 'sound', label: 'Sound', icon: 'volume-2', title: 'Dźwięk', lede: 'Syntetyczne dźwięki bicia', sections: ['sound'], toggle: 'sound' },
-      { id: 'mate', label: 'Nuke mate', icon: 'bomb', title: 'Atomowy mat', lede: 'Ogromna animacja po zagraniu mata. Tylko dla zabawy, domyślnie wyłączona', sections: ['mate'], toggle: 'mateFx' },
+      { id: 'mate', label: 'Checkmate', icon: 'crown', title: 'Mat', lede: 'Efekty po zagraniu mata. Tylko dla zabawy, domyślnie wyłączone', sections: ['mate'], toggle: 'mateFx' },
       { id: 'page', label: 'Page style', icon: 'panels-top-left', title: 'Wygląd strony', lede: 'Tło, liquid glass i kolory całej strony chess.com', sections: ['pageStyle', 'glass', 'uiAccent', 'buttons'] },
       { id: 'cursor', label: 'Cursor & CSS', icon: 'mouse-pointer-2', title: 'Kursor i strona', lede: 'Kursor i własne reguły CSS', sections: ['cursor'] }
     ] },
+    { label: 'Learn', pages: [
+      { id: 'puzzles', label: 'Puzzles', icon: 'puzzle', title: 'Zadania', lede: 'Zadania szachowe bez limitu, za darmo i offline. Ranking liczony u Ciebie', sections: ['puzzles'] },
+      { id: 'analyzer', label: 'Analyzer', icon: 'chart-line', title: 'Analiza partii', lede: 'Darmowy przegląd zakończonych partii, liczony w przeglądarce', sections: ['analysis'] }
+    ] },
     { label: 'Essentials', pages: [
-      { id: 'analyzer', label: 'Analyzer', icon: 'chart-line', title: 'Analiza partii', lede: 'Darmowy przegląd zakończonych partii, liczony w przeglądarce', sections: ['analysis'] },
       { id: 'focus', label: 'Focus', icon: 'maximize', title: 'Pełny ekran i stała plansza', lede: 'Pełny ekran, strona bez skakania i szybsza rezygnacja', sections: ['focus'] },
       { id: 'perf', label: 'Performance', icon: 'gauge', title: 'Tryb wydajności', lede: 'Mniej pracy dla przeglądarki w partii: mniejsze opóźnienia i płynniejsza plansza', sections: ['perf'], toggle: 'perfMode' },
       { id: 'quiet', label: 'Distractions', icon: 'bell-off', title: 'Mniej rozpraszaczy', lede: 'Okienka, powiadomienia, czat i stream na stronie głównej', sections: ['quiet'] },

@@ -145,9 +145,14 @@
   `;
 
   let playing = null;
+  // effects to choose from on the "Checkmate" page; only the nuke so far
+  const EFFECTS = { nuke };
   function play(opt = {}) {
-    if (playing) return playing;
     const o = { ...S, ...opt };
+    return (EFFECTS[o.mateEffect] || nuke)(o);
+  }
+  function nuke(o) {
+    if (playing) return playing;
     const reduced = o.reduceMotion && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const text = String(o.mateText || 'CHECK MATE').slice(0, 24) || 'CHECK MATE';
     const vw = innerWidth / 100, vh = innerHeight / 100, vmin = Math.min(vw, vh);

@@ -33,13 +33,14 @@
 - 🧩 Boards, pieces, fonts and **square names** on every square
 - 🖱️ A cursor made from **your own image**
 - 🌌 **Page style**: custom backgrounds, **liquid glass** panels and your own accent colour across chess.com
-- ☢️ **Nuke mate** (just for fun, off by default): after your checkmate a bomber drops a bomb, a mushroom cloud rises and a huge **CHECK MATE** slams in
+- 👑 **Checkmate effects** (just for fun, off by default). For now: **Nuke**, where a bomber drops a bomb after your mate, a mushroom cloud rises and a huge **CHECK MATE** slams in
 - 🎭 **Presets**: Cinema, Retro 8-bit, Cyberpunk, Comic, Royal…
 
 </td>
 <td width="50%" valign="top">
 
-### 🧠 Analyzer
+### 🧠 Learn
+- 🧩 **Unlimited puzzles**, free and offline: about 23,000 puzzles from the Lichess database, your own puzzle rating, streaks, hints and themes (mate in 1/2/3, forks, pins, endgames…)
 - 📊 Free **Game Review** of finished games: accuracy, game rating, move classes
 - ‼️ Brilliant, great, best… down to blunders, **with explanations**
 - 🎯 **Retry** your mistakes and find the better move
