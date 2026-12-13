@@ -45,6 +45,12 @@ const EXT = path.resolve(__dirname, '..'); const OUT = '/tmp/claude-0/s/01516583
   ok('a colour change by chess.com is picked up', /192, 57, 43/.test(await page.evaluate(() => document.getElementById('sec').style.getPropertyValue('--cfx-rgb'))),
     await page.evaluate(() => document.getElementById('sec').style.getPropertyValue('--cfx-rgb')) + ' ' + await cls('#sec'));
   await page.evaluate(() => document.getElementById('sec').classList.remove('danger')); await page.waitForTimeout(1200);
+  ok('buttons: same corners by default', (await cs('#play', 'borderRadius')) === '8px' && (await cs('#sec', 'borderRadius')) === '8px', await cs('#play', 'borderRadius'));
+  await set({ btnRadius: 16 }); await page.waitForTimeout(300);
+  ok('buttons: radius setting', (await cs('#sec', 'borderRadius')) === '16px', await cs('#sec', 'borderRadius'));
+  await set({ btnRound: false }); await page.waitForTimeout(300);
+  ok('buttons: off gives chess.com corners back', (await cs('#sec', 'borderRadius')) !== '16px' && (await cs('#sec', 'borderRadius')) !== '8px', await cs('#sec', 'borderRadius'));
+  await set({ btnRound: true, btnRadius: 8 });
   ok('board untouched', !/glass|clear|tint|accent/.test(await cls('#board')) && (await cls('.board-layout-chessboard')).includes('cfx-clear'), await cls('.board-layout-chessboard'));
   await page.screenshot({ path: OUT + 'glass.png' });
 

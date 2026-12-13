@@ -11,7 +11,9 @@ const MODAL = `
   .cc-button-primary{background:#81b64c;box-shadow:0 5px 0 #45753c;height:54px}
   .cc-button-secondary{background:#3d3a37;height:48px;font-size:17px}
   .icon{display:inline-block;width:26px;height:26px;border-radius:50%;background:#fff}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .game-over-buttons-component{display:flex;flex-direction:column}
+  .game-over-review-button-component{margin-bottom:9px}
 </style>
 <div class="board-modal-container-container"><div class="game-over-modal-content">
   <div class="game-over-header-component">Wygrałeś!</div>
@@ -42,6 +44,14 @@ const MODAL = `
   });
   await page.waitForTimeout(400);
   console.log('buttons:', await page.locator('.cfx-rv').count(), '| labels:', await page.$$eval('.game-over-buttons-component > button', (b) => b.map((x) => x.textContent.trim())));
+  await page.waitForTimeout(300);
+  console.log('gaps / icon x / label x:', JSON.stringify(await page.evaluate(() => {
+    const o = document.getElementById('orig'), t = document.querySelector('.cfx-rv'), row = document.querySelector('.row');
+    const r = (e) => e.getBoundingClientRect();
+    return { above: Math.round(r(t).top - r(o).bottom), below: Math.round(r(row).top - r(t).bottom),
+      icon: [Math.round(r(o.querySelector('.icon')).left), Math.round(r(t.querySelector('.cfx-rv-icon')).left)],
+      label: [Math.round(r(o.querySelector('.cfx-rv-txt')).left), Math.round(r(t.querySelector('.cfx-rv-txt')).left)] };
+  })));
   await page.locator('.board-modal-container-container').screenshot({ path: OUT + 'review-buttons.png' });
   // original still works and stays chess.com's
   await page.click('#orig'); console.log('chess.com button handler ran:', await page.evaluate(() => window.__orig));

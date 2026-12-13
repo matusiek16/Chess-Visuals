@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.0
+
+- New: **same rounded corners on all buttons** (Page style → Buttons). On by default at 8 px; change the radius or turn it off to get chess.com's own corners back.
+- Fix: the "Game Review (Chess Visuals)" button in the game-over window lines up with chess.com's: the same gap above and below, and the icon and label sit exactly under chess.com's.
+- Its icon is now a disc like chess.com's own, with a chart cut out.
+
 ## 2.3.1
 
 - Fix: liquid glass no longer touches the clocks. They were see-through, tinted by the board and kept an old colour when it was your turn or time ran low. Clocks now look exactly like on chess.com.

@@ -53,6 +53,8 @@
   const PERF_CONTAIN = ['[class*="clock-component"]', '[class*="player-component"]', '[class*="board-layout-player"]',
     'wc-simple-move-list', 'vertical-move-list', '[class*="move-list"]', 'wc-chess-board', 'chess-board'];
 
+  const BUTTONS = ['.cc-button-component', '[class*="ui_v5-button-component"]', '.cfx-rv'];
+
   // ---------- CSS ----------
   const style = document.createElement('style');
   style.id = 'cfx-page';
@@ -89,6 +91,11 @@
       ${R.perfMode && R.perfShadows !== false ? '' : '.cfx-accent.cfx-acc-sh { box-shadow:var(--cfx-acc-sh) !important; }'}
       .cfx-accent:hover { filter:brightness(1.08); }
       .cfx-accent-text { color:var(--cfx-accent) !important; }`);
+    }
+    if (S.btnRound) {
+      // one corner radius for every chess.com button (and ours); the board and round icon buttons are left alone
+      const r = Math.max(0, num(S.btnRadius, 8));
+      add(`${BUTTONS.map((b) => b + NOT_BOARD).join(', ')} { border-radius:${r}px !important; }`);
     }
     if (R.perfMode) {
       if (R.perfAnimations !== false) add(`html body *${NOT_BOARD}, html body *${NOT_BOARD}::before, html body *${NOT_BOARD}::after {

@@ -349,6 +349,11 @@
         hint: 'Zielone przyciski i wyróżnienia chess.com dostają Twój kolor.' },
       { key: 'accentColor', type: 'color', label: 'Kolor akcentu', def: '#4ea8ff', showIf: (s) => s.accentOn }
     ]},
+    { id: 'buttons', icon: 'rectangle-horizontal', desc: 'Przyciski chess.com', title: 'Przyciski', items: [
+      { key: 'btnRound', type: 'bool', label: 'Jednakowe zaokrąglenie przycisków', def: true,
+        hint: 'Wszystkie przyciski chess.com mają te same rogi.' },
+      { key: 'btnRadius', type: 'range', label: 'Zaokrąglenie przycisków', def: 8, min: 0, max: 24, step: 1, unit: 'px', showIf: (s) => s.btnRound }
+    ]},
     { id: 'perf', icon: 'gauge', desc: 'Mniej pracy dla przeglądarki w trakcie partii', title: 'Tryb wydajności', items: [
       { key: 'perfMode', type: 'bool', label: 'Tryb wydajności', def: false,
         hint: 'Wyłącza to, co obciąża przeglądarkę w trakcie partii: animacje strony, cienie, reklamy i ciężkie efekty. Mniejsze opóźnienie ruchów i płynniejsza plansza, szczególnie na słabszym komputerze.' },
@@ -493,7 +498,7 @@
       { id: 'fonts', label: 'Fonts', icon: 'type', title: 'Fonty', lede: 'Fonty strony, współrzędnych i napisów przy biciu', sections: ['fonts'] },
       { id: 'sound', label: 'Sound', icon: 'volume-2', title: 'Dźwięk', lede: 'Syntetyczne dźwięki bicia', sections: ['sound'], toggle: 'sound' },
       { id: 'mate', label: 'Nuke mate', icon: 'bomb', title: 'Atomowy mat', lede: 'Ogromna animacja po zagraniu mata. Tylko dla zabawy, domyślnie wyłączona', sections: ['mate'], toggle: 'mateFx' },
-      { id: 'page', label: 'Page style', icon: 'panels-top-left', title: 'Wygląd strony', lede: 'Tło, liquid glass i kolory całej strony chess.com', sections: ['pageStyle', 'glass', 'uiAccent'] },
+      { id: 'page', label: 'Page style', icon: 'panels-top-left', title: 'Wygląd strony', lede: 'Tło, liquid glass i kolory całej strony chess.com', sections: ['pageStyle', 'glass', 'uiAccent', 'buttons'] },
       { id: 'cursor', label: 'Cursor & CSS', icon: 'mouse-pointer-2', title: 'Kursor i strona', lede: 'Kursor i własne reguły CSS', sections: ['cursor'] }
     ] },
     { label: 'Essentials', pages: [

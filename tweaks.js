@@ -59,7 +59,7 @@
   font-size:18px !important; padding-inline:10px !important; }
 .cfx-rv-pair .cfx-rv-txt { display:inline-flex; flex-direction:column; align-items:flex-start; line-height:1.05; text-align:left; }
 .cfx-rv-pair .cfx-rv-tag { margin:3px 0 0; padding:0; background:none; font-size:.62em; opacity:.85; }
-.cfx-rv-tag { display:inline-block; vertical-align:middle; margin-inline-start:.5em; padding:.18em .5em .2em;
+.cfx-rv-tag { display:inline-block; box-sizing:border-box; text-align:center; vertical-align:middle; margin-inline-start:.5em; padding:.18em .5em .2em;
   border-radius:999px; background: rgb(0 0 0 / .2); font-size:.55em; font-weight:700; line-height:1.15;
   letter-spacing:0; white-space:nowrap; opacity:.92; }`);
 
@@ -344,7 +344,11 @@
   // The game is over at this point, so this only opens the extension's own post-game Analyzer.
   const GAMEOVER = '[class*="game-over"]';
   const REVIEW = /^(przegląd partii|przegląd gry|game review|review game|review)$/i;
-  const RV_ICON = '<svg class="cfx-rv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>';
+  // a disc with a chart cut out of it, in the style of chess.com's own disc icons (the button colour shows through)
+  const RV_ICON = '<svg class="cfx-rv-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="cfx-rv-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">'
+    + '<rect width="24" height="24" fill="#fff"/><g fill="none" stroke="#000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'
+    + '<path d="M7 6.5v9.8a1.2 1.2 0 0 0 1.2 1.2h9.3"/><path d="m16.8 9.6-3.4 3.4-2.4-2.4-1.9 1.9"/></g></mask></defs>'
+    + '<circle cx="12" cy="12" r="12" fill="currentColor" mask="url(#cfx-rv-cut)"/></svg>';
   const gameIdIn = (s) => (/\/(?:game\/(?:live|daily)\/|live\/game\/|daily\/game\/|game\/)(\d+)/.exec(s || '') || [])[1];
   function finishedGameId(modal) {
     let id = gameIdIn(location.pathname);
@@ -399,10 +403,14 @@
     // swap chess.com's icon for ours, at the same size
     const icon = [...twin.querySelectorAll('svg, span, i')].find((el) => !el.textContent.trim() && el !== twin);
     const srcIcon = icon && [...btn.querySelectorAll('svg, span, i')].find((el) => !el.textContent.trim());
-    const size = srcIcon ? Math.round(srcIcon.getBoundingClientRect().height) : 0;
+    const sr = srcIcon ? srcIcon.getBoundingClientRect() : null, size = sr ? Math.round(Math.max(sr.width, sr.height)) : 0;
     const ours = document.createElement('span');
     ours.className = 'cfx-rv-icon'; ours.innerHTML = RV_ICON;
-    if (size) ours.style.setProperty('--cfx-rv-size', size + 'px');
+    if (size) {
+      ours.style.setProperty('--cfx-rv-size', size + 'px');
+      const ic = getComputedStyle(srcIcon); // same spacing as chess.com's icon, so the labels line up
+      ours.style.marginInlineStart = ic.marginInlineStart; ours.style.marginInlineEnd = ic.marginInlineEnd;
+    }
     if (icon) icon.replaceWith(ours); else twin.prepend(ours);
     addTag(btn, 'chess.com');
     addTag(twin, 'Chess Visuals');
@@ -412,7 +420,30 @@
       const pair = document.createElement('div');
       pair.className = 'cfx-rv-pair';
       btn.before(pair); pair.append(btn, twin);
-    } else btn.after(twin);
+    } else { btn.after(twin); evenUp(btn, twin, 0); }
+  }
+  // In the game-over window: same gap above our button as below it, and both tags equally wide,
+  // so the icons and labels of the two buttons sit exactly one above the other.
+  function evenUp(btn, twin, tries) {
+    if (!twin.isConnected) return;
+    const a = btn.getBoundingClientRect(), b = twin.getBoundingClientRect();
+    if (!a.height || !b.height || !btn.offsetHeight) { if (tries < 10) setTimeout(() => evenUp(btn, twin, tries + 1), 250); return; }
+    const k = a.height / btn.offsetHeight || 1; // the window may still be zooming in
+    const tags = [btn, twin].map((x) => x.querySelector('.cfx-rv-tag')).filter(Boolean);
+    if (tags.length === 2) {
+      const w = Math.ceil(Math.max(...tags.map((t) => t.getBoundingClientRect().width)) / k);
+      for (const t of tags) t.style.minWidth = w + 'px';
+    }
+    let next = null;
+    for (let el = twin, up = 0; el && up < 4 && !next; el = el.parentElement, up++) {
+      for (let n = el.nextElementSibling; n; n = n.nextElementSibling) if (n.getBoundingClientRect().height) { next = n; break; }
+      if (el.parentElement && el.parentElement.matches(GAMEOVER)) break;
+    }
+    if (!next) return;
+    const above = (b.top - a.bottom) / k, below = (next.getBoundingClientRect().top - b.bottom) / k;
+    if (below < 0 || below > 40 || Math.abs(above - below) < 1) return;
+    const cur = parseFloat(getComputedStyle(twin).marginTop) || 0;
+    twin.style.setProperty('margin-top', Math.max(0, cur + below - above).toFixed(1) + 'px', 'important');
   }
   function reviewButtons() {
     if (OWN_PAGE) return;
