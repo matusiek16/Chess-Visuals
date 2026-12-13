@@ -173,10 +173,17 @@
     for (const k in r.vars) if (el.style.getPropertyValue(k) !== r.vars[k]) el.style.setProperty(k, r.vars[k]);
   }
   const OURS = ['cfx-glass', 'cfx-round', 'cfx-clear', 'cfx-tint', 'cfx-accent', 'cfx-acc-sh'];
-  function unscanAll() {
-    for (const el of document.querySelectorAll(OURS.map((c) => '.' + c).join(','))) {
-      el.classList.remove(...OURS);
-      el.style.removeProperty('--cfx-rgb'); el.style.removeProperty('--cfx-acc-sh');
+  function untag(el) { el.classList.remove(...OURS); el.style.removeProperty('--cfx-rgb'); el.style.removeProperty('--cfx-acc-sh'); }
+  function unscanAll() { for (const el of document.querySelectorAll(OURS.map((c) => '.' + c).join(','))) untag(el); }
+  // chess.com changed an element's classes (its colour may have changed): forget what we decided for it and its
+  // children, so the next scan reads the real colours again. Changes made by us (cfx-*) do not count.
+  const own = (v) => String(v || '').split(/\s+/).filter((c) => c && !c.startsWith('cfx-')).sort().join(' ');
+  function forget(el) {
+    for (const e of [el, ...el.querySelectorAll('*')]) {
+      const r = seen.get(e);
+      if (!r) continue;
+      if (r.cls.length) untag(e);
+      seen.delete(e);
     }
   }
 
@@ -188,11 +195,13 @@
     const boardAnc = new Set();
     boardRects = [...document.querySelectorAll(BOARD)].map((b) => b.getBoundingClientRect()).filter((r) => r.width > 0);
     for (const b of document.querySelectorAll(BOARD)) for (let p = b.parentElement; p && p !== document.body; p = p.parentElement) boardAnc.add(p);
-    const skip = (el) => el.closest(`${BOARD}, #cfx-bg, #cfx-fps, svg, [class*="cfx-fx"]`);
+    // clocks change colour on every turn and when time runs low: they keep chess.com's own look
+    const skip = (el) => el.closest(`${BOARD}, #cfx-bg, #cfx-fps, svg, [class*="cfx-fx"], [class*="clock"]`);
     for (const el of document.body.querySelectorAll('*')) {
       const r = seen.get(el);
       if (r && r.gen === gen) { if (r.cls.length) apply(el, r); continue; }
       if (/^(SCRIPT|STYLE|LINK|META|svg|path|IMG|VIDEO|CANVAS|IFRAME|INPUT|TEXTAREA|SELECT|OPTION|BR|SPAN|I|B|STRONG|EM)$/.test(el.tagName) || skip(el)) {
+        if (r && r.cls.length) untag(el);
         seen.set(el, { cls: [], gen }); continue;
       }
       const res = classify(el, vw, vh, boardAnc) || { cls: [] };
@@ -213,9 +222,15 @@
       // moves on the board and clock ticks are ignored: only new page parts and class changes outside the board count
       const outside = (n) => n.nodeType === 1 && !n.closest(BOARD) && !String(n.id || '').startsWith('cfx-');
       mo = new MutationObserver((muts) => {
-        if (muts.some((m) => (m.type === 'childList' ? [...m.addedNodes].some(outside) : outside(m.target)))) scheduleScan();
+        let dirty = false;
+        for (const m of muts) {
+          if (m.type === 'childList') { if ([...m.addedNodes].some(outside)) dirty = true; continue; }
+          if (!outside(m.target) || own(m.oldValue) === own(m.target.getAttribute('class'))) continue;
+          forget(m.target); dirty = true;
+        }
+        if (dirty) scheduleScan();
       });
-      mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+      mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
     } else if (!scanOn() && mo) { mo.disconnect(); mo = null; }
   }
 

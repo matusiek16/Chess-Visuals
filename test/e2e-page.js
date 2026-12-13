@@ -38,6 +38,13 @@ const EXT = path.resolve(__dirname, '..'); const OUT = '/tmp/claude-0/s/01516583
   ok('accent shadow recoloured', !/69, 117, 60/.test(await cs('#play', 'boxShadow')), await cs('#play', 'boxShadow'));
   ok('window over the board stays solid', !/glass|clear|tint/.test((await cls('#gameover')) + (await cls('#goHead')) + (await cls('#goStats'))) && (await cs('#gameover', 'backgroundColor')) === 'rgb(38, 37, 34)', (await cls('#gameover')) + '|' + (await cls('#goStats')));
   ok('button in that window still gets the accent', (await cs('#goBtn', 'backgroundColor')) === 'rgb(78, 168, 255)', await cs('#goBtn', 'backgroundColor'));
+  ok('clocks keep their own look', !/glass|clear|tint/.test((await cls('#clockTop')) + (await cls('#clockBot'))) && (await cs('#clockTop', 'backgroundColor')) === 'rgb(152, 151, 149)', await cls('#clockTop'));
+  await page.evaluate(() => document.getElementById('clockBot').classList.add('clock-player-turn')); await page.waitForTimeout(900);
+  ok('clock turns white on your turn', (await cs('#clockBot', 'backgroundColor')) === 'rgb(255, 255, 255)', await cs('#clockBot', 'backgroundColor'));
+  await page.evaluate(() => document.getElementById('sec').classList.add('danger')); await page.waitForTimeout(1200);
+  ok('a colour change by chess.com is picked up', /192, 57, 43/.test(await page.evaluate(() => document.getElementById('sec').style.getPropertyValue('--cfx-rgb'))),
+    await page.evaluate(() => document.getElementById('sec').style.getPropertyValue('--cfx-rgb')) + ' ' + await cls('#sec'));
+  await page.evaluate(() => document.getElementById('sec').classList.remove('danger')); await page.waitForTimeout(1200);
   ok('board untouched', !/glass|clear|tint|accent/.test(await cls('#board')) && (await cls('.board-layout-chessboard')).includes('cfx-clear'), await cls('.board-layout-chessboard'));
   await page.screenshot({ path: OUT + 'glass.png' });
 

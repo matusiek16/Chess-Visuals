@@ -7,7 +7,7 @@ html{background:#302e2b} body{margin:0;background:#302e2b;color:#fff;font:14px s
 .layout{margin-left:150px;display:flex;gap:24px;padding:24px}
 .board-layout-main{width:520px}
 .board-layout-player{display:flex;justify-content:space-between;align-items:center;height:40px}
-.clock-component{background:#989795;color:#000;padding:6px 10px;border-radius:3px;font:600 20px monospace}
+.clock-component{display:inline-block;min-width:90px;height:36px;background:#989795;color:#000;padding:6px 10px;border-radius:3px;font:600 20px monospace}.clock-component.clock-player-turn{background:#ffffff}.danger{background:#c0392b!important}
 .cc-user-flair{width:16px;height:16px;background:gold;display:inline-block;animation:spin 1s infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .board-layout-chessboard{background:#302e2b;position:relative}
@@ -28,9 +28,9 @@ wc-chess-board{display:block;position:relative;width:480px;height:480px;
 <nav id="sb"><div class="logo">chess.com</div><a class="nav-link">Play</a><a class="nav-link">Puzzles</a><a class="nav-link">Learn</a></nav>
 <div class="layout">
   <div class="board-layout-main">
-    <div class="board-layout-player"><span>Opponent <i class="cc-user-flair" id="flair"></i></span><span class="clock-component" id="clockTop">3:00</span></div>
+    <div class="board-layout-player"><span>Opponent <i class="cc-user-flair" id="flair"></i></span><div class="clock-component" id="clockTop"><span>3:00</span></div></div>
     <div class="board-layout-chessboard"><wc-chess-board class="board" id="board"><div class="piece wk square-51" id="piece"></div></wc-chess-board><div id="gameover" style="position:absolute;top:60px;left:90px;width:300px;height:340px;background:#262522;border-radius:10px"><div id="goHead" style="height:60px;background:#3c3a37">Wygrana</div><div id="goStats" style="height:80px;margin:10px;background:#312e2b">1 wspaniały</div><div id="goBtn" style="height:48px;margin:10px;background:#81b64c">Przegląd</div></div></div>
-    <div class="board-layout-player"><span>You</span><span class="clock-component">2:58</span></div>
+    <div class="board-layout-player"><span>You</span><div class="clock-component" id="clockBot"><span>2:58</span></div></div>
   </div>
   <div class="board-layout-sidebar" id="panel">
     <div class="tabs"><div class="tab active">Play</div><div class="tab">New game</div><div class="tab">Games</div></div>

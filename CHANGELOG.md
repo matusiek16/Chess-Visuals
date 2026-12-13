@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.1
+
+- Fix: liquid glass no longer touches the clocks. They were see-through, tinted by the board and kept an old colour when it was your turn or time ran low. Clocks now look exactly like on chess.com.
+- Fix: when chess.com changes the colour of a panel or button during a game, liquid glass picks up the new colour.
+
 ## 2.3.0
 
 - New: **Nuke mate**, a just-for-fun option (off by default, on the "Nuke mate" page). After you play checkmate the screen goes black, a bomber flies over a city and drops a bomb, a mushroom cloud rises and a huge CHECK MATE slams in. Synthesised sound (engines, whistle, blast), your own text, and you can turn off the white flash. Choose whether it plays only for your mates or for every mate, and only in games or everywhere. Click or press any key to skip. "Launch preview" shows it in the settings.
