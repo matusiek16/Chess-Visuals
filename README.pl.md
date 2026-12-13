@@ -33,6 +33,7 @@
 - 🧩 Plansze, figury, fonty i **nazwy pól** na każdym kwadracie
 - 🖱️ Kursor z **Twojego zdjęcia**
 - 🌌 **Wygląd strony**: własne tło, panele **liquid glass** i własny kolor akcentu na całym chess.com
+- ☢️ **Atomowy mat** (dla zabawy, domyślnie wyłączony): po Twoim macie samolot zrzuca bombę, rośnie grzyb atomowy i wjeżdża wielki napis **CHECK MATE**
 - 🎭 **Presety**: Kino, Retro 8-bit, Cyberpunk, Komiks, Królewski…
 
 </td>

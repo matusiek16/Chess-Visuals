@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.0
+
+- New: **Nuke mate**, a just-for-fun option (off by default, on the "Nuke mate" page). After you play checkmate the screen goes black, a bomber flies over a city and drops a bomb, a mushroom cloud rises and a huge CHECK MATE slams in. Synthesised sound (engines, whistle, blast), your own text, and you can turn off the white flash. Choose whether it plays only for your mates or for every mate, and only in games or everywhere. Click or press any key to skip. "Launch preview" shows it in the settings.
+- It starts only for a mate that has just been played: opening a finished game does not start it.
+
 ## 2.2.2
 
 - Fix: liquid glass no longer turns windows that sit over the board (the game-over window, pop-ups) see-through and washed out. They keep chess.com's solid look; only their green buttons still take your accent colour.

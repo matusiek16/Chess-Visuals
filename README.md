@@ -33,6 +33,7 @@
 - 🧩 Boards, pieces, fonts and **square names** on every square
 - 🖱️ A cursor made from **your own image**
 - 🌌 **Page style**: custom backgrounds, **liquid glass** panels and your own accent colour across chess.com
+- ☢️ **Nuke mate** (just for fun, off by default): after your checkmate a bomber drops a bomb, a mushroom cloud rises and a huge **CHECK MATE** slams in
 - 🎭 **Presets**: Cinema, Retro 8-bit, Cyberpunk, Comic, Royal…
 
 </td>

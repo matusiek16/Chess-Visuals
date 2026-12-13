@@ -225,6 +225,7 @@
     park();
     let actions = '';
     if (p.id === 'analyzer') actions = `<a href="analysis.html" class="btn-main">${I('chart-line')}Otwórz analizę</a>`;
+    if (p.id === 'mate') actions = `<button class="btn-main" data-do="mate">${I('bomb')}Odpal podgląd</button>`;
     if (p.id === 'general') actions = `<button class="btn-quiet" data-do="export">${I('download')}Eksport</button><button class="btn-quiet" data-do="import">${I('upload')}Import</button>`;
     head(p.group, p.title, p.lede, actions);
     $('#previewCol').classList.toggle('hidden', p.id === 'analyzer');
@@ -330,6 +331,7 @@
       toast('Zapisano plik ustawień', 'download');
     } else if (b.dataset.do === 'import') $('#importFile').click();
     else if (b.dataset.do === 'fresh') endFresh();
+    else if (b.dataset.do === 'mate' && window.__cfxMate) window.__cfxMate.play(S);
   }
   $('#importFile').addEventListener('change', async (e) => {
     const f = e.target.files[0]; if (!f) return;

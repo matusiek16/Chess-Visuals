@@ -146,6 +146,20 @@
         options: [['auto', 'Automatyczny (wg efektu)'], ['thump', 'Uderzenie'], ['crack', 'Trzask'], ['whoosh', 'Świst'], ['zap', 'Laser'], ['coin', 'Moneta']] }
     ]},
 
+    { id: 'mate', icon: 'bomb', desc: 'Ogromna animacja po macie, dla zabawy', title: 'Atomowy mat', items: [
+      { key: 'mateFx', type: 'bool', label: 'Atomowy mat', def: false,
+        hint: 'Czarny ekran, samolot zrzuca bombę, grzyb atomowy i wielki napis. Rusza dopiero po zagraniu mata. Kliknij lub naciśnij klawisz, aby pominąć.' },
+      { key: 'mateWho', type: 'select', label: 'Kiedy', def: 'mine', showIf: (s) => s.mateFx,
+        options: [['mine', 'Gdy to ja daję mata'], ['any', 'Przy każdym macie']] },
+      { key: 'mateScope', type: 'select', label: 'Gdzie', def: 'games', showIf: (s) => s.mateFx,
+        options: [['games', 'Tylko w partiach'], ['all', 'Wszędzie (też zadania i analiza)']] },
+      { key: 'mateText', type: 'text', label: 'Napis', def: 'CHECK MATE', showIf: (s) => s.mateFx },
+      { key: 'mateSound', type: 'bool', label: 'Dźwięk (silniki, świst, wybuch)', def: true, showIf: (s) => s.mateFx },
+      { key: 'mateVolume', type: 'range', label: 'Głośność', def: 0.6, min: 0, max: 1, step: 0.05, unit: '', pct: true, showIf: (s) => s.mateFx && s.mateSound },
+      { key: 'mateFlash', type: 'bool', label: 'Biały błysk przy wybuchu', def: true, showIf: (s) => s.mateFx,
+        hint: 'Wyłącz, jeśli jasne błyski są dla Ciebie nieprzyjemne.' }
+    ]},
+
     { id: 'arrows', icon: 'move-up-right', desc: 'Styl strzałek rysowanych prawym przyciskiem', title: 'Strzałki: wygląd', items: [
       { key: 'arrows', type: 'bool', label: 'Nowe strzałki', def: true },
       { key: 'arrowStyle', type: 'select', label: 'Styl', def: 'classic',
@@ -478,6 +492,7 @@
       { id: 'pieces', label: 'Pieces', icon: 'chess-knight', title: 'Figury', lede: 'Zestaw figur, filtry i poświata', sections: ['pieces'] },
       { id: 'fonts', label: 'Fonts', icon: 'type', title: 'Fonty', lede: 'Fonty strony, współrzędnych i napisów przy biciu', sections: ['fonts'] },
       { id: 'sound', label: 'Sound', icon: 'volume-2', title: 'Dźwięk', lede: 'Syntetyczne dźwięki bicia', sections: ['sound'], toggle: 'sound' },
+      { id: 'mate', label: 'Nuke mate', icon: 'bomb', title: 'Atomowy mat', lede: 'Ogromna animacja po zagraniu mata. Tylko dla zabawy, domyślnie wyłączona', sections: ['mate'], toggle: 'mateFx' },
       { id: 'page', label: 'Page style', icon: 'panels-top-left', title: 'Wygląd strony', lede: 'Tło, liquid glass i kolory całej strony chess.com', sections: ['pageStyle', 'glass', 'uiAccent'] },
       { id: 'cursor', label: 'Cursor & CSS', icon: 'mouse-pointer-2', title: 'Kursor i strona', lede: 'Kursor i własne reguły CSS', sections: ['cursor'] }
     ] },
