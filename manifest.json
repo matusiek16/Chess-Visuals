@@ -3,7 +3,7 @@
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3/tB0rYlFMOKPvgZqZDpvhS1KMKZOsnRXwnqzPfVfJ3LCfUD/NJTWANKHX/qREizblO+kyCqQeysb+agP0ST5T1c1Dfc8SC+RDzlZ320xzn+WOAyIaHYoiptHBeDh/J0Y8wsoleDHl4n7U2KIHOz9+KJn0Tocp9b3Q2CtXdPto/tP0mb6ze3Z14NNaTbOi9A4wC+bv7IXsHvVmpWty3A2L2mbFP7ap+jaEHU2tlW4l9Qm6DYADdc2G8ioKgtecrywF1fCQkRtOc9DlxJXwXvp9nfwoR+6X3X9e+I4B0Iwywwzr7B5G+pr6OLi+zKC2WNpq3GOdHN//KSW+RIeFDKiQIDAQAB",
   "name": "Chess Visuals",
   "short_name": "Chess FX",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "description": "Efekty bicia, strzałki i wygląd planszy na chess.com oraz darmowa analiza zakończonych partii. Wszystko po stronie klienta.",
   "permissions": [
     "storage",

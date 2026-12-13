@@ -10,7 +10,7 @@ html{background:#302e2b} body{margin:0;background:#302e2b;color:#fff;font:14px s
 .clock-component{background:#989795;color:#000;padding:6px 10px;border-radius:3px;font:600 20px monospace}
 .cc-user-flair{width:16px;height:16px;background:gold;display:inline-block;animation:spin 1s infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.board-layout-chessboard{background:#302e2b}
+.board-layout-chessboard{background:#302e2b;position:relative}
 wc-chess-board{display:block;position:relative;width:480px;height:480px;
  background:conic-gradient(#ebecd0 25%,#779556 0 50%,#ebecd0 0 75%,#779556 0) 0 0/120px 120px}
 .piece{position:absolute;width:12.5%;height:12.5%;transition:transform .2s}
@@ -29,7 +29,7 @@ wc-chess-board{display:block;position:relative;width:480px;height:480px;
 <div class="layout">
   <div class="board-layout-main">
     <div class="board-layout-player"><span>Opponent <i class="cc-user-flair" id="flair"></i></span><span class="clock-component" id="clockTop">3:00</span></div>
-    <div class="board-layout-chessboard"><wc-chess-board class="board" id="board"><div class="piece wk square-51" id="piece"></div></wc-chess-board></div>
+    <div class="board-layout-chessboard"><wc-chess-board class="board" id="board"><div class="piece wk square-51" id="piece"></div></wc-chess-board><div id="gameover" style="position:absolute;top:60px;left:90px;width:300px;height:340px;background:#262522;border-radius:10px"><div id="goHead" style="height:60px;background:#3c3a37">Wygrana</div><div id="goStats" style="height:80px;margin:10px;background:#312e2b">1 wspaniały</div><div id="goBtn" style="height:48px;margin:10px;background:#81b64c">Przegląd</div></div></div>
     <div class="board-layout-player"><span>You</span><span class="clock-component">2:58</span></div>
   </div>
   <div class="board-layout-sidebar" id="panel">

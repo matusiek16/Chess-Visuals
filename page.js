@@ -119,6 +119,11 @@
   }
   const scanOn = () => S.enabled && (S.glass || S.accentOn || (S.pageBg !== 'off' && S.pageClear && backgroundCss()));
 
+  let boardRects = [];
+  const overBoard = (r) => boardRects.some((b) => {
+    const w = Math.min(r.right, b.right) - Math.max(r.left, b.left), h = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
+    return w > 0 && h > 0 && (w * h) / (r.width * r.height) > 0.25;
+  });
   function classify(el, vw, vh, boardAnc) {
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden') return null;
@@ -143,6 +148,10 @@
       return res.cls.length ? res : null;
     }
     if (!S.glass) return null;
+    // floating over the board (game-over window, promotion, pop-ups): glass would let the light squares
+    // shine through and wash the window out, so these keep their own solid look, children included
+    for (let q = el.parentElement; q && q !== document.body; q = q.parentElement) { const s = seen.get(q); if (s && s.solid && s.gen === gen) return { cls: [], solid: true }; }
+    if (overBoard(rect)) return { cls: [], solid: true };
     // inside a glass panel: same colour disappears into the glass, other colours become a light tint
     let p = el.parentElement, host = null;
     while (p && p !== document.body) { const s = seen.get(p); if (s && s.glassRgb) { host = s; break; } p = p.parentElement; }
@@ -177,6 +186,7 @@
     if (!document.body || !scanOn()) return;
     const vw = innerWidth, vh = innerHeight;
     const boardAnc = new Set();
+    boardRects = [...document.querySelectorAll(BOARD)].map((b) => b.getBoundingClientRect()).filter((r) => r.width > 0);
     for (const b of document.querySelectorAll(BOARD)) for (let p = b.parentElement; p && p !== document.body; p = p.parentElement) boardAnc.add(p);
     const skip = (el) => el.closest(`${BOARD}, #cfx-bg, #cfx-fps, svg, [class*="cfx-fx"]`);
     for (const el of document.body.querySelectorAll('*')) {

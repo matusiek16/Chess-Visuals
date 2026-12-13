@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.2
+
+- Fix: liquid glass no longer turns windows that sit over the board (the game-over window, pop-ups) see-through and washed out. They keep chess.com's solid look; only their green buttons still take your accent colour.
+
 ## 2.2.1
 
 - Fix: the "Game Review (Chess Visuals)" button opened chess.com's own review as well. It now opens only the Chess Visuals Analyzer, with mouse, touch and keyboard.
