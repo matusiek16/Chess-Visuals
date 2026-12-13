@@ -359,6 +359,11 @@
         hint: 'Wszystkie przyciski chess.com mają te same rogi.' },
       { key: 'btnRadius', type: 'range', label: 'Zaokrąglenie przycisków', def: 8, min: 0, max: 24, step: 1, unit: 'px', showIf: (s) => s.btnRound }
     ]},
+    { id: 'popupMenu', icon: 'panel-top', desc: 'Okienko po kliknięciu ikony rozszerzenia', title: 'Mini menu', items: [
+      { key: 'popupItems', type: 'menu', label: 'Co ma być w mini menu', def: ['arrows', 'animations', 'effect', 'moves', 'board', 'background', 'glass', 'hints', 'coords', 'sound',
+        'puzzles', 'analyzer', 'mate', 'perf', 'chat', 'preset', 'lang', 'all', 'test'],
+        hint: 'Włącz lub wyłącz pozycje i ustaw ich kolejność strzałkami. Podgląd obok zmienia się od razu.' }
+    ]},
     { id: 'perf', icon: 'gauge', desc: 'Mniej pracy dla przeglądarki w trakcie partii', title: 'Tryb wydajności', items: [
       { key: 'perfMode', type: 'bool', label: 'Tryb wydajności', def: false,
         hint: 'Wyłącza to, co obciąża przeglądarkę w trakcie partii: animacje strony, cienie, reklamy i ciężkie efekty. Mniejsze opóźnienie ruchów i płynniejsza plansza, szczególnie na słabszym komputerze.' },
@@ -496,6 +501,39 @@
   };
 
   // sidebar: flat categories, each page groups one or more schema sections
+  // ---------- mini menu (toolbar popup): every row it can show; the "popupItems" setting picks which, in what order ----------
+  // kind: toggle (switch for key), select (list for key), preset, link (opens a page of the extension), action (button)
+  const POPUP_ITEMS = [
+    { id: 'arrows', group: 'Visuals', icon: 'move-up-right', label: 'Arrows', kind: 'toggle', key: 'arrows', open: 'arrows' },
+    { id: 'animations', group: 'Visuals', icon: 'swords', label: 'Animations', kind: 'toggle', key: 'captureEnabled', open: 'animations' },
+    { id: 'effect', group: 'Visuals', icon: 'sparkles', label: 'Effect', kind: 'select', key: 'captureFx', open: 'animations' },
+    { id: 'moves', group: 'Visuals', icon: 'route', label: 'Moves', kind: 'select', key: 'moveTrail', open: 'moves' },
+    { id: 'landing', group: 'Visuals', icon: 'arrow-down-to-line', label: 'Lądowanie figury', kind: 'select', key: 'landing', open: 'moves' },
+    { id: 'board', group: 'Visuals', icon: 'grid-3x3', label: 'Board', kind: 'select', key: 'boardTheme', open: 'board' },
+    { id: 'pieces', group: 'Visuals', icon: 'chess-knight', label: 'Pieces', kind: 'select', key: 'pieceSet', open: 'pieces' },
+    { id: 'background', group: 'Visuals', icon: 'image', label: 'Background', kind: 'select', key: 'pageBg', open: 'page' },
+    { id: 'glass', group: 'Visuals', icon: 'gem', label: 'Liquid glass', kind: 'toggle', key: 'glass', open: 'page' },
+    { id: 'accent', group: 'Visuals', icon: 'paintbrush', label: 'Kolor akcentu', kind: 'toggle', key: 'accentOn', open: 'page' },
+    { id: 'buttons', group: 'Visuals', icon: 'rectangle-horizontal', label: 'Jednakowe zaokrąglenie przycisków', kind: 'toggle', key: 'btnRound', open: 'page' },
+    { id: 'hints', group: 'Visuals', icon: 'crosshair', label: 'Capture hints', kind: 'select', key: 'captureHintStyle', open: 'board' },
+    { id: 'coords', group: 'Visuals', icon: 'grid-2x2', label: 'Coordinates', kind: 'toggle', key: 'sqCoords', open: 'coords' },
+    { id: 'keys', group: 'Visuals', icon: 'keyboard', label: 'Shortcuts', kind: 'toggle', key: 'keysOn', open: 'keys' },
+    { id: 'sound', group: 'Visuals', icon: 'volume-2', label: 'Sound', kind: 'toggle', key: 'sound', open: 'sound' },
+    { id: 'puzzles', group: 'Learn', icon: 'puzzle', label: 'Zadania', kind: 'link', page: 'puzzles.html' },
+    { id: 'analyzer', group: 'Learn', icon: 'chart-line', label: 'Analyzer', kind: 'link', page: 'analysis.html' },
+    { id: 'mate', group: 'Essentials', icon: 'crown', label: 'Efekt po macie', kind: 'toggle', key: 'mateFx', open: 'mate' },
+    { id: 'perf', group: 'Essentials', icon: 'gauge', label: 'Tryb wydajności', kind: 'toggle', key: 'perfMode', open: 'perf' },
+    { id: 'fps', group: 'Essentials', icon: 'activity', label: 'Licznik FPS', kind: 'toggle', key: 'perfFps', open: 'perf' },
+    { id: 'chat', group: 'Essentials', icon: 'message-circle-off', label: 'Wyłącz czat', kind: 'toggle', key: 'hideChat', open: 'quiet' },
+    { id: 'review', group: 'Essentials', icon: 'copy-plus', label: 'Drugi przycisk przeglądu partii', kind: 'toggle', key: 'reviewButton', open: 'analyzer' },
+    { id: 'preset', group: 'Essentials', icon: 'palette', label: 'Preset', kind: 'preset', open: 'presets' },
+    { id: 'lang', group: 'Essentials', icon: 'languages', label: 'Język', kind: 'select', key: 'lang', open: 'general' },
+    { id: 'all', group: 'Essentials', icon: 'settings-2', label: 'Wszystkie ustawienia', kind: 'link', page: 'options.html' },
+    { id: 'test', group: 'Essentials', icon: 'play', label: 'Pokaż bicie na planszy', kind: 'action' }
+  ];
+  const POPUP_DEFAULT = ['arrows', 'animations', 'effect', 'moves', 'board', 'background', 'glass', 'hints', 'coords', 'sound',
+    'puzzles', 'analyzer', 'mate', 'perf', 'chat', 'preset', 'lang', 'all', 'test'];
+
   const NAV = [
     { label: 'Visuals', pages: [
       { id: 'arrows', label: 'Arrows', icon: 'move-up-right', title: 'Strzałki', lede: 'Strzałki rysowane prawym przyciskiem myszy', sections: ['arrows', 'arrowShape', 'arrowColors', 'arrowAnim'], toggle: 'arrows' },
@@ -519,6 +557,7 @@
       { id: 'focus', label: 'Focus', icon: 'maximize', title: 'Pełny ekran i stała plansza', lede: 'Pełny ekran, strona bez skakania i szybsza rezygnacja', sections: ['focus'] },
       { id: 'perf', label: 'Performance', icon: 'gauge', title: 'Tryb wydajności', lede: 'Mniej pracy dla przeglądarki w partii: mniejsze opóźnienia i płynniejsza plansza', sections: ['perf'], toggle: 'perfMode' },
       { id: 'quiet', label: 'Distractions', icon: 'bell-off', title: 'Mniej rozpraszaczy', lede: 'Okienka, powiadomienia, czat i stream na stronie głównej', sections: ['quiet'] },
+      { id: 'popup', label: 'Mini menu', icon: 'panel-top', title: 'Mini menu', lede: 'Co widać w okienku po kliknięciu ikony Chess Visuals na pasku przeglądarki', sections: ['popupMenu'] },
       { id: 'presets', label: 'Presets', icon: 'palette', title: 'Presety', lede: 'Gotowe zestawy ustawień. Po wyborze możesz je dalej zmieniać', sections: [] },
       { id: 'general', label: 'General', icon: 'settings-2', title: 'Ogólne', lede: 'Włączanie, dostępność i kopia ustawień', sections: ['general'] }
     ] }
@@ -536,5 +575,5 @@
     pieceShadow: 0, glowSize: 0, hoverEffect: 'none', dragStyle: 'none', drawIn: false, flowDots: false, pulse: false, boardGlow: 0, vignette: 0 };
   const effective = (s) => (s && s.perfMode && s.perfEffects !== false ? { ...s, ...PERF_OFF } : s);
 
-  g.CFX = { EFFECTS, SCHEMA, DEFAULTS, PRESETS, FONTS, FONT_OPTS, BOARD_THEMES, fontStack, NAV, MARK, effective };
+  g.CFX = { POPUP_ITEMS, POPUP_DEFAULT, EFFECTS, SCHEMA, DEFAULTS, PRESETS, FONTS, FONT_OPTS, BOARD_THEMES, fontStack, NAV, MARK, effective };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

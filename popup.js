@@ -1,7 +1,36 @@
-const { SCHEMA, DEFAULTS, PRESETS, MARK } = window.CFX;
+const { SCHEMA, DEFAULTS, PRESETS, MARK, POPUP_ITEMS } = window.CFX;
 const items = Object.fromEntries(SCHEMA.flatMap((s) => s.items).map((it) => [it.key, it]));
-const inputs = [...document.querySelectorAll('[data-k]')];
 const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// ---------- rows, in the order chosen in Settings → Mini menu ----------
+function buildMenu(ids) {
+  const byId = Object.fromEntries(POPUP_ITEMS.map((x) => [x.id, x]));
+  const chosen = (Array.isArray(ids) ? ids : DEFAULTS.popupItems).map((id) => byId[id]).filter(Boolean);
+  let html = '';
+  for (const group of ['Visuals', 'Learn', 'Essentials']) {
+    const rows = chosen.filter((x) => x.group === group && x.kind !== 'action');
+    if (!rows.length) continue;
+    html += `<div class="nav-label">${group}</div><div class="flex flex-col gap-0.5">`;
+    for (const x of rows) {
+      const label = `<i data-lucide="${x.icon}"></i><span class="truncate">${esc(x.label)}</span>`;
+      const head = x.kind === 'link' ? `<a data-page="${x.page}" id="${x.id === 'analyzer' ? 'analysis' : x.id}">${label}</a>` : `<a data-open="${x.open}">${label}</a>`;
+      const ctl = x.kind === 'toggle' ? `<input type="checkbox" class="toggle toggle-primary toggle-xs" data-k="${x.key}">`
+        : x.kind === 'select' ? `<select class="select select-xs" data-k="${x.key}"></select>`
+        : x.kind === 'preset' ? '<select class="select select-xs" id="preset"></select>' : '<i data-lucide="chevron-right"></i>';
+      html += `<div class="p-row" data-item="${x.id}">${head}${ctl}</div>`;
+    }
+    html += '</div>';
+  }
+  if (!html) html = '<div class="px-3 py-6 text-center text-xs text-fg-3">Mini menu jest puste. Dodaj pozycje w Ustawienia → Mini menu.</div>';
+  $('menu').innerHTML = html;
+  $('foot').innerHTML = chosen.some((x) => x.id === 'test')
+    ? '<button id="test" class="btn-quiet w-full justify-center" title="Na chess.com rozszerzenie zmienia tylko wygląd strony"><i data-lucide="play"></i><span>Pokaż bicie na planszy</span></button>' : '';
+  $('foot').classList.toggle('hidden', !$('foot').innerHTML);
+}
+const initial = new Promise((res) => chrome.storage.sync.get({ popupItems: DEFAULTS.popupItems }, (v) => res(v.popupItems)));
+await initial.then(buildMenu);
+const inputs = [...document.querySelectorAll('[data-k]')];
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 let S = { ...DEFAULTS };
 document.querySelectorAll('[data-mark]').forEach((el) => { el.innerHTML = MARK; });
@@ -18,7 +47,7 @@ for (const el of inputs) {
 }
 
 // preset picker: shows "Własny" when the settings match no preset
-const presetSel = $('preset');
+const presetSel = $('preset') || document.createElement('select');
 presetSel.innerHTML = Object.entries(PRESETS).map(([k, p]) => `<option value="${k}">${p.label}</option>`).join('') + '<option value="" disabled>Własny</option>';
 presetSel.addEventListener('change', () => {
   const all = { ...DEFAULTS, ...PRESETS[presetSel.value].values };
@@ -47,7 +76,7 @@ document.querySelectorAll('[data-open]').forEach((a) => a.addEventListener('clic
 }));
 
 // Preview: plays the selected effect on a piece in the active tab (visual only, does not touch the game)
-$('test').addEventListener('click', async () => {
+if ($('test')) $('test').addEventListener('click', async () => {
   const label = $('test').querySelector('span');
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab) return;
@@ -61,9 +90,13 @@ $('test').addEventListener('click', async () => {
 let gameHash = '';
 chrome.tabs.query({ active: true, currentWindow: true }).then(([tab]) => {
   const m = /chess\.com\/(?:analysis\/)?(?:game|live\/game)\/(?:live\/|daily\/)?(\d+)/.exec((tab && tab.url) || '');
-  if (m) { gameHash = '#game=' + m[1]; $('analysisLabel').textContent = 'Analyzer · ta partia'; }
+  const a = document.querySelector('[data-item="analyzer"] span');
+  if (m) { gameHash = '#game=' + m[1]; if (a) a.textContent = 'Analyzer · ta partia'; }
 }).catch(() => {});
-$('puzzles').addEventListener('click', () => chrome.tabs.create({ url: chrome.runtime.getURL('puzzles.html') }));
-$('analysis').addEventListener('click', () => chrome.tabs.create({ url: chrome.runtime.getURL('analysis.html' + gameHash) }));
+document.querySelectorAll('[data-page]').forEach((a) => a.addEventListener('click', () => {
+  const page = a.dataset.page;
+  if (page === 'options.html') chrome.runtime.openOptionsPage();
+  else chrome.tabs.create({ url: chrome.runtime.getURL(page + (page === 'analysis.html' ? gameHash : '')) });
+}));
 
 window.LucideLite.render();

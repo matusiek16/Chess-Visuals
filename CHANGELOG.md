@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.7.0
+
+- New: **Settings → Mini menu**. Choose what the toolbar popup shows: switch each row on or off and set the order with the arrows, with a live preview of the popup next to it. Extra rows to add: piece landing, pieces, accent colour, button corners, shortcuts, FPS counter and the second Game Review button. The default menu is the same as before, and "Defaults" brings it back.
+
 ## 2.6.0
 
 - New: **Learn** section with **unlimited puzzles**. About 23,000 puzzles from the Lichess puzzle database (CC0), bundled with the extension, so they work offline with no daily limit. Your own puzzle rating, streaks, hints, show solution, and themes (mate in 1/2/3, forks, pins, endgames and more). Open it from the popup (Learn → Puzzles) or the settings. It runs in its own tab and never touches chess.com.

@@ -136,6 +136,56 @@
       else set('');
       controls.set(it.key, { row, set: () => {}, it });
       return row;
+    } else if (it.type === 'menu') {
+      // mini menu editor: a switch per row, arrows for the order inside each group, and the real popup next to it
+      const ALL = window.CFX.POPUP_ITEMS, groupOf = (id) => (ALL.find((x) => x.id === id) || {}).group;
+      let cur = [], reloadT = 0;
+      row.innerHTML = `<div class="set-label flex items-center gap-2">${esc(it.label)}${hintIcon(it)}</div>
+        <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] items-start mt-3">
+          <div data-list class="flex flex-col gap-4 min-w-0"></div>
+          <div class="lg:sticky lg:top-8"><div class="text-xs text-fg-3 mb-2">Podgląd</div>
+            <iframe data-prev src="popup.html" title="Mini menu" class="block w-[340px] h-[640px] rounded-xl border border-line bg-ink-0"></iframe></div>
+        </div>`;
+      const list = $('[data-list]', row), frame = $('[data-prev]', row);
+      const draw = () => {
+        let h = '';
+        for (const g of ['Visuals', 'Learn', 'Essentials']) {
+          const vis = cur.map((id) => ALL.find((x) => x.id === id)).filter((x) => x && x.group === g);
+          const hid = ALL.filter((x) => x.group === g && !cur.includes(x.id));
+          h += `<div><div class="text-xs font-semibold text-fg-3 mb-1.5">${g}</div><div class="flex flex-col gap-1">` + [...vis, ...hid].map((x) => {
+            const on = cur.includes(x.id), i = vis.indexOf(x);
+            return `<div class="flex items-center gap-2.5 h-10 pl-3 pr-1 rounded-lg border border-line ${on ? 'bg-ink-3' : 'opacity-50'}" data-id="${x.id}">
+              <input type="checkbox" class="toggle toggle-primary toggle-xs" data-on ${on ? 'checked' : ''} aria-label="${esc(x.label)}">
+              <span class="text-fg-3 [&_svg]:size-4">${I(x.icon)}</span><span class="flex-1 text-sm truncate" title="${esc(x.label)}">${esc(x.label)}</span>
+              <button class="grid place-items-center size-7 rounded-md text-fg-3 hover:bg-ink-2 hover:text-fg disabled:opacity-20 disabled:pointer-events-none [&_svg]:size-4" data-up title="W górę" ${on && i > 0 ? '' : 'disabled'}>${I('chevron-up')}</button>
+              <button class="grid place-items-center size-7 rounded-md text-fg-3 hover:bg-ink-2 hover:text-fg disabled:opacity-20 disabled:pointer-events-none [&_svg]:size-4" data-down title="W dół" ${on && i < vis.length - 1 ? '' : 'disabled'}>${I('chevron-down')}</button></div>`;
+          }).join('') + '</div></div>';
+        }
+        list.innerHTML = h;
+      };
+      const commit = (next) => {
+        cur = next; draw(); save({ [it.key]: cur });
+        clearTimeout(reloadT); reloadT = setTimeout(() => { try { frame.contentWindow.location.reload(); } catch (_) {} }, 200);
+      };
+      list.addEventListener('click', (e) => {
+        const r = e.target.closest('[data-id]');
+        if (!r) return;
+        const id = r.dataset.id;
+        if (e.target.closest('[data-on]')) { commit(cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]); return; }
+        const up = e.target.closest('[data-up]'), down = e.target.closest('[data-down]');
+        if (!up && !down) return;
+        const same = cur.filter((x) => groupOf(x) === groupOf(id)), i = same.indexOf(id), j = up ? i - 1 : i + 1;
+        if (i < 0 || j < 0 || j >= same.length) return;
+        const next = [...cur], a = next.indexOf(id), b = next.indexOf(same[j]);
+        [next[a], next[b]] = [next[b], next[a]];
+        commit(next);
+      });
+      set = (v) => {
+        const next = (Array.isArray(v) ? v : []).filter((id) => ALL.some((x) => x.id === id));
+        if (JSON.stringify(next) === JSON.stringify(cur)) return;
+        cur = next; draw();
+        try { frame.contentWindow.location.reload(); } catch (_) {}
+      };
     } else if (it.type === 'multi') {
       row.innerHTML = `<div class="set-label mb-3">${esc(it.label)}</div><div class="flex flex-wrap gap-2">${it.options.map(([v, l]) =>
         `<label class="cursor-pointer"><input type="checkbox" class="peer sr-only" value="${esc(v)}"><span class="inline-flex items-center h-7 px-3 rounded-md text-xs border border-line bg-ink-3 text-fg-2 transition-colors peer-checked:border-primary/60 peer-checked:text-fg peer-checked:bg-primary/10 peer-focus-visible:outline-2 peer-focus-visible:outline-primary">${esc(l)}</span></label>`).join('')}</div>`;
@@ -229,7 +279,7 @@
     if (p.id === 'mate') actions = `<button class="btn-main" data-do="mate">${I('bomb')}Odpal podgląd</button>`;
     if (p.id === 'general') actions = `<button class="btn-quiet" data-do="export">${I('download')}Eksport</button><button class="btn-quiet" data-do="import">${I('upload')}Import</button>`;
     head(p.group, p.title, p.lede, actions);
-    $('#previewCol').classList.toggle('hidden', p.id === 'analyzer');
+    $('#previewCol').classList.toggle('hidden', ['analyzer', 'popup', 'puzzles'].includes(p.id));
     if (p.id === 'presets') pageEl.appendChild(presetList());
     if (p.id === 'analyzer') pageEl.appendChild(analyzerCard());
     for (const sid of p.sections) { const c = cards.get(sid); c.classList.remove('hidden'); c.querySelectorAll('.set-row').forEach((r) => r.classList.remove('hidden')); pageEl.appendChild(c); }

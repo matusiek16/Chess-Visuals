@@ -23,46 +23,14 @@
     </label>
   </header>
 
-  <nav class="px-2 pt-3 pb-1">
-    <div class="nav-label">Visuals</div>
-    <div class="flex flex-col gap-0.5">
-      <div class="p-row"><a data-open="arrows"><i data-lucide="move-up-right"></i>Arrows</a><input type="checkbox" class="toggle toggle-primary toggle-xs" data-k="arrows"></div>
-      <div class="p-row"><a data-open="animations"><i data-lucide="swords"></i>Animations</a><input type="checkbox" class="toggle toggle-primary toggle-xs" data-k="captureEnabled"></div>
-      <div class="p-row"><a data-open="animations"><i data-lucide="sparkles"></i>Effect</a><select class="select select-xs" data-k="captureFx"></select></div>
-      <div class="p-row"><a data-open="moves"><i data-lucide="route"></i>Moves</a><select class="select select-xs" data-k="moveTrail"></select></div>
-      <div class="p-row"><a data-open="board"><i data-lucide="grid-3x3"></i>Board</a><select class="select select-xs" data-k="boardTheme"></select></div>
-      <div class="p-row"><a data-open="page"><i data-lucide="image"></i>Background</a><select class="select select-xs" data-k="pageBg"></select></div>
-      <div class="p-row"><a data-open="page"><i data-lucide="gem"></i>Liquid glass</a><input type="checkbox" class="toggle toggle-primary toggle-xs" data-k="glass"></div>
-      <div class="p-row"><a data-open="board"><i data-lucide="crosshair"></i>Capture hints</a><select class="select select-xs" data-k="captureHintStyle"></select></div>
-      <div class="p-row"><a data-open="coords"><i data-lucide="grid-2x2"></i>Coordinates</a><input type="checkbox" class="toggle toggle-primary toggle-xs" data-k="sqCoords"></div>
-      <div class="p-row"><a data-open="sound"><i data-lucide="volume-2"></i>Sound</a><input type="checkbox" class="toggle toggle-primary toggle-xs" data-k="sound"></div>
-    </div>
-
-    <div class="nav-label">Learn</div>
-    <div class="flex flex-col gap-0.5">
-      <div class="p-row"><a id="puzzles"><i data-lucide="puzzle"></i>Zadania</a><i data-lucide="chevron-right"></i></div>
-      <div class="p-row"><a id="analysis"><i data-lucide="chart-line"></i><span id="analysisLabel">Analyzer</span></a><i data-lucide="chevron-right"></i></div>
-    </div>
-
-    <div class="nav-label">Essentials</div>
-    <div class="flex flex-col gap-0.5">
-      <div class="p-row"><a data-open="mate"><i data-lucide="crown"></i>Efekt po macie</a><input type="checkbox" class="toggle toggle-primary toggle-xs" data-k="mateFx"></div>
-      <div class="p-row"><a data-open="perf"><i data-lucide="gauge"></i>Tryb wydajności</a><input type="checkbox" class="toggle toggle-primary toggle-xs" data-k="perfMode"></div>
-      <div class="p-row"><a data-open="quiet"><i data-lucide="message-circle-off"></i>Wyłącz czat</a><input type="checkbox" class="toggle toggle-primary toggle-xs" data-k="hideChat"></div>
-      <div class="p-row"><a data-open="presets"><i data-lucide="palette"></i>Preset</a><select class="select select-xs" id="preset"></select></div>
-      <div class="p-row"><a data-open="general"><i data-lucide="languages"></i>Język</a><select class="select select-xs" data-k="lang"></select></div>
-      <div class="p-row"><a data-open="arrows"><i data-lucide="settings-2"></i>Wszystkie ustawienia</a><i data-lucide="chevron-right"></i></div>
-    </div>
-  </nav>
-
-  <footer class="px-4 pt-2 pb-4">
-    <button id="test" class="btn-quiet w-full justify-center" title="Na chess.com rozszerzenie zmienia tylko wygląd strony"><i data-lucide="play"></i><span>Pokaż bicie na planszy</span></button>
-  </footer>
+  <!-- rows come from CFX.POPUP_ITEMS; Settings → Mini menu picks which ones and their order -->
+  <nav id="menu" class="px-2 pt-3 pb-1"></nav>
+  <footer id="foot" class="px-4 pt-2 pb-4"></footer>
 
 <script src="i18n-en.js"></script>
 <script src="i18n.js"></script>
 <script src="icons.js"></script>
 <script src="settings.js"></script>
-<script src="popup.js"></script>
+<script type="module" src="popup.js"></script>
 </body>
 </html>
