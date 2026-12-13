@@ -1,40 +1,214 @@
-# Chess Visuals
+<div align="center">
+
+# ♟️ Chess Visuals
+
+**Make chess.com look the way you want, and review your finished games for free.**
+
+[![Latest release](https://img.shields.io/github/v/release/matusiek16/Chess-Visuals?label=release&color=81b64c)](https://github.com/matusiek16/Chess-Visuals/releases/latest)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+![Chrome · Edge · Brave · Opera · Vivaldi](https://img.shields.io/badge/browsers-Chrome%20·%20Edge%20·%20Brave%20·%20Opera%20·%20Vivaldi-4c4c4c)
+![100% client-side](https://img.shields.io/badge/100%25-client--side-81b64c)
 
 **English** · [Polski](README.pl.md)
 
-A browser extension for Chrome, Edge, Brave, Opera and Vivaldi that restyles chess.com and gives you a free review of your finished games.
+[⬇️ Download for Windows](https://github.com/matusiek16/Chess-Visuals/releases/latest/download/ChessVisualsLoader.exe) ·
+[📦 All releases](https://github.com/matusiek16/Chess-Visuals/releases) ·
+[❓ FAQ](#-faq)
 
-- capture effects, move trails, sounds;
-- arrows: classic chess.com style or your own (colour, width, head, animations);
-- boards, pieces, fonts, a cursor from your own image, square names on every square;
-- fewer distractions: hide chat, notifications and the stream on the home page;
-- fullscreen, fixed board, double-click to resign;
-- **Analyzer**: a "Game Review"-style review computed in your browser by Stockfish 19, for finished games only;
-- English and Polish.
+<img src="docs/analyzer.png" alt="Chess Visuals Analyzer: game review with accuracy, move classes and explanations" width="900">
 
-Everything runs client-side. During a game the extension only changes how the page looks and never suggests moves.
+</div>
 
-## Install
+---
 
-**Windows, with automatic updates:** download [ChessVisualsLoader.exe](https://github.com/matusiek16/Chess-Visuals/releases/latest/download/ChessVisualsLoader.exe), run it and follow the steps in the window. The loader always fetches the newest version from the `main` branch.
+## ✨ Features
 
-**Manually:** download `chess-visuals-*.zip` from [Releases](https://github.com/matusiek16/Chess-Visuals/releases/latest) (or "Code" → "Download ZIP"), unzip it, open `chrome://extensions`, turn on "Developer mode", click "Load unpacked" and pick the folder that contains `manifest.json`.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-## New versions
+### 🎨 Looks
+- 💥 **Capture effects**: shatter, explosion, slash, pixels, black hole and more
+- ➡️ **Arrows**: classic chess.com style by default, or your own colour, width, head and animation
+- 🧩 Boards, pieces, fonts and **square names** on every square
+- 🖱️ A cursor made from **your own image**
+- 🎭 **Presets**: Cinema, Retro 8-bit, Cyberpunk, Comic, Royal…
 
-Everything goes to `main`. Users' loaders always install the newest commit on `main` (at startup and every 6 hours).
+</td>
+<td width="50%" valign="top">
 
-Every push to `main` builds release `vX.Y.Z` for the `version` in `manifest.json`, with the extension zip and `ChessVisualsLoader.exe` (`.github/workflows/release.yml`). Release notes come from the `## X.Y.Z` section of [CHANGELOG.md](CHANGELOG.md). Bump the version for a new release; pushing again with the same version replaces that release.
+### 🧠 Analyzer
+- 📊 Free **Game Review** of finished games: accuracy, game rating, move classes
+- ‼️ Brilliant, great, best… down to blunders, **with explanations**
+- 🎯 **Retry** your mistakes and find the better move
+- ⚙️ **Stockfish 19** runs in your browser. Nothing is sent anywhere
+- 🔘 A "Game Review (Chess Visuals)" button right next to chess.com's
 
-## Support
+</td>
+</tr>
+<tr>
+<td valign="top">
 
-The project is free. If you find it useful, you can buy me a coffee (see the "Sponsor" button at the top of the repository).
+### 🧘 Focus
+- 🔕 Hide chat, notifications and the stream on the home page
+- ⛶ Fullscreen board, fixed board
+- 🖱️ Double-click to resign
 
-## License
+</td>
+<td valign="top">
 
-[GPL-3.0](LICENSE). You may use, change and share it, including modified versions, as long as you share the source under the same license.
-Third-party parts and their licenses: [LICENSES.md](LICENSES.md).
+### 🔧 Comfort
+- 🔄 **Auto-updates** through the Windows loader
+- 💾 **Settings backup**: your settings come back after a reinstall
+- 🌍 English and Polish
+- 🪶 No account, no tracking, no ads
 
-**Name and logo.** The GPL covers the code, not the name "Chess Visuals" or the logo. A fork must use a different name and logo and must not pose as the official version. The official Chess Visuals is and always will be free. If anyone asks you to pay for it, get it free from this repository.
+</td>
+</tr>
+</table>
 
-Chess Visuals is not affiliated with Chess.com. "Chess.com" is a trademark of its owner.
+<div align="center">
+<img src="docs/capture.gif" alt="Capture effect: the captured piece shatters" width="380">
+&nbsp;
+<img src="docs/popup.png" alt="Quick settings in the toolbar popup" width="250">
+</div>
+
+---
+
+## 🚀 Install
+
+### 🪟 Windows (recommended, with auto-updates)
+
+| Step | What to do |
+|:---:|---|
+| **1** | Download **[ChessVisualsLoader.exe](https://github.com/matusiek16/Chess-Visuals/releases/latest/download/ChessVisualsLoader.exe)** and run it. |
+| **2** | If Windows shows *"Windows protected your PC"*, click **More info → Run anyway**. The loader is free and open source, but it isn't signed with a paid certificate. |
+| **3** | Click **Download**. The extension goes to `%LOCALAPPDATA%\ChessVisuals\extension`. |
+| **4** | Go to **Browsers** and click **Add** next to your browser. Its extensions page opens and the folder path is already on your clipboard. |
+| **5** | Turn on **Developer mode**, click **Load unpacked**, paste the path (`Ctrl` + `V`) and select the folder. |
+| **6** | ✅ Done. Leave **Auto-update** on and new versions arrive by themselves. |
+
+<details>
+<summary>📸 What the loader looks like</summary>
+<br>
+<img src="docs/loader.png" alt="Chess Visuals Loader window" width="800">
+</details>
+
+> [!NOTE]
+> You click "Load unpacked" **once per browser**. Since version 137, Chrome no longer lets any program do it for you. After that, every update lands in the same folder and the extension reloads itself.
+
+### 🧰 Manually (any system)
+
+1. Download `chess-visuals-X.Y.Z.zip` from **[Releases](https://github.com/matusiek16/Chess-Visuals/releases/latest)** and unzip it.
+2. Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`…).
+3. Turn on **Developer mode** → **Load unpacked** → pick the folder with `manifest.json`.
+
+Manual installs don't update by themselves. Download a new zip when a new release comes out.
+
+---
+
+## 🖼️ Screenshots
+
+<details open>
+<summary><b>Settings: arrows with a live preview board</b></summary>
+<br>
+<img src="docs/settings.png" alt="Arrow settings with a live preview board" width="900">
+</details>
+
+<details>
+<summary><b>Presets</b></summary>
+<br>
+<img src="docs/presets.png" alt="Ready-made presets" width="900">
+</details>
+
+---
+
+## ❓ FAQ
+
+<details>
+<summary><b>🛡️ Can I get banned on chess.com for using this?</b></summary>
+
+Chess Visuals is built so that it **never helps you during a game**:
+
+- 🚫 No engine, evaluation, hints or best moves while a game is in progress (live or daily).
+- 🔒 The Analyzer only accepts **finished** games and refuses ongoing ones.
+- 🎨 On chess.com it only changes **how the page looks**: colours, arrows, animations, hiding elements.
+- 🤖 It doesn't play, click or move for you, and it doesn't talk to chess.com's servers in your name.
+
+Chess.com's Fair Play rules forbid outside help **during games**. Cosmetic changes aren't that. Still, only chess.com decides about its accounts, so we can't promise anything on their behalf. Use it at your own risk.
+
+</details>
+
+<details>
+<summary><b>⚖️ Is it legal?</b></summary>
+
+Yes. It's a free, open-source browser extension under [GPL-3.0](LICENSE). It changes the page **in your own browser**, much like a dark-mode or ad-blocking extension does. It doesn't copy or redistribute chess.com's content. chess.com images aren't bundled: when needed, they load from chess.com's own server, the same way the site loads them.
+
+Chess Visuals is **not affiliated with Chess.com**. "Chess.com" is a trademark of its owner.
+
+</details>
+
+<details>
+<summary><b>🔐 What data does it collect?</b></summary>
+
+**None.** No accounts, analytics, trackers or servers of our own. Settings are stored in your browser (`chrome.storage`), plus an optional backup file in your Downloads folder.
+
+The only network requests:
+
+| Who | Where | Why |
+|---|---|---|
+| Analyzer | `api.chess.com` (public API) | load **your finished game** when you ask for a review |
+| Loader | `api.github.com`, `codeload.github.com` | download new versions of the extension from this repository |
+
+</details>
+
+<details>
+<summary><b>🦠 Windows / my antivirus warns about the loader. Is it safe?</b></summary>
+
+The `.exe` isn't signed with a paid code-signing certificate, so SmartScreen doesn't recognise it yet. That's the warning you see. The loader is built automatically by GitHub Actions from the code in [`loader/`](loader), and you can read every line. It only downloads this repository's `main` branch into `%LOCALAPPDATA%\ChessVisuals`. If you'd rather not run it, use the manual install.
+
+</details>
+
+<details>
+<summary><b>💬 The browser says "Disable developer mode extensions"</b></summary>
+
+Chrome shows this for every extension loaded with "Load unpacked". Click **✕** (not "Disable") and it goes away. This is normal for extensions that aren't in the Chrome Web Store.
+
+</details>
+
+<details>
+<summary><b>🌍 How do I change the language?</b></summary>
+
+Use the toolbar popup → **Language**, or Settings → General. "Automatic" follows your browser language. The loader is in Polish on a Polish Windows and in English everywhere else.
+
+</details>
+
+---
+
+## 🛠️ For developers
+
+<details>
+<summary>Releases, builds and project layout</summary>
+
+- Everything goes to **`main`**. Users' loaders always install the newest commit on `main` (at startup and every 6 hours), and the extension reloads itself.
+- Every push to `main` builds release **`vX.Y.Z`** for the `version` in `manifest.json`, with the extension zip and `ChessVisualsLoader.exe` ([`release.yml`](.github/workflows/release.yml)). Release notes come from the `## X.Y.Z` section of [CHANGELOG.md](CHANGELOG.md). Bump the version for a new release. Pushing again with the same version replaces that release.
+- `ui.css` and `icons.js` are prebuilt. To rebuild them, see [tools/README.md](tools/README.md). The loader is documented in [loader/README.md](loader/README.md).
+- Tests: Playwright scripts in [`test/`](test).
+
+</details>
+
+---
+
+## ☕ Support
+
+Chess Visuals is **free and always will be**. If it makes your games more fun, you can buy me a coffee with the **Sponsor** button at the top of this page. ⭐ Starring the repo helps too!
+
+## 📄 License
+
+[GPL-3.0](LICENSE). You may use, change and share it, including modified versions, as long as you share the source under the same license. Third-party parts and their licenses: [LICENSES.md](LICENSES.md).
+
+**Name and logo.** The GPL covers the code, not the name "Chess Visuals" or the logo. A fork must use a different name and logo and must not pose as the official version. If anyone asks you to pay for Chess Visuals, get it free from this repository instead.
+
+<div align="center">
+<sub>Made with ♟️ and ☕ · Not affiliated with Chess.com</sub>
+</div>
