@@ -126,6 +126,18 @@
   }
   const scanOn = () => S.enabled && (S.glass || S.accentOn || (S.pageBg !== 'off' && S.pageClear && backgroundCss()));
 
+  const lum = (c) => (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
+  // the colour around an element: the nearest glass panel we made, or the nearest opaque background above it
+  function surround(el) {
+    for (let p = el.parentElement; p; p = p.parentElement) {
+      const s = seen.get(p);
+      if (s && s.glassRgb && s.gen === gen) return s.glassRgb;
+      if (s && s.cls && s.cls.includes('cfx-clear')) continue; // made transparent by us
+      const c = parseRgb(getComputedStyle(p).backgroundColor);
+      if (c && c[3] >= 0.85) return c;
+    }
+    return [255, 255, 255];
+  }
   let boardRects = [];
   const overBoard = (r) => boardRects.some((b) => {
     const w = Math.min(r.right, b.right) - Math.max(r.left, b.left), h = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
@@ -159,6 +171,9 @@
     // shine through and wash the window out, so these keep their own solid look, children included
     for (let q = el.parentElement; q && q !== document.body; q = q.parentElement) { const s = seen.get(q); if (s && s.solid && s.gen === gen) return { cls: [], solid: true }; }
     if (overBoard(rect)) return { cls: [], solid: true };
+    // a light card on a dark page (the coach's speech bubble, tooltips, white cards): see-through it would turn
+    // the page colour and its dark text would lose contrast, while its tail or arrow stays white. Keep it solid.
+    if (lum(c) > 0.72 && lum(surround(el)) < 0.4) return { cls: res.cls, vars: res.vars, solid: true };
     // inside a glass panel: same colour disappears into the glass, other colours become a light tint
     let p = el.parentElement, host = null;
     while (p && p !== document.body) { const s = seen.get(p); if (s && s.glassRgb) { host = s; break; } p = p.parentElement; }

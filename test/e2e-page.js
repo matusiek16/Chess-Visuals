@@ -51,6 +51,7 @@ const EXT = path.resolve(__dirname, '..'); const OUT = '/tmp/claude-0/s/01516583
   await set({ btnRound: false }); await page.waitForTimeout(300);
   ok('buttons: off gives chess.com corners back', (await cs('#sec', 'borderRadius')) !== '16px' && (await cs('#sec', 'borderRadius')) !== '8px', await cs('#sec', 'borderRadius'));
   await set({ btnRound: true, btnRadius: 8 });
+  ok('light speech bubble stays solid white', !/glass|clear|tint/.test((await cls('#coach')) + (await cls('#coachInner'))) && (await cs('#coach', 'backgroundColor')) === 'rgb(255, 255, 255)', (await cls('#coach')) + '|' + (await cls('#coachInner')));
   ok('board untouched', !/glass|clear|tint|accent/.test(await cls('#board')) && (await cls('.board-layout-chessboard')).includes('cfx-clear'), await cls('.board-layout-chessboard'));
   await page.screenshot({ path: OUT + 'glass.png' });
 

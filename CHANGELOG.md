@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.1
+
+- Fix: with liquid glass, light cards on the dark page (the coach's speech bubble in "Play with coach", tooltips, white cards) turned see-through and purple, with hard-to-read text and a tail that stayed white. They now keep their solid look.
+
 ## 2.8.0
 
 - **Chess Visuals is now Chess Essentials.** The new name everywhere: the extension, its pages, the toolbar menu, the review button tag, the loader and the release files.
