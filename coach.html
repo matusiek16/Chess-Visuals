@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="chessfx">
+<head>
+<meta charset="utf-8">
+<title>Graj z trenerem · Chess Essentials</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="content.css">
+<style>
+  .bubble { position: relative; background: #fff; color: #1f1d1b; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.45; min-height: 48px; }
+  .bubble::before { content: ""; position: absolute; left: -7px; top: 18px; width: 14px; height: 14px; background: #fff; transform: rotate(45deg); border-radius: 2px; }
+  .bubble b { font-weight: 800; }
+  .bubble .tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 99px; color: #fff; margin-right: 6px; vertical-align: 1px; }
+  .coach-face { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(160deg, #81b64c, #4e7a2a); color: #fff; flex: none; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  .coach-face svg { width: 28px; height: 28px; }
+  .moves { display: grid; grid-template-columns: 34px 1fr 1fr; gap: 2px 6px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .moves .n { color: rgb(255 255 255 / .4); text-align: right; padding: 3px 0; }
+  .moves .m { padding: 3px 6px; border-radius: 6px; display: flex; align-items: center; gap: 6px; }
+  .moves .m.last { background: rgb(255 255 255 / .09); }
+  .moves .dot { width: 8px; height: 8px; border-radius: 99px; flex: none; }
+  .evalbar { width: 14px; border-radius: 6px; overflow: hidden; background: #403d39; position: relative; }
+  .evalbar .w { position: absolute; left: 0; right: 0; bottom: 0; background: #f1f1f1; transition: height .4s cubic-bezier(.2,.7,.3,1); }
+  @keyframes pop { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .pop { animation: pop .25s ease both; }
+  .thinking::after { content: "…"; animation: blink 1s steps(2) infinite; } @keyframes blink { 50% { opacity: .2; } }
+</style>
+</head>
+<body class="app-bg min-h-screen text-base-content antialiased">
+<header class="sticky top-0 z-40 bg-ink-0 border-b border-line">
+  <div class="max-w-[1400px] mx-auto flex items-center gap-2.5 px-6 h-14">
+    <span class="mark" data-mark></span>
+    <span class="wordmark">Chess Essentials</span>
+    <nav data-learnnav></nav>
+    <div class="ml-auto flex gap-2">
+      <button id="optBtn" class="btn-quiet"><i data-lucide="settings-2"></i>Ustawienia</button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-[1300px] mx-auto px-6 py-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px] items-start">
+  <div class="mx-auto w-full flex gap-2" style="max-width: min(100%, max(420px, calc(100vh - 175px)))">
+    <div id="evalbar" class="evalbar hidden"><div class="w" style="height:50%"></div></div>
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2 mb-2 text-sm"><span id="oppName" class="font-bold">Stockfish</span><span id="oppLvl" class="text-base-content/50"></span><span id="thinking" class="ml-auto text-xs text-base-content/50 hidden thinking">Myśli</span></div>
+      <div class="board-shadow rounded-md"><wc-chess-board id="board" class="board lb"></wc-chess-board></div>
+      <div class="flex items-center gap-2 mt-2 text-sm"><span class="font-bold">Ty</span><span id="youColor" class="text-base-content/50"></span></div>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-4 min-w-0">
+    <div class="panel p-4">
+      <div class="flex gap-3 items-start">
+        <span class="coach-face"><i data-lucide="graduation-cap"></i></span>
+        <div id="bubble" class="bubble flex-1">Cześć! Wybierz poziom i kolor, a potem zagraj. Będę komentować Twoje ruchy.</div>
+      </div>
+      <div id="coachActions" class="flex flex-wrap gap-2 mt-3"></div>
+    </div>
+
+    <div id="setup" class="panel p-5">
+      <label class="text-xs text-base-content/55 block mb-1.5">Poziom przeciwnika</label>
+      <input id="level" type="range" min="1" max="11" value="4" class="range range-sm range-primary w-full">
+      <div class="flex justify-between text-xs mt-1"><span id="levelName" class="font-bold"></span><span id="levelElo" class="text-base-content/55"></span></div>
+      <label class="text-xs text-base-content/55 block mt-4 mb-1.5">Grasz</label>
+      <div class="grid grid-cols-3 gap-2" id="colorPick">
+        <button data-c="w" class="btn btn-sm bg-base-100">Białymi</button>
+        <button data-c="r" class="btn btn-sm bg-base-100">Losowo</button>
+        <button data-c="b" class="btn btn-sm bg-base-100">Czarnymi</button>
+      </div>
+      <button id="startBtn" class="btn btn-primary w-full mt-4 gap-2"><i data-lucide="play"></i>Zagraj</button>
+      <div id="record" class="text-xs text-base-content/50 mt-3 text-center"></div>
+    </div>
+
+    <div id="game" class="panel p-4 hidden">
+      <div class="grid grid-cols-4 gap-2">
+        <button id="hintBtn" class="btn btn-sm bg-base-100 gap-1.5" title="Podpowiedź (H)"><i data-lucide="lightbulb"></i>Podpowiedź</button>
+        <button id="undoBtn" class="btn btn-sm bg-base-100 gap-1.5" title="Cofnij ruch (←)"><i data-lucide="undo-2"></i>Cofnij</button>
+        <button id="flipBtn" class="btn btn-sm bg-base-100 gap-1.5" title="Obróć planszę (F)"><i data-lucide="refresh-cw"></i>Obróć</button>
+        <button id="resignBtn" class="btn btn-sm bg-base-100 gap-1.5"><i data-lucide="flag"></i>Poddaj</button>
+      </div>
+      <div id="moves" class="moves mt-3 max-h-[240px] overflow-auto pr-1"></div>
+      <div id="endBox" class="hidden mt-3 rounded-xl bg-base-300/70 p-3">
+        <div id="endTitle" class="font-extrabold text-lg"></div>
+        <div id="endSub" class="text-xs text-base-content/60"></div>
+        <div class="grid grid-cols-2 gap-2 mt-3">
+          <button id="analyseBtn" class="btn btn-sm btn-primary gap-1.5"><i data-lucide="chart-line"></i>Analizuj partię</button>
+          <button id="againBtn" class="btn btn-sm bg-base-100 gap-1.5"><i data-lucide="rotate-ccw"></i>Nowa partia</button>
+        </div>
+      </div>
+      <button id="newBtn" class="btn btn-xs btn-ghost w-full mt-2 gap-1.5 text-base-content/50"><i data-lucide="plus" class="size-3"></i>Nowa partia / zmień poziom</button>
+    </div>
+
+    <div class="panel p-4 text-sm flex flex-col gap-2.5">
+      <label class="flex items-center gap-3 cursor-pointer"><input id="optComments" type="checkbox" class="toggle toggle-sm toggle-primary" checked><span>Komentarze trenera do każdego ruchu</span></label>
+      <label class="flex items-center gap-3 cursor-pointer"><input id="optThreats" type="checkbox" class="toggle toggle-sm toggle-primary" checked><span>Ostrzegaj, gdy figura jest zagrożona</span></label>
+      <label class="flex items-center gap-3 cursor-pointer"><input id="optEval" type="checkbox" class="toggle toggle-sm toggle-primary"><span>Pasek oceny</span></label>
+      <p class="text-xs text-base-content/45 mt-1">Bez limitu i za darmo. Stockfish liczy w Twojej przeglądarce. To osobna plansza w rozszerzeniu, nie gra na chess.com.</p>
+    </div>
+  </div>
+</main>
+
+<script src="i18n-en.js"></script>
+<script src="i18n.js"></script>
+<script src="icons.js"></script>
+<script src="settings.js"></script>
+<script src="boardview.js"></script>
+<script src="learnnav.js"></script>
+<script src="skin.js"></script>
+<script src="tweaks.js"></script>
+<script src="content.js"></script>
+<script src="mate.js"></script>
+<script type="module" src="coach.js"></script>
+</body>
+</html>

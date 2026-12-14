@@ -90,6 +90,19 @@ async function checkDisk() {
   } catch (_) { /* files are being replaced right now: try again next time */ }
 }
 chrome.runtime.onInstalled.addListener(rememberLoaded);
+// 2.9.0: a mini menu saved earlier gets the new Learn pages next to "Puzzles" (once)
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+  if (reason !== 'update') return;
+  const { popupItems } = await chrome.storage.sync.get('popupItems');
+  const { cfxLearnMenu } = await chrome.storage.local.get('cfxLearnMenu');
+  if (cfxLearnMenu || !Array.isArray(popupItems)) return;
+  const at = popupItems.indexOf('puzzles');
+  if (at >= 0 && !popupItems.some((x) => ['course', 'coach', 'insights'].includes(x))) {
+    const next = [...popupItems.slice(0, at), 'course', 'coach', 'puzzles', 'insights', ...popupItems.slice(at + 1)];
+    await chrome.storage.sync.set({ popupItems: next });
+  }
+  await chrome.storage.local.set({ cfxLearnMenu: true });
+});
 chrome.runtime.onStartup.addListener(rememberLoaded);
 chrome.alarms.create('cfx-disk-check', { periodInMinutes: 1 });
 chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'cfx-disk-check') checkDisk(); });

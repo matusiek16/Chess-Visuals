@@ -361,7 +361,7 @@
     ]},
     { id: 'popupMenu', icon: 'panel-top', desc: 'Okienko po kliknięciu ikony rozszerzenia', title: 'Mini menu', items: [
       { key: 'popupItems', type: 'menu', label: 'Co ma być w mini menu', def: ['arrows', 'animations', 'effect', 'moves', 'board', 'background', 'glass', 'hints', 'coords', 'sound',
-        'puzzles', 'analyzer', 'mate', 'perf', 'chat', 'preset', 'lang', 'all', 'test'],
+        'course', 'coach', 'puzzles', 'insights', 'analyzer', 'mate', 'perf', 'chat', 'preset', 'lang', 'all', 'test'],
         hint: 'Włącz lub wyłącz pozycje i ustaw ich kolejność strzałkami. Podgląd obok zmienia się od razu.' }
     ]},
     { id: 'perf', icon: 'gauge', desc: 'Mniej pracy dla przeglądarki w trakcie partii', title: 'Tryb wydajności', items: [
@@ -438,9 +438,9 @@
     ]},
 
     { id: 'puzzles', icon: 'puzzle', desc: 'Zadania szachowe w rozszerzeniu', title: 'Zadania', items: [
-      { key: 'puzzleFx', type: 'bool', label: 'Efekty Chess Essentials na planszy zadań', def: true },
+      { key: 'puzzleFx', type: 'bool', label: 'Efekty Chess Essentials na planszach w Learn', def: true, hint: 'Zadania, kurs, trener i „Co ćwiczyć”' },
       { key: 'puzzleAutoNext', type: 'bool', label: 'Następne zadanie od razu po rozwiązaniu', def: false },
-      { key: 'puzzleSound', type: 'bool', label: 'Dźwięk przy dobrym i złym ruchu', def: true }
+      { key: 'puzzleSound', type: 'bool', label: 'Dźwięk przy dobrym i złym ruchu (zadania i kurs)', def: true }
     ]},
     { id: 'analysis', icon: 'chart-line', desc: 'Darmowy przegląd zakończonych partii', title: 'Analiza partii (po grze)', items: [
       { key: 'reviewButton', type: 'bool', label: 'Przycisk „Przegląd partii (Chess Essentials)” po grze', def: true,
@@ -519,7 +519,10 @@
     { id: 'coords', group: 'Visuals', icon: 'grid-2x2', label: 'Coordinates', kind: 'toggle', key: 'sqCoords', open: 'coords' },
     { id: 'keys', group: 'Visuals', icon: 'keyboard', label: 'Shortcuts', kind: 'toggle', key: 'keysOn', open: 'keys' },
     { id: 'sound', group: 'Visuals', icon: 'volume-2', label: 'Sound', kind: 'toggle', key: 'sound', open: 'sound' },
+    { id: 'course', group: 'Learn', icon: 'graduation-cap', label: 'Kurs szachowy', kind: 'link', page: 'course.html' },
+    { id: 'coach', group: 'Learn', icon: 'bot', label: 'Graj z trenerem', kind: 'link', page: 'coach.html' },
     { id: 'puzzles', group: 'Learn', icon: 'puzzle', label: 'Zadania', kind: 'link', page: 'puzzles.html' },
+    { id: 'insights', group: 'Learn', icon: 'target', label: 'Co ćwiczyć', kind: 'link', page: 'insights.html' },
     { id: 'analyzer', group: 'Learn', icon: 'chart-line', label: 'Analyzer', kind: 'link', page: 'analysis.html' },
     { id: 'mate', group: 'Essentials', icon: 'crown', label: 'Efekt po macie', kind: 'toggle', key: 'mateFx', open: 'mate' },
     { id: 'perf', group: 'Essentials', icon: 'gauge', label: 'Tryb wydajności', kind: 'toggle', key: 'perfMode', open: 'perf' },
@@ -532,7 +535,7 @@
     { id: 'test', group: 'Essentials', icon: 'play', label: 'Pokaż bicie na planszy', kind: 'action' }
   ];
   const POPUP_DEFAULT = ['arrows', 'animations', 'effect', 'moves', 'board', 'background', 'glass', 'hints', 'coords', 'sound',
-    'puzzles', 'analyzer', 'mate', 'perf', 'chat', 'preset', 'lang', 'all', 'test'];
+    'course', 'coach', 'puzzles', 'insights', 'analyzer', 'mate', 'perf', 'chat', 'preset', 'lang', 'all', 'test'];
 
   const NAV = [
     { label: 'Visuals', pages: [
@@ -550,7 +553,10 @@
       { id: 'cursor', label: 'Cursor & CSS', icon: 'mouse-pointer-2', title: 'Kursor i strona', lede: 'Kursor i własne reguły CSS', sections: ['cursor'] }
     ] },
     { label: 'Learn', pages: [
+      { id: 'course', label: 'Course', icon: 'graduation-cap', title: 'Kurs szachowy', lede: 'Darmowy kurs od zasad gry po końcówki, z ćwiczeniami na planszy', sections: [] },
+      { id: 'coach', label: 'Coach', icon: 'bot', title: 'Graj z trenerem', lede: 'Partie ze Stockfishem bez limitu, a trener komentuje każdy ruch', sections: [] },
       { id: 'puzzles', label: 'Puzzles', icon: 'puzzle', title: 'Zadania', lede: 'Zadania szachowe bez limitu, za darmo i offline. Ranking liczony u Ciebie', sections: ['puzzles'] },
+      { id: 'insights', label: 'What to practise', icon: 'target', title: 'Co ćwiczyć', lede: 'Podsumowanie Twoich ostatnich partii z chess.com i plan ćwiczeń', sections: [] },
       { id: 'analyzer', label: 'Analyzer', icon: 'chart-line', title: 'Analiza partii', lede: 'Darmowy przegląd zakończonych partii, liczony w przeglądarce', sections: ['analysis'] }
     ] },
     { label: 'Essentials', pages: [

@@ -33,6 +33,7 @@ jobs:
           v=${{ steps.v.outputs.version }}
           zip -qr "chess-essentials-$v.zip" manifest.json background.js i18n.js i18n-en.js settings.js skin.js tweaks.js \
             content.js content.css boardview.js icons.js ui.css popup.html popup.js options.html options.js analysis.html analysis.js puzzles.html puzzles.js \
+            course.html course.js course-data.js coach.html coach.js insights.html insights.js lboard.js learnnav.js \
             review.js page.js mate.js engine.js engine lib data icons fonts pieces licenses LICENSES.md LICENSE
           OUT="$PWD/ChessEssentialsLoader.exe" bash tools/build-loader.sh "${GITHUB_REPOSITORY}"
           cp ChessEssentialsLoader.exe ChessVisualsLoader.exe # same file under the old name, for old download links

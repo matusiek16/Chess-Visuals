@@ -16,12 +16,12 @@ const EXT = path.resolve(__dirname, '..'); const OUT = '/tmp/claude-0/s/01516583
   const pop = await ctx.newPage(); pop.on('pageerror', (e) => errs.push('popup: ' + e.message));
   await pop.goto(`chrome-extension://${id}/popup.html`); await pop.waitForTimeout(500);
   const def = await rows(pop);
-  ok('default popup is the same as before', def.join() === 'arrows,animations,effect,moves,board,background,glass,hints,coords,sound,puzzles,analyzer,mate,perf,chat,preset,lang,all', def.join());
+  ok('default popup: the old one plus the new Learn pages', def.join() === 'arrows,animations,effect,moves,board,background,glass,hints,coords,sound,course,coach,puzzles,insights,analyzer,mate,perf,chat,preset,lang,all', def.join());
   ok('default popup: capture button and filled selects', !!(await pop.$('#test')) && (await pop.$$eval('select[data-k="captureFx"] option', (o) => o.length)) > 3 && (await pop.$$eval('#preset option', (o) => o.length)) > 3);
 
   const opt = await ctx.newPage(); opt.on('pageerror', (e) => errs.push('options: ' + e.message));
   await opt.goto(`chrome-extension://${id}/options.html#popup`); await opt.waitForTimeout(900);
-  ok('settings page has the editor and the preview', (await opt.$$('[data-list] [data-id]')).length === 26 && !!(await opt.$('iframe[data-prev]')));
+  ok('settings page has the editor and the preview', (await opt.$$('[data-list] [data-id]')).length === 29 && !!(await opt.$('iframe[data-prev]')));
   ok('board preview column hidden here', await opt.$eval('#previewCol', (e) => e.classList.contains('hidden')));
   // switch off Arrows, switch on FPS counter, move Sound to the top of Visuals
   await opt.click('[data-id="arrows"] [data-on]'); await opt.waitForTimeout(150);

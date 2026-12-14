@@ -555,6 +555,10 @@ window.addEventListener('hashchange', () => location.reload());
   await window.CFXBoard.apply(board, S);
   openings = await fetch(extUrl('data/openings.json')).then((r) => r.json()).catch(() => ({}));
   $('#user').value = S.analysisUser || '';
+  if (location.hash === '#local') {
+    const v = await local.get('pendingPgn');
+    if (v && v.pgn) { st.flipped = !!v.flipped; history.replaceState(null, '', location.pathname); await analysePgn(v.pgn); }
+  }
   const id = (/game=(\d+)/.exec(location.hash) || [])[1];
   if (id) {
     pendingId = id;

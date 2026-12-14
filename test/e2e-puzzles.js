@@ -58,7 +58,7 @@ const EXT = path.resolve(__dirname, '..'); const OUT = '/tmp/claude-0/s/01516583
   ok('settings: puzzles page links the trainer', !!(await p.$('a[href="puzzles.html"]')));
   const nav = await p.evaluate(() => window.CFX.NAV.map((g) => [g.label, g.pages.map((x) => x.id)]));
   const learn = nav.find((g) => g[0] === 'Learn');
-  ok('settings: Learn group holds Puzzles and Analyzer', learn && learn[1].join() === 'puzzles,analyzer' && !nav.find((g) => g[0] === 'Essentials')[1].includes('analyzer'), JSON.stringify(nav));
+  ok('settings: Learn group holds the course, coach, puzzles, what to practise and the Analyzer', learn && learn[1].join() === 'course,coach,puzzles,insights,analyzer' && !nav.find((g) => g[0] === 'Essentials')[1].includes('analyzer'), JSON.stringify(nav));
   ok('settings: Checkmate page with an effect choice', (await p.evaluate(() => { const sec = window.CFX.SCHEMA.find((x) => x.id === 'mate'); return sec.title === 'Mat' && sec.items.some((i) => i.key === 'mateEffect'); })));
   const pop = await ctx.newPage(); await pop.goto(`chrome-extension://${id}/popup.html`); await pop.waitForTimeout(400);
   const [tab] = await Promise.all([ctx.waitForEvent('page'), pop.click('#puzzles')]);

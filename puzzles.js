@@ -290,7 +290,7 @@ $('#hintBtn').addEventListener('click', hint);
 $('#solBtn').addEventListener('click', showSolution);
 $('#nextBtn').addEventListener('click', next);
 $('#retryBtn').addEventListener('click', () => { const p = st.p; start(p); st.failed = true; st.rated = true; });
-$('#theme').addEventListener('change', (e) => { stats.theme = e.target.value; saveStats(); next(); });
+$('#theme').addEventListener('change', (e) => { stats.theme = e.target.value; saveStats(); history.replaceState(null, '', location.pathname); next(); });
 $('#resetBtn').addEventListener('click', () => {
   const q = window.CFXI18N ? CFXI18N.t('Wyzerować ranking i statystyki zadań?') : 'Wyzerować ranking i statystyki zadań?';
   if (!confirm(q)) return;
@@ -309,6 +309,8 @@ document.addEventListener('keydown', (e) => {
   await Promise.all([loadSettings(), loadStats()]);
   await window.CFXBoard.apply(board, S);
   $('#theme').innerHTML = THEME_OPTS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+  const want = (/theme=(\w+)/.exec(location.hash) || [])[1];
+  if (want && THEME_NAME[want]) { stats.theme = want; saveStats(); }
   $('#theme').value = THEME_NAME[stats.theme] ? stats.theme : 'all';
   ui();
   await loadDb();

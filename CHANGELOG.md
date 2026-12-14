@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.9.0
+
+- New in Learn: **Chess course**. 30 free lessons in five chapters (the basics, checkmating, tactics, openings, endgames), with exercises on the board: collect stars with a piece, play the lines, choose a good move, solve puzzles from the bundled Lichess database, and play out mates and endgames against Stockfish. Every position and line is checked by Stockfish in the tests. Progress is saved, and `course.html#lesson=…` opens a lesson.
+- New in Learn: **Play the coach**. Unlimited games against Stockfish at 11 levels. The coach rates each move, explains mistakes with the better move, offers a takeback, warns when a piece is hanging and when the opponent slips, gives hints, and keeps your record per level. An unfinished game is kept, and a finished one opens in the Analyzer.
+- New in Learn: **What to practise**. Reviews your last 10–50 finished chess.com games (public API, Stockfish in the browser, results cached on this computer) and turns them into a plan with links to lessons and puzzle themes, charts by phase and by kind of mistake, opening tables, and your own worst moves as puzzles.
+- The Learn pages share a tab bar; puzzles accept `#theme=…`; the settings page and the mini menu link the new pages (a saved mini menu gets them next to Puzzles once).
+
 ## 2.8.2
 
 - Fix: the "Game Review – Chess Essentials" button could appear twice in the game-over window. When chess.com redraws the window and swaps its own button for a new one, the old copy is now removed.

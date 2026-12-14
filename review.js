@@ -86,7 +86,7 @@ export function parseGame(pgn) {
 
 // ---------- tactics helpers ----------
 /** Our non-pawn pieces that the opponent can win after this move (legal capture, accounting for defenders). */
-function hangingAfter(fenAfter, us) {
+export function hangingAfter(fenAfter, us) {
   const c = new Chess(fenAfter);
   const them = us === 'w' ? 'b' : 'w';
   if (c.turn() !== them) return [];

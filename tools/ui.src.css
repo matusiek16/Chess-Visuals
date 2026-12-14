@@ -7,6 +7,13 @@
 @source "../analysis.js";
 @source "../puzzles.html";
 @source "../puzzles.js";
+@source "../coach.html";
+@source "../coach.js";
+@source "../course.html";
+@source "../course.js";
+@source "../insights.html";
+@source "../insights.js";
+@source "../learnnav.js";
 @source "../loader/web/index.html";
 @source "../loader/web/app.js";
 @plugin "daisyui" { themes: false; logs: false; }

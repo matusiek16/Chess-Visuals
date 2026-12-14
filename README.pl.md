@@ -2,7 +2,7 @@
 
 # ♟️ Chess Essentials
 
-**Zmień wygląd chess.com po swojemu, rozwiązuj zadania bez limitu i analizuj zakończone partie za darmo.**
+**Zmień wygląd chess.com po swojemu i ucz się za darmo: kurs szachowy, gra z trenerem bez limitu, zadania bez limitu, plan ćwiczeń z Twoich partii i analiza zakończonych partii.**
 
 <sub>Wcześniej <i>Chess Visuals</i>.</sub>
 
@@ -42,6 +42,9 @@
 <td width="50%" valign="top">
 
 ### 🧠 Nauka
+- 🎓 **Darmowy kurs szachowy**: 30 lekcji od ruchów figur, przez podstawowe maty, taktykę i debiuty, po końcówki (opozycja, Lucena). Ćwiczysz na planszy: zbierasz gwiazdki, grasz warianty, rozwiązujesz zadania i rozgrywasz końcówki przeciw Stockfishowi. Działa offline, postęp się zapisuje
+- 🤖 **Graj z trenerem** bez limitu: Stockfish na 11 poziomach (od około 250 do 2500+). Trener ocenia każdy ruch, tłumaczy błędy, ostrzega przed wiszącą figurą, podpowiada i pozwala cofać ruchy. Potem przeanalizujesz partię w Analyzerze
+- 🎯 **Co ćwiczyć**: wpisz login z chess.com, a ostatnie 10–50 zakończonych partii zostanie przeanalizowanych w przeglądarce. Dostajesz krótki plan (wiszące figury, przeoczona taktyka, bezpieczeństwo króla, debiut, końcówki, dokańczanie wygranych, niedoczas) z linkami do lekcji i zadań, wykresy według fazy gry i rodzaju błędu, Twoje debiuty oraz **zadania z Twoich własnych błędów**
 - 🧩 **Zadania bez limitu**, za darmo i offline: około 23 000 zadań z bazy Lichess, własny ranking zadań, serie, podpowiedzi i tematy (mat w 1/2/3, widełki, związania, końcówki…)
 - 📊 Darmowy **przegląd partii** po jej końcu: celność, ranking partii, klasy ruchów
 - ‼️ Od ruchów genialnych i wspaniałych po błędy, **z wyjaśnieniami**
@@ -167,6 +170,7 @@ Jedyne połączenia z siecią:
 | Kto | Dokąd | Po co |
 |---|---|---|
 | Analyzer | `api.chess.com` (publiczne API) | pobranie **Twojej zakończonej partii**, gdy prosisz o przegląd |
+| Co ćwiczyć | `api.chess.com` (publiczne API) | pobranie listy **Twoich zakończonych partii**, gdy klikniesz „Sprawdź, co ćwiczyć” |
 | Loader | `api.github.com`, `codeload.github.com` | pobranie nowej wersji rozszerzenia z tego repozytorium |
 
 </details>

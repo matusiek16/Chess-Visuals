@@ -2,7 +2,7 @@
 
 # ♟️ Chess Essentials
 
-**Make chess.com look the way you want, solve unlimited puzzles and review your finished games for free.**
+**Make chess.com look the way you want, and learn for free: a chess course, unlimited games against a coach, unlimited puzzles, a practice plan from your own games and reviews of your finished games.**
 
 <sub>Formerly <i>Chess Visuals</i>.</sub>
 
@@ -42,6 +42,9 @@
 <td width="50%" valign="top">
 
 ### 🧠 Learn
+- 🎓 **Free chess course**: 30 lessons from how the pieces move, through basic mates, tactics and openings, to endgames (opposition, Lucena). You practise on the board: collect stars, play the lines, solve puzzles and play out endgames against Stockfish. Works offline, progress is saved
+- 🤖 **Play the coach**, no limits: Stockfish at 11 levels (about 250 to 2500+). The coach rates every move, explains mistakes, warns when a piece is hanging, gives hints and lets you take moves back. Then review the game in the Analyzer
+- 🎯 **What to practise**: enter your chess.com username, and your last 10–50 finished games are reviewed in your browser. You get a short plan (hanging pieces, missed tactics, king safety, opening, endgame, converting won games, time trouble) with links to lessons and puzzles, charts by phase and by kind of mistake, your openings, and **your own mistakes as puzzles**
 - 🧩 **Unlimited puzzles**, free and offline: about 23,000 puzzles from the Lichess database, your own puzzle rating, streaks, hints and themes (mate in 1/2/3, forks, pins, endgames…)
 - 📊 Free **Game Review** of finished games: accuracy, game rating, move classes
 - ‼️ Brilliant, great, best… down to blunders, **with explanations**
@@ -165,6 +168,7 @@ The only network requests:
 | Who | Where | Why |
 |---|---|---|
 | Analyzer | `api.chess.com` (public API) | load **your finished game** when you ask for a review |
+| What to practise | `api.chess.com` (public API) | load the list of **your finished games** when you click “Find what to practise” |
 | Loader | `api.github.com`, `codeload.github.com` | download new versions of the extension from this repository |
 
 </details>

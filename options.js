@@ -276,12 +276,16 @@
     let actions = '';
     if (p.id === 'puzzles') actions = `<a href="puzzles.html" class="btn-main">${I('puzzle')}Rozwiązuj zadania</a>`;
     if (p.id === 'analyzer') actions = `<a href="analysis.html" class="btn-main">${I('chart-line')}Otwórz analizę</a>`;
+    if (p.id === 'course') actions = `<a href="course.html" class="btn-main">${I('graduation-cap')}Otwórz kurs</a>`;
+    if (p.id === 'coach') actions = `<a href="coach.html" class="btn-main">${I('bot')}Zagraj z trenerem</a>`;
+    if (p.id === 'insights') actions = `<a href="insights.html" class="btn-main">${I('target')}Sprawdź, co ćwiczyć</a>`;
     if (p.id === 'mate') actions = `<button class="btn-main" data-do="mate">${I('bomb')}Odpal podgląd</button>`;
     if (p.id === 'general') actions = `<button class="btn-quiet" data-do="export">${I('download')}Eksport</button><button class="btn-quiet" data-do="import">${I('upload')}Import</button>`;
     head(p.group, p.title, p.lede, actions);
-    $('#previewCol').classList.toggle('hidden', ['analyzer', 'popup', 'puzzles'].includes(p.id));
+    $('#previewCol').classList.toggle('hidden', ['analyzer', 'popup', 'puzzles', 'course', 'coach', 'insights'].includes(p.id));
     if (p.id === 'presets') pageEl.appendChild(presetList());
     if (p.id === 'analyzer') pageEl.appendChild(analyzerCard());
+    if (LEARN_INFO[p.id]) pageEl.appendChild(infoCard(LEARN_INFO[p.id]));
     for (const sid of p.sections) { const c = cards.get(sid); c.classList.remove('hidden'); c.querySelectorAll('.set-row').forEach((r) => r.classList.remove('hidden')); pageEl.appendChild(c); }
     if (p.id === 'general') pageEl.appendChild(dangerCard());
     window.scrollTo(0, 0);
@@ -301,6 +305,20 @@
       </div>`;
     }).join('');
     return wrap;
+  }
+  const LEARN_INFO = {
+    course: ['Lekcje od ruchów figur, przez maty, taktykę i debiuty, po końcówki. Ćwiczysz na planszy: zbierasz gwiazdki, grasz warianty, rozwiązujesz zadania i rozgrywasz końcówki przeciw Stockfishowi.',
+      'Kurs działa offline. Postęp zapisuje się na tym komputerze.'],
+    coach: ['Partie ze Stockfishem na 11 poziomach, od około 250 do ponad 2500. Trener ocenia każdy Twój ruch, ostrzega przed zagrożeniami, daje podpowiedzi i pozwala cofać ruchy. Bez limitu.',
+      'To osobna plansza w rozszerzeniu. Nie ma nic wspólnego z partiami na chess.com.'],
+    insights: ['Wpisz swój login, a rozszerzenie pobierze Twoje ostatnie zakończone partie z publicznego API chess.com i przeanalizuje je Stockfishem w przeglądarce. Dostaniesz listę tego, co poprawić, z linkami do lekcji i zadań, oraz zadania z własnych błędów.',
+      'Tylko zakończone partie. Nic nie jest wysyłane poza zapytanie o listę partii.']
+  };
+  function infoCard([a, b]) {
+    const c = document.createElement('section');
+    c.className = 'set-card px-5 py-4 text-sm text-fg-2 leading-6';
+    c.innerHTML = `<p>${a}</p><p class="mt-2 text-fg-3">${b}</p>`;
+    return c;
   }
   function analyzerCard() {
     const c = document.createElement('section');

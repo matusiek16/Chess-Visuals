@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="chessfx">
+<head>
+<meta charset="utf-8">
+<title>Kurs szachowy · Chess Essentials</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="content.css">
+<style>
+  .ch-title { font-size: 11px; font-weight: 700; letter-spacing: .02em; color: rgb(255 255 255 / .45); margin: 14px 8px 6px; display: flex; align-items: center; gap: 6px; }
+  .ch-title svg { width: 14px; height: 14px; }
+  .ls { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 7px 8px; border-radius: 8px; font-size: 13px; color: rgb(255 255 255 / .78); }
+  .ls:hover { background: rgb(255 255 255 / .05); }
+  .ls.on { background: rgb(255 255 255 / .09); color: #fff; font-weight: 600; }
+  .ls .st { width: 18px; height: 18px; border-radius: 99px; border: 2px solid rgb(255 255 255 / .2); flex: none; display: grid; place-items: center; }
+  .ls.done .st { background: #81b64c; border-color: #81b64c; color: #fff; }
+  .ls .st svg { width: 12px; height: 12px; }
+  .stepdots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .stepdots i { width: 22px; height: 5px; border-radius: 9px; background: rgb(255 255 255 / .14); }
+  .stepdots i.done { background: #81b64c; } .stepdots i.cur { background: #f6c431; }
+  .lesson-text { font-size: 15px; line-height: 1.55; }
+  @keyframes pop { from { transform: scale(.8); opacity: 0; } to { transform: none; opacity: 1; } }
+  .pop { animation: pop .3s cubic-bezier(.2,1.4,.4,1) both; }
+  .bar { height: 6px; border-radius: 9px; background: rgb(255 255 255 / .1); overflow: hidden; } .bar > i { display: block; height: 100%; background: #81b64c; transition: width .4s; }
+</style>
+</head>
+<body class="app-bg min-h-screen text-base-content antialiased">
+<header class="sticky top-0 z-40 bg-ink-0 border-b border-line">
+  <div class="max-w-[1500px] mx-auto flex items-center gap-2.5 px-6 h-14">
+    <span class="mark" data-mark></span>
+    <span class="wordmark">Chess Essentials</span>
+    <nav data-learnnav></nav>
+    <div class="ml-auto flex gap-2">
+      <button id="optBtn" class="btn-quiet"><i data-lucide="settings-2"></i>Ustawienia</button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-[1500px] mx-auto px-6 py-6 grid gap-6 xl:grid-cols-[250px_minmax(0,1fr)_380px] lg:grid-cols-[minmax(0,1fr)_380px] items-start">
+  <aside class="panel p-3 hidden xl:block max-h-[calc(100vh-110px)] overflow-auto sticky top-[80px]">
+    <div class="px-2 pt-1">
+      <div class="flex justify-between text-xs text-base-content/55 mb-1.5"><span>Postęp kursu</span><span id="pct">0%</span></div>
+      <div class="bar"><i id="pctBar" style="width:0"></i></div>
+    </div>
+    <div id="toc"></div>
+  </aside>
+
+  <div class="mx-auto w-full" style="max-width: min(100%, max(420px, calc(100vh - 130px)))">
+    <div class="board-shadow rounded-md"><wc-chess-board id="board" class="board lb"></wc-chess-board></div>
+  </div>
+
+  <div class="flex flex-col gap-4 min-w-0">
+    <div class="panel p-5">
+      <div class="flex items-center gap-3">
+        <span id="lIcon" class="grid place-items-center size-11 rounded-xl bg-primary/15 text-primary"><i data-lucide="graduation-cap" class="size-5"></i></span>
+        <div class="flex-1 min-w-0">
+          <div id="lChapter" class="text-xs text-base-content/55" data-noi18n></div>
+          <div id="lTitle" class="font-extrabold text-lg leading-tight" data-noi18n>Kurs szachowy</div>
+        </div>
+      </div>
+      <div id="dots" class="stepdots mt-4"></div>
+      <div id="text" class="lesson-text mt-4" data-noi18n></div>
+      <div id="msg" class="hidden mt-3 rounded-lg px-3 py-2 text-sm font-semibold"></div>
+      <div class="flex gap-2 mt-4">
+        <button id="hintBtn" class="btn btn-sm bg-base-100 gap-1.5 hidden"><i data-lucide="lightbulb"></i>Podpowiedź</button>
+        <button id="retryBtn" class="btn btn-sm bg-base-100 gap-1.5 hidden"><i data-lucide="rotate-ccw"></i>Od nowa</button>
+        <button id="nextBtn" class="btn btn-sm btn-primary gap-1.5 ml-auto hidden"><span>Dalej</span><i data-lucide="arrow-right"></i></button>
+      </div>
+    </div>
+    <div class="panel p-4 xl:hidden">
+      <label class="text-xs text-base-content/55 block mb-1.5">Lekcja</label>
+      <select id="lessonSel" class="select select-sm w-full" data-noi18n></select>
+    </div>
+    <p class="text-xs text-base-content/45 px-1">Kurs jest darmowy i działa offline. Zadania pochodzą z bazy Lichess (CC0), a w lekcjach „rozegraj” broni się Stockfish liczony w przeglądarce.</p>
+  </div>
+</main>
+
+<script src="i18n-en.js"></script>
+<script src="i18n.js"></script>
+<script src="icons.js"></script>
+<script src="settings.js"></script>
+<script src="boardview.js"></script>
+<script src="learnnav.js"></script>
+<script src="skin.js"></script>
+<script src="tweaks.js"></script>
+<script src="content.js"></script>
+<script type="module" src="course.js"></script>
+</body>
+</html>
