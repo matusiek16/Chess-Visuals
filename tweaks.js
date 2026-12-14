@@ -416,6 +416,7 @@
     addTag(twin, 'Chess Essentials');
     const scope = btn.closest(GAMEOVER) || document;
     twin.__cfxGo = () => openAnalyzer(btn, scope);
+    twin.__cfxSrc = btn;
     if (pairMode) {
       const pair = document.createElement('div');
       pair.className = 'cfx-rv-pair';
@@ -448,6 +449,15 @@
   function reviewButtons() {
     if (OWN_PAGE) return;
     if (!S.enabled || !S.reviewButton) { if (document.querySelector('.cfx-rv, .cfx-rv-tag, .cfx-rv-pair')) removeReviewButtons(); return; }
+    // chess.com re-renders the game-over window and may swap its button for a new one: our old copy then
+    // has no source any more and must go, or a second copy appears next to the new button.
+    for (const t of document.querySelectorAll('.cfx-rv')) {
+      const src = t.__cfxSrc;
+      if (src && src.isConnected && src.dataset.cfxRv) continue;
+      const pair = t.parentElement && t.parentElement.classList.contains('cfx-rv-pair') ? t.parentElement : null;
+      t.remove();
+      if (pair) pair.replaceWith(...pair.childNodes);
+    }
     const fresh = (btn) => !btn.dataset.cfxRv && !btn.closest('.cfx-rv') && isReview(btn);
     // 1) the game-over window: buttons stacked
     for (const modal of document.querySelectorAll(GAMEOVER))

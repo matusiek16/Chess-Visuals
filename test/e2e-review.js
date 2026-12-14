@@ -65,6 +65,17 @@ const MODAL = `
   console.log('Enter opens the Analyzer: ok');
   // re-render of the window does not duplicate
   await page.waitForTimeout(300); console.log('no duplicates:', await page.locator('.cfx-rv').count());
+  // like React: chess.com throws its button away and puts a fresh one in front of the next element it knows
+  await page.evaluate(() => {
+    const o = document.getElementById('orig'), row = document.querySelector('.game-over-buttons-component > .row');
+    const n = document.createElement('button');
+    n.className = o.className; n.id = 'orig'; n.innerHTML = '<span class="icon"></span><span class="cc-button-text">Przegląd partii</span>';
+    o.remove(); row.before(n);
+  });
+  await page.waitForTimeout(500);
+  const afterSwap = await page.$$eval('.game-over-buttons-component > button', (b) => b.map((x) => x.classList.contains('cfx-rv') ? 'ours' : 'chess.com'));
+  console.log('after chess.com swaps its button:', afterSwap.join(','));
+  if (afterSwap.join(',') !== 'chess.com,ours') errs.push('duplicate review button after re-render: ' + afterSwap.join(','));
   // side panel after the game: the big review link is split in two halves
   await page.evaluate(() => document.querySelector('.board-modal-container-container').remove());
   await page.evaluate(() => document.body.insertAdjacentHTML('beforeend', `<div class="sidebar-component" style="position:absolute;left:560px;top:300px;width:452px;background:#262522;padding:14px;box-sizing:border-box">

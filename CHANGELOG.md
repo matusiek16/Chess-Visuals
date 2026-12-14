@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.2
+
+- Fix: the "Game Review – Chess Essentials" button could appear twice in the game-over window. When chess.com redraws the window and swaps its own button for a new one, the old copy is now removed.
+
 ## 2.8.1
 
 - Fix: with liquid glass, light cards on the dark page (the coach's speech bubble in "Play with coach", tooltips, white cards) turned see-through and purple, with hard-to-read text and a tail that stayed white. They now keep their solid look.
